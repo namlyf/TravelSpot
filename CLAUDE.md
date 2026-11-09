@@ -1,0 +1,174 @@
+# CLAUDE.md — TravelSpot
+
+File này để Claude (và cả nhóm) theo dõi tiến độ dự án. **Đọc file này trước khi làm việc;
+xong việc nào thì tick `[x]`, ghi ngày vào Nhật ký, và cập nhật bảng Trạng thái.**
+
+Tài liệu đầy đủ: `docs/TravelSpot.docx` (bản chốt 10/11/2026). Đề bài: `docs/Yeu cau.pdf`.
+
+---
+
+## 1. Bối cảnh
+
+TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịch Việt Nam qua bản đồ SVG.
+Đồ án môn học, nhóm 3 người. Vai trò: Guest (web), User (web + mobile), Admin (web `/admin`).
+
+**Ràng buộc từ đề (dễ mất điểm):**
+- Không dùng thư viện UI dựng sẵn / không copy code (phạt -10). Web: HTML/CSS/JS thuần. Mobile: tự viết component bằng View/Text/Pressable.
+  Thư viện hạ tầng (express, better-sqlite3, jsonwebtoken, bcryptjs, multer, React Navigation) **được dùng** (xác nhận 10/11).
+- Trang giới thiệu + thông tin liên hệ + **form gửi ý kiến liên hệ** (web); **màn hình ý kiến và liên hệ** (mobile).
+- Responsive 3 ngưỡng: `<800px`, `800–1199px`, `≥1200px` (cả trang admin).
+- Popup quảng cáo ở trang chủ sau 60 giây; đóng thì set cookie, lần sau không hiện.
+- Admin xem tổng lượt truy cập, cập nhật nội dung, xem/xoá bình luận.
+- Mobile giao tiếp với web qua API.
+
+## 2. Quyết định đã chốt (không tự ý đổi)
+
+- **Auth:** JWT cho cả web (cookie httpOnly) và mobile (`Authorization: Bearer`); middleware `optionalAuth`, `requireAuth`, `requireAdmin` đọc token từ cookie hoặc header.
+- **Review địa điểm:** chỉ User đăng nhập; sao 1–5 bắt buộc, chữ tuỳ chọn (≤1000 ký tự); `unique(user_id, place_id)`; sửa được; chỉ Admin xoá. Form hiện tên + email tài khoản (chỉ đọc). POST lần 2 → 409; Guest POST → 401.
+- **Tỉnh:** 63 tỉnh (ranh giới trước sáp nhập 2025). Admin chỉ bật/tắt `is_active`. Nội dung tỉnh (cover_image, summary, province_sections) do seed nạp.
+- **Bản đồ:** `web/assets/vn-63-hoangsa-truongsa.svg`. Path trong `#provinces`, `id` = `provinces.code` (VNHN, VNDN, VNSG, VNHP, VN34...), `data-name` = tên tiếng Việt. Nhóm `#islands` (Hoàng Sa → VNDN, Trường Sa → VN34) chỉ hiển thị, không click. Tỉnh chưa active tô xám, không click.
+- **Travel Map:** "đã đến X/63" (mẫu số = COUNT(provinces)). Chỉ đánh dấu được tỉnh active; tỉnh bị tắt sau đó vẫn tính vào X. Đánh dấu tỉnh chưa active → 400.
+- **Popup:** một nội dung mặc định cố định trong web (không có API, không có is_featured).
+- **Giới thiệu:** HTML tĩnh trên trang chủ, cạnh bản đồ.
+- **Liên hệ (chốt 10/11):** trang riêng `web/contact.html` (link trên header + nút cuối phần Giới thiệu): thông tin liên hệ (email, SĐT, địa chỉ, giờ hỗ trợ) + form họ tên, email, nội dung (≤2000 ký tự). Guest tự nhập, User điền sẵn tên/email (lưu kèm user_id). Mobile có màn Liên hệ. Admin: mục Phản hồi, lọc chưa đọc, đánh dấu đã đọc. API: `POST /contacts` (optionalAuth, rate limit), `GET /admin/contacts?unread=`, `PATCH /admin/contacts/:id/read`.
+- **Xoá địa điểm:** cascade review, favorites, place_images + xoá file ảnh trên đĩa; admin xác nhận trước.
+- **Tắt active tỉnh:** địa điểm ẩn khỏi trang công khai (danh sách, tìm kiếm, yêu thích) nhưng vẫn giữ trong DB. Admin chỉ thêm địa điểm vào tỉnh active.
+- **Ảnh:** file trên đĩa `backend/uploads/`, DB lưu đường dẫn tương đối; URL ghép từ `PUBLIC_BASE_URL`. Seed copy từ `seed-images/`. JPG/PNG/WebP ≤ 2 MB, tên file ngẫu nhiên.
+- **Thứ tự:** Mobile làm sau khi backend + web xong.
+- **Demo:** 5 tỉnh active — Hà Nội (VNHN), Đà Nẵng (VNDN, chỉ Đà Nẵng cũ), TP.HCM (VNSG), Hải Phòng (VNHP), Khánh Hòa (VN34, tập trung Nha Trang); mỗi tỉnh 10–15 địa điểm.
+
+## 3. Quy ước kỹ thuật
+
+- Database (SQLite, 10 bảng): `users`, `provinces`, `province_sections`, `places`, `place_images`, `reviews`, `favorites`, `visited_provinces`, `contacts`, `daily_views`. `contacts.user_id` cho phép NULL, ON DELETE SET NULL. Chi tiết cột/ràng buộc: mục 8 trong docx.
+- PK `INTEGER PRIMARY KEY AUTOINCREMENT`; thời gian ISO 8601 UTC; `PRAGMA foreign_keys = ON` mỗi lần mở kết nối.
+- Điểm trung bình / số review tính bằng truy vấn, không lưu sẵn. Xoá cứng.
+- Truy vấn luôn tham số hoá; escape nội dung review khi hiển thị; không bao giờ trả `password_hash`.
+- Response: `{ data }` / `{ error: { code, message } }`; mã 400, 401, 403, 404, 409; phân trang `page`, `limit`.
+- Đếm lượt truy cập: 1 lượt/session/ngày vào `daily_views`.
+- Không commit: `node_modules/`, `.env`, `backend/data/`, `backend/uploads/`.
+- Mỗi trang web là một file HTML khung: đọc `code`/`id` trên URL, gọi API, render bằng JS.
+
+## 4. Trạng thái tổng
+
+| GĐ | Nội dung | Trạng thái |
+|---|---|---|
+| 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
+| 1 | Requirement + Thiết kế | ⏳ Đang làm (đã chốt 3 câu hỏi với GV) |
+| 2 | Database | ⬜ Chưa bắt đầu |
+| 3 | Backend | ⬜ |
+| 4 | Web Client (Guest & User) | ⬜ |
+| 5 | Web Admin + System features | ⬜ |
+| 6 | Mobile App | ⬜ |
+| 7 | Integration + Testing + Báo cáo | ⬜ |
+
+Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
+
+## 5. Checklist theo giai đoạn
+
+### GĐ 0 — Khởi tạo
+- [x] Tài liệu dự án bản chốt (`docs/TravelSpot.docx`)
+- [x] Bản đồ SVG 63 tỉnh + Hoàng Sa, Trường Sa (`web/assets/vn-63-hoangsa-truongsa.svg`)
+- [x] Cấu trúc thư mục, `.gitignore`, `README.md`, `CLAUDE.md`
+- [ ] `git init`, tạo repo chung, quy ước nhánh `main` + `feature/*`
+- [ ] Xoá/chuyển `vn.svg` cũ (Simplemaps) ra khỏi thư mục gốc
+
+### GĐ 1 — Requirement + Thiết kế
+- [ ] Use Case Diagram (Guest, User kế thừa Guest, Admin, Hệ thống) theo mã G1–G8, U1–U9, A1–A7, S1–S4 → `docs/diagrams/`
+- [ ] Mô tả chi tiết use case U2 (đánh giá), U6 (đánh dấu tỉnh), A4 (xoá địa điểm), G7 (đăng nhập)
+- [ ] ERD 10 bảng → `docs/diagrams/`
+- [ ] Danh sách API (method, path, quyền, body, mã lỗi) → `docs/api.md`
+- [ ] Wireframe 3 breakpoint: trang chủ, trang tỉnh, danh sách địa điểm, chi tiết, Yêu thích, Travel Map, Liên hệ, admin → `docs/wireframes/`
+- [ ] Wireframe mobile: màn chính (lưới tỉnh), đăng nhập, tỉnh/địa điểm, chi tiết, Yêu thích, Travel Map, Liên hệ, hồ sơ
+- [ ] Cả nhóm duyệt
+
+### GĐ 2 — Database
+- [ ] `backend/package.json`, cài thư viện, `.env.example`
+- [ ] `src/db/schema.sql`: users → provinces → province_sections → places → place_images → reviews → favorites → visited_provinces → contacts → daily_views; index (province_id, category), (province_id, district)
+- [ ] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys, chạy schema nếu DB trống
+- [ ] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn
+- [ ] Nội dung 5 tỉnh active: summary, cover_image, province_sections
+- [ ] `seed/places.json`: 50–75 địa điểm (≈3 FOOD, 3 CAFE, 2–3 STAY, 3–4 CHECKIN/tỉnh) + ảnh trong `seed-images/places/<code>/`
+- [ ] Seed admin + user mẫu + review mẫu + vài liên hệ mẫu
+- [ ] `npm run seed` chạy lại được nhiều lần
+- [ ] Script kiểm tra: cascade, unique review, CHECK category/rating, 63 tỉnh khớp 63 path SVG
+
+### GĐ 3 — Backend
+- [ ] Nền: app.js, server.js, format response, error handler, validate
+- [ ] Auth: register, login, logout, me; bcrypt; JWT cookie + Bearer; 3 middleware
+- [ ] Tỉnh: GET /provinces, GET /provinces/:code; PATCH /admin/provinces/:id
+- [ ] Địa điểm: GET /places (lọc province, category, district, price_level, q, page), GET /places/districts, GET /places/:id (is_favorite, my_review)
+- [ ] Admin địa điểm: POST/PUT/DELETE + upload/xoá ảnh (module storage)
+- [ ] Review: GET/POST /places/:id/reviews, PUT /places/:id/reviews/me; GET/DELETE /admin/reviews
+- [ ] Favorite: GET /me/favorites, PUT/DELETE /me/favorites/:placeId
+- [ ] Travel Map: GET /me/visited, PUT/DELETE /me/visited/:provinceId
+- [ ] Liên hệ: POST /contacts; GET /admin/contacts, PATCH /admin/contacts/:id/read
+- [ ] Middleware đếm lượt truy cập + GET /admin/stats
+- [ ] Rate limit (login, review, liên hệ), escape XSS, ẩn password_hash
+- [ ] Postman collection → `docs/postman/`; test đủ 3 vai trò (401/403/409)
+
+### GĐ 4 — Web Client (Guest & User)
+- [ ] CSS nền: biến, layout chung, 3 breakpoint
+- [ ] `js/api.js` (fetch wrapper), header đổi theo trạng thái đăng nhập
+- [ ] Đăng ký / đăng nhập / đăng xuất
+- [ ] Trang chủ: bản đồ SVG (hover tên, click tỉnh active, tỉnh chưa active xám, quần đảo có nhãn) + Giới thiệu tĩnh; màn nhỏ: thu phóng hoặc danh sách tỉnh
+- [ ] Trang tỉnh: cover, summary, sections, nút "Đã đến"
+- [ ] Trang danh sách địa điểm: lọc category/district/price, tìm kiếm, phân trang
+- [ ] Chi tiết địa điểm: thông tin, ảnh, điểm TB, review, ♥; form đánh giá / chế độ sửa; Guest thấy nút đăng nhập
+- [ ] Trang Yêu thích
+- [ ] Trang Liên hệ: thông tin liên hệ + form (User điền sẵn), báo gửi thành công/lỗi
+- [ ] Travel Map: tô màu tỉnh đã đến, click bật/tắt, "đã đến X/63"
+- [ ] Popup 60 giây + cookie + cách xoá cookie để demo
+- [ ] Loading / lỗi / rỗng ở mọi trang
+
+### GĐ 5 — Web Admin + System
+- [ ] Layout `/admin` + guard, responsive
+- [ ] Dashboard: lượt truy cập, số user/địa điểm/review, tỉnh active/63, phản hồi chưa đọc, top rating, biểu đồ tự vẽ (canvas/SVG)
+- [ ] Quản lý địa điểm: bảng, thêm/sửa/xoá (xác nhận), upload ảnh
+- [ ] Bảng 63 tỉnh với công tắc active
+- [ ] Danh sách review + nút Xoá
+- [ ] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc
+- [ ] Kiểm tra: user thường vào /admin bị chặn; F5 không tăng lượt truy cập
+
+### GĐ 6 — Mobile
+- [ ] Khởi tạo Expo + TS; `api/client.ts` (base URL IP LAN, Bearer, xử lý 401)
+- [ ] JWT: expo-secure-store, tự đăng nhập lại, xoá khi đăng xuất
+- [ ] Màn chính: lưới/danh sách tỉnh + tìm kiếm
+- [ ] Đăng nhập / đăng ký
+- [ ] Thông tin tỉnh + danh sách địa điểm, lọc category
+- [ ] Chi tiết + đánh giá/sửa review trong màn; Guest thấy lời nhắc
+- [ ] Yêu thích; Travel Map (lưới, X/63); Hồ sơ + đăng xuất
+- [ ] Màn Liên hệ (POST /contacts)
+- [ ] Loading / lỗi mạng / rỗng; chạy trên Expo Go máy thật
+
+### GĐ 7 — Integration + Testing
+- [ ] Test chéo web ↔ mobile: review, favorite, visited, liên hệ, admin xoá/sửa
+- [ ] Phân quyền & JWT (hết hạn, sai token, sai quyền)
+- [ ] Responsive 3 breakpoint, popup + cookie, đếm lượt truy cập
+- [ ] Bảo mật: XSS, SQL tham số hoá, không lộ password_hash
+- [ ] Đối chiếu từng mục trong `docs/Yeu cau.pdf`
+- [ ] Danh sách bug + sửa
+- [ ] Báo cáo + README hoàn chỉnh (cài đặt, tài khoản demo, nguồn bản đồ/ảnh)
+
+### Mở rộng (chỉ khi xong hết phần trên)
+- [ ] Review kèm ảnh (`review_images`, ≤3 ảnh, ≤2 MB)
+- [ ] Admin sửa nội dung tỉnh
+- [ ] Tags địa điểm
+
+## 6. Vấn đề mở / cần hỏi giảng viên
+
+Đã xác nhận (10/11):
+- [x] Form liên hệ: **làm** (trang Liên hệ web, màn Liên hệ mobile, Phản hồi trong admin, bảng `contacts`).
+- [x] Thư viện hạ tầng (express, better-sqlite3, jsonwebtoken, bcryptjs, multer, React Navigation): **được dùng, không bị phạt**.
+- [x] Dữ liệu bản đồ mã nguồn mở (Free-GIS-Data): **được dùng**, ghi nguồn trong báo cáo.
+
+Còn lại:
+- [ ] Ghi rõ trong báo cáo: dùng ranh giới 63 tỉnh trước sáp nhập 1/7/2025.
+
+## 7. Nhật ký
+
+| Ngày | Việc đã làm |
+|---|---|
+| 08/10/2026 | Lên ý tưởng, kế hoạch 7 giai đoạn |
+| 28/10/2026 | Chốt chức năng theo vai trò, database 9 bảng, lưu ảnh, stack, cấu trúc thư mục |
+| 09/11/2026 | Cập nhật `docs/TravelSpot.docx` theo bản chốt; tạo bản đồ `vn-63-hoangsa-truongsa.svg` (63 tỉnh + Hoàng Sa, Trường Sa); tạo cấu trúc thư mục, `.gitignore`, `README.md`, `CLAUDE.md` |
+| 10/11/2026 | GV xác nhận: thư viện hạ tầng được dùng, dữ liệu bản đồ được dùng. Chốt làm form Liên hệ (trang `contact.html`, màn mobile, Phản hồi admin, bảng `contacts`); cập nhật docx, README, CLAUDE.md |

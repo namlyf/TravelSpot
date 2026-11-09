@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Môi trường
+.env
+!.env.example
+
+# Dữ liệu chạy (mỗi người tự tạo bằng npm run seed)
+backend/data/*
+!backend/data/.gitkeep
+backend/uploads/**/*
+!backend/uploads/**/
+!backend/uploads/**/.gitkeep
+
+# Expo / mobile
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
