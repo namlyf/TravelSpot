@@ -1,0 +1,46 @@
+{
+  "_note": "Dữ liệu mẫu để demo. Mật khẩu user lấy từ SEED_USER_PASSWORD trong .env (mặc định User@123). Review tham chiếu địa điểm bằng slug trong places.json.",
+  "users": [
+    { "key": "a", "name": "Nguyễn Văn An", "email": "an@travelspot.local" },
+    { "key": "b", "name": "Trần Thị Bình", "email": "binh@travelspot.local" },
+    { "key": "c", "name": "Lê Minh Châu", "email": "chau@travelspot.local" }
+  ],
+  "reviews": [
+    { "user": "a", "place": "pho-thin-lo-duc", "rating": 5, "content": "Nước dùng đậm, thịt bò tái lăn thơm mùi tỏi. Đến sớm để khỏi chờ.", "days_ago": 20 },
+    { "user": "b", "place": "pho-thin-lo-duc", "rating": 4, "content": "Ngon nhưng hơi đông, chỗ ngồi chật.", "days_ago": 12 },
+    { "user": "c", "place": "pho-thin-lo-duc", "rating": 5, "content": null, "days_ago": 3 },
+    { "user": "a", "place": "cafe-giang", "rating": 5, "content": "Cà phê trứng béo mịn, đúng vị Hà Nội.", "days_ago": 18 },
+    { "user": "b", "place": "van-mieu-quoc-tu-giam", "rating": 4, "content": "Không gian yên tĩnh, nên đi buổi sáng.", "days_ago": 15 },
+    { "user": "c", "place": "ho-hoan-kiem", "rating": 5, "content": "Tối cuối tuần phố đi bộ rất vui.", "days_ago": 6 },
+    { "user": "a", "place": "ba-na-hills", "rating": 5, "content": "Cầu Vàng đẹp, cáp treo dài, nhớ mang áo khoác.", "days_ago": 25 },
+    { "user": "b", "place": "ba-na-hills", "rating": 3, "content": "Cảnh đẹp nhưng rất đông, xếp hàng lâu.", "days_ago": 9 },
+    { "user": "c", "place": "bai-bien-my-khe", "rating": 5, "content": "Biển sạch, sóng êm, bình minh tuyệt đẹp.", "days_ago": 8 },
+    { "user": "a", "place": "mi-quang-ba-mua", "rating": 4, "content": "Mì Quảng đậm đà, giá hợp lý.", "days_ago": 24 },
+    { "user": "b", "place": "cho-ben-thanh", "rating": 4, "content": "Nhiều đồ lưu niệm, nhớ trả giá.", "days_ago": 11 },
+    { "user": "c", "place": "com-tam-ba-ghien", "rating": 5, "content": "Sườn to, mềm, đáng thử.", "days_ago": 5 },
+    { "user": "a", "place": "dinh-doc-lap", "rating": 5, "content": null, "days_ago": 14 },
+    { "user": "b", "place": "banh-da-cua-ba-cu", "rating": 5, "content": "Bánh đa cua chuẩn vị Hải Phòng.", "days_ago": 7 },
+    { "user": "c", "place": "dao-cat-ba", "rating": 4, "content": "Chèo kayak vịnh Lan Hạ rất thích.", "days_ago": 30 },
+    { "user": "a", "place": "thap-ba-ponagar", "rating": 4, "content": "Kiến trúc Chăm đẹp, view sông Cái.", "days_ago": 4 },
+    { "user": "b", "place": "nem-nuong-dang-van-quang", "rating": 5, "content": "Nước chấm rất ngon.", "days_ago": 2 }
+  ],
+  "favorites": [
+    { "user": "a", "place": "pho-thin-lo-duc" },
+    { "user": "a", "place": "ba-na-hills" },
+    { "user": "a", "place": "thap-ba-ponagar" },
+    { "user": "b", "place": "cafe-giang" },
+    { "user": "c", "place": "bai-bien-my-khe" }
+  ],
+  "visited": [
+    { "user": "a", "province": "VNHN" },
+    { "user": "a", "province": "VNDN" },
+    { "user": "a", "province": "VN34" },
+    { "user": "b", "province": "VNHN" },
+    { "user": "c", "province": "VNSG" }
+  ],
+  "contacts": [
+    { "user": "b", "name": "Trần Thị Bình", "email": "binh@travelspot.local", "message": "Mình muốn góp ý thêm vài quán ăn ở Huế, khi nào nhóm mở tỉnh Thừa Thiên Huế?", "is_read": false, "days_ago": 1 },
+    { "user": null, "name": "Phạm Hoàng", "email": "hoang.guest@example.com", "message": "Trang chi tiết địa điểm trên điện thoại của mình bị lệch ảnh, nhóm kiểm tra giúp nhé.", "is_read": false, "days_ago": 2 },
+    { "user": "a", "name": "Nguyễn Văn An", "email": "an@travelspot.local", "message": "Web dễ dùng, bản đồ rất trực quan. Cảm ơn nhóm!", "is_read": true, "days_ago": 6 }
+  ]
+}

@@ -58,7 +58,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 |---|---|---|
 | 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
-| 2 | Database | ⏳ Tiếp theo |
+| 2 | Database | ⏳ Đang làm — code xong, còn bổ sung dữ liệu + ảnh |
 | 3 | Backend | ⬜ |
 | 4 | Web Client (Guest & User) | ⬜ |
 | 5 | Web Admin + System features | ⬜ |
@@ -90,15 +90,16 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Cả nhóm duyệt (11/11)
 
 ### GĐ 2 — Database
-- [ ] `backend/package.json`, cài thư viện, `.env.example`
-- [ ] `src/db/schema.sql`: users → provinces → places → place_images → reviews → favorites → visited_provinces → contacts → daily_views; index (province_id, category), (province_id, district)
-- [ ] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys, chạy schema nếu DB trống
-- [ ] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn
-- [ ] 5 tỉnh active: cover_image + bài giới thiệu `web/provinces/<code>.html`
-- [ ] `seed/places.json`: 50–75 địa điểm (≈5 EAT, 4–5 VISIT, 2–3 STAY/tỉnh) + ảnh trong `seed-images/places/<code>/`
-- [ ] Seed admin + user mẫu + review mẫu + vài liên hệ mẫu
-- [ ] `npm run seed` chạy lại được nhiều lần
-- [ ] Script kiểm tra: cascade, unique review, CHECK category (EAT/VISIT/STAY)/rating, 63 tỉnh khớp 63 path SVG
+- [x] `backend/package.json`, `.env.example`, `src/config/index.js` (11/11)
+- [x] `src/db/schema.sql`: users → provinces → places → place_images → reviews → favorites → visited_provinces → contacts → daily_views; index (province_id, category), (province_id, district)
+- [x] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys + WAL, chạy schema nếu DB trống
+- [x] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn, 5 tỉnh active
+- [ ] 5 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4)
+- [ ] `seed/places.json`: đã có **27 địa điểm mẫu** (5–6/tỉnh) — nhóm kiểm tra địa chỉ, bổ sung lên 50–75 + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
+- [x] `seed/samples.json` + `src/db/seed.js`: admin + 3 user, 17 review, yêu thích, tỉnh đã đến, 3 liên hệ, lượt xem 30 ngày (11/11)
+- [x] `npm run seed` chạy lại được nhiều lần (đã test)
+- [x] `npm run db:check` (`src/db/check.js`): 22 kiểm tra — 63 tỉnh khớp SVG, cascade, restrict, set null, unique, CHECK (đã test đạt 22/22)
+- [ ] Chạy `npm install` + `npm run seed` + `npm run db:check` trên máy Windows của từng thành viên
 
 ### GĐ 3 — Backend
 - [ ] Nền: app.js, server.js, format response, error handler, validate
@@ -186,3 +187,4 @@ Còn lại:
 | 11/11/2026 | Wireframe: 52 ảnh (web 1440/1024/390, admin, app) + mã nguồn HTML/CSS trong `docs/wireframes/src` (`wf.css` có sẵn 3 breakpoint). Còn: cả nhóm duyệt GĐ1 |
 | 11/11/2026 | Chốt: **admin chỉ desktop** (bỏ wireframe admin tablet/mobile, bỏ CSS responsive admin). Ảnh wireframe web xếp theo khung hình `web/desktop`, `web/tablet`, `web/mobile` (mỗi thư mục đủ 12 ảnh) |
 | 11/11/2026 | **Chốt xong GĐ1** (use case, ERD, API, wireframe). Wireframe chỉ là tham khảo bố cục, khi code được thay đổi miễn giữ đủ chức năng theo đề, 3 breakpoint và khớp `docs/api.md` |
+| 11/11/2026 | GĐ2 (nhánh `feature/database`): schema.sql 9 bảng, connection, config, seed.js (chạy lại được, copy ảnh seed-images → uploads), check.js 22 kiểm tra. 27 địa điểm mẫu, tài khoản admin@travelspot.local / Admin@123, user an/binh/chau@travelspot.local / User@123 |
