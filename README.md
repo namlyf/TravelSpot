@@ -4,7 +4,7 @@ Website và ứng dụng mobile khám phá, đánh giá địa điểm du lịch
 Đồ án môn Lập trình Web/App.
 
 Người dùng chọn tỉnh trên bản đồ SVG → xem thông tin tỉnh → xem địa điểm theo loại
-(FOOD / CAFE / STAY / CHECKIN) → xem chi tiết, đánh giá, lưu yêu thích, đánh dấu tỉnh đã đến (Travel Map).
+(Ăn uống / Du lịch / Chỗ ở) → xem chi tiết, đánh giá, lưu yêu thích, đánh dấu tỉnh đã đến (Travel Map).
 
 ## Vai trò
 
@@ -12,7 +12,7 @@ Người dùng chọn tỉnh trên bản đồ SVG → xem thông tin tỉnh →
 |---|---|---|
 | Guest | Chưa đăng nhập: xem bản đồ, tỉnh, địa điểm, review, gửi liên hệ | Web (mobile chỉ duyệt) |
 | User | Đã đăng nhập: thêm đánh giá, yêu thích, Travel Map, gửi liên hệ (điền sẵn) | Web, mobile |
-| Admin | Quản trị: dashboard, CRUD địa điểm, bật/tắt tỉnh, xoá review, xem phản hồi liên hệ | Web (`/admin`) |
+| Admin | Quản trị: dashboard, CRUD địa điểm, bật/tắt tỉnh, xoá review, xem phản hồi liên hệ | Web (`/admin`), chỉ desktop |
 
 ## Công nghệ
 
@@ -43,12 +43,13 @@ TravelSpot/
 │   │   ├── services/        # truy vấn DB theo nghiệp vụ
 │   │   ├── storage/         # lưu/xoá ảnh
 │   │   └── utils/
-│   ├── seed/                # provinces.json, province_sections.json, places.json
+│   ├── seed/                # provinces.json, places.json
 │   ├── seed-images/         # ảnh mẫu (có commit)
 │   ├── uploads/             # ảnh khi chạy (không commit)
 │   └── data/                # file SQLite .db (không commit)
 ├── web/
 │   ├── index.html, contact.html, ...   # trang chủ (bản đồ + giới thiệu), liên hệ, ...
+│   ├── provinces/           # bài giới thiệu từng tỉnh (HTML tĩnh)
 │   ├── admin/               # trang quản trị
 │   ├── css/  js/
 │   └── assets/              # vn-63-hoangsa-truongsa.svg, icon

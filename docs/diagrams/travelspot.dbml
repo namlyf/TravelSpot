@@ -1,0 +1,108 @@
+// TravelSpot - ERD (bản chốt 11/11/2026)
+// Dán toàn bộ file này vào https://dbdiagram.io để xem sơ đồ.
+// SQLite: thời gian lưu dạng TEXT (ISO 8601, UTC); boolean lưu INTEGER 0/1.
+
+Project TravelSpot {
+  database_type: 'SQLite'
+  Note: '9 bảng. Bài giới thiệu tỉnh là HTML tĩnh (web/provinces/<code>.html), không nằm trong DB.'
+}
+
+Table users {
+  id integer [pk, increment]
+  name text [not null]
+  email text [not null, unique]
+  password_hash text [not null, note: 'bcrypt']
+  role text [not null, default: 'user', note: "CHECK (role IN ('user','admin'))"]
+  created_at text [not null]
+}
+
+Table provinces {
+  id integer [pk, increment]
+  code text [not null, unique, note: 'id path trong vn-63-hoangsa-truongsa.svg (VNHN, VN34...)']
+  name text [not null]
+  is_active integer [not null, default: 0, note: 'CHECK (is_active IN (0,1))']
+  cover_image text [note: 'đường dẫn tương đối, vd provinces/vnhn.jpg']
+}
+
+Table places {
+  id integer [pk, increment]
+  province_id integer [not null]
+  category text [not null, note: "CHECK (category IN ('EAT','VISIT','STAY')) - Ăn uống / Du lịch / Chỗ ở"]
+  name text [not null]
+  address text [not null]
+  description text
+  cover_image text [note: 'ảnh bìa trên thẻ danh sách']
+  created_at text [not null]
+
+  indexes {
+    (province_id, category)
+  }
+}
+
+Table place_images {
+  id integer [pk, increment]
+  place_id integer [not null]
+  file_path text [not null]
+  sort_order integer [not null, default: 0]
+}
+
+Table reviews {
+  id integer [pk, increment]
+  place_id integer [not null]
+  user_id integer [not null]
+  rating integer [not null, note: 'CHECK (rating BETWEEN 1 AND 5)']
+  content text [note: 'không bắt buộc, <= 1000 ký tự (kiểm tra ở API)']
+  created_at text [not null]
+  updated_at text
+
+  indexes {
+    (user_id, place_id) [unique, note: '1 user 1 review / địa điểm']
+    place_id
+  }
+}
+
+Table favorites {
+  user_id integer [not null]
+  place_id integer [not null]
+  created_at text [not null]
+
+  indexes {
+    (user_id, place_id) [pk]
+  }
+}
+
+Table visited_provinces {
+  user_id integer [not null]
+  province_id integer [not null]
+  created_at text [not null]
+
+  indexes {
+    (user_id, province_id) [pk]
+  }
+}
+
+Table contacts {
+  id integer [pk, increment]
+  user_id integer [note: 'NULL khi Guest gửi']
+  name text [not null]
+  email text [not null]
+  message text [not null, note: '<= 2000 ký tự']
+  is_read integer [not null, default: 0]
+  created_at text [not null]
+}
+
+Table daily_views {
+  date text [pk, note: 'YYYY-MM-DD']
+  count integer [not null, default: 0]
+}
+
+// Quan hệ (delete: hành vi khi xoá bản ghi cha)
+Ref: places.province_id > provinces.id [delete: restrict]
+Ref: place_images.place_id > places.id [delete: cascade]
+Ref: reviews.place_id > places.id [delete: cascade]
+Ref: reviews.user_id > users.id [delete: cascade]
+Ref: favorites.user_id > users.id [delete: cascade]
+Ref: favorites.place_id > places.id [delete: cascade]
+Ref: visited_provinces.user_id > users.id [delete: cascade]
+Ref: visited_provinces.province_id > provinces.id [delete: restrict]
+Ref: contacts.user_id > users.id [delete: set null]
