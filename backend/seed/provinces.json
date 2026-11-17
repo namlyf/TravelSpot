@@ -1,0 +1,322 @@
+[
+  {
+    "code": "VN44",
+    "name": "An Giang",
+    "is_active": false
+  },
+  {
+    "code": "VN43",
+    "name": "Bà Rịa - Vũng Tàu",
+    "is_active": false
+  },
+  {
+    "code": "VN54",
+    "name": "Bắc Giang",
+    "is_active": false
+  },
+  {
+    "code": "VN53",
+    "name": "Bắc Kạn",
+    "is_active": false
+  },
+  {
+    "code": "VN55",
+    "name": "Bạc Liêu",
+    "is_active": false
+  },
+  {
+    "code": "VN56",
+    "name": "Bắc Ninh",
+    "is_active": false
+  },
+  {
+    "code": "VN50",
+    "name": "Bến Tre",
+    "is_active": false
+  },
+  {
+    "code": "VN31",
+    "name": "Bình Định",
+    "is_active": false
+  },
+  {
+    "code": "VN57",
+    "name": "Bình Dương",
+    "is_active": false
+  },
+  {
+    "code": "VN58",
+    "name": "Bình Phước",
+    "is_active": false
+  },
+  {
+    "code": "VN40",
+    "name": "Bình Thuận",
+    "is_active": false
+  },
+  {
+    "code": "VN59",
+    "name": "Cà Mau",
+    "is_active": false
+  },
+  {
+    "code": "VNCT",
+    "name": "Cần Thơ",
+    "is_active": false
+  },
+  {
+    "code": "VN04",
+    "name": "Cao Bằng",
+    "is_active": false
+  },
+  {
+    "code": "VNDN",
+    "name": "Đà Nẵng",
+    "is_active": true,
+    "cover_image": "provinces/vndn.jpg"
+  },
+  {
+    "code": "VN33",
+    "name": "Đắk Lắk",
+    "is_active": false
+  },
+  {
+    "code": "VN72",
+    "name": "Đắk Nông",
+    "is_active": false
+  },
+  {
+    "code": "VN71",
+    "name": "Điện Biên",
+    "is_active": false
+  },
+  {
+    "code": "VN39",
+    "name": "Đồng Nai",
+    "is_active": false
+  },
+  {
+    "code": "VN45",
+    "name": "Đồng Tháp",
+    "is_active": false
+  },
+  {
+    "code": "VN30",
+    "name": "Gia Lai",
+    "is_active": false
+  },
+  {
+    "code": "VN03",
+    "name": "Hà Giang",
+    "is_active": false
+  },
+  {
+    "code": "VN63",
+    "name": "Hà Nam",
+    "is_active": false
+  },
+  {
+    "code": "VNHN",
+    "name": "Hà Nội",
+    "is_active": true,
+    "cover_image": "provinces/vnhn.jpg"
+  },
+  {
+    "code": "VN23",
+    "name": "Hà Tĩnh",
+    "is_active": false
+  },
+  {
+    "code": "VN61",
+    "name": "Hải Dương",
+    "is_active": false
+  },
+  {
+    "code": "VNHP",
+    "name": "Hải Phòng",
+    "is_active": true,
+    "cover_image": "provinces/vnhp.jpg"
+  },
+  {
+    "code": "VN73",
+    "name": "Hậu Giang",
+    "is_active": false
+  },
+  {
+    "code": "VNSG",
+    "name": "TP. Hồ Chí Minh",
+    "is_active": true,
+    "cover_image": "provinces/vnsg.jpg"
+  },
+  {
+    "code": "VN14",
+    "name": "Hòa Bình",
+    "is_active": false
+  },
+  {
+    "code": "VN66",
+    "name": "Hưng Yên",
+    "is_active": false
+  },
+  {
+    "code": "VN34",
+    "name": "Khánh Hòa",
+    "is_active": true,
+    "cover_image": "provinces/vn34.jpg"
+  },
+  {
+    "code": "VN47",
+    "name": "Kiên Giang",
+    "is_active": false
+  },
+  {
+    "code": "VN28",
+    "name": "Kon Tum",
+    "is_active": false
+  },
+  {
+    "code": "VN01",
+    "name": "Lai Châu",
+    "is_active": false
+  },
+  {
+    "code": "VN35",
+    "name": "Lâm Đồng",
+    "is_active": false
+  },
+  {
+    "code": "VN09",
+    "name": "Lạng Sơn",
+    "is_active": false
+  },
+  {
+    "code": "VN02",
+    "name": "Lào Cai",
+    "is_active": false
+  },
+  {
+    "code": "VN41",
+    "name": "Long An",
+    "is_active": false
+  },
+  {
+    "code": "VN67",
+    "name": "Nam Định",
+    "is_active": false
+  },
+  {
+    "code": "VN22",
+    "name": "Nghệ An",
+    "is_active": false
+  },
+  {
+    "code": "VN18",
+    "name": "Ninh Bình",
+    "is_active": false
+  },
+  {
+    "code": "VN36",
+    "name": "Ninh Thuận",
+    "is_active": false
+  },
+  {
+    "code": "VN68",
+    "name": "Phú Thọ",
+    "is_active": false
+  },
+  {
+    "code": "VN32",
+    "name": "Phú Yên",
+    "is_active": false
+  },
+  {
+    "code": "VN24",
+    "name": "Quảng Bình",
+    "is_active": false
+  },
+  {
+    "code": "VN27",
+    "name": "Quảng Nam",
+    "is_active": false
+  },
+  {
+    "code": "VN29",
+    "name": "Quảng Ngãi",
+    "is_active": false
+  },
+  {
+    "code": "VN13",
+    "name": "Quảng Ninh",
+    "is_active": false
+  },
+  {
+    "code": "VN25",
+    "name": "Quảng Trị",
+    "is_active": false
+  },
+  {
+    "code": "VN52",
+    "name": "Sóc Trăng",
+    "is_active": false
+  },
+  {
+    "code": "VN05",
+    "name": "Sơn La",
+    "is_active": false
+  },
+  {
+    "code": "VN37",
+    "name": "Tây Ninh",
+    "is_active": false
+  },
+  {
+    "code": "VN20",
+    "name": "Thái Bình",
+    "is_active": false
+  },
+  {
+    "code": "VN69",
+    "name": "Thái Nguyên",
+    "is_active": false
+  },
+  {
+    "code": "VN21",
+    "name": "Thanh Hóa",
+    "is_active": false
+  },
+  {
+    "code": "VN26",
+    "name": "Thừa Thiên Huế",
+    "is_active": false
+  },
+  {
+    "code": "VN46",
+    "name": "Tiền Giang",
+    "is_active": false
+  },
+  {
+    "code": "VN51",
+    "name": "Trà Vinh",
+    "is_active": false
+  },
+  {
+    "code": "VN07",
+    "name": "Tuyên Quang",
+    "is_active": false
+  },
+  {
+    "code": "VN49",
+    "name": "Vĩnh Long",
+    "is_active": false
+  },
+  {
+    "code": "VN70",
+    "name": "Vĩnh Phúc",
+    "is_active": false
+  },
+  {
+    "code": "VN06",
+    "name": "Yên Bái",
+    "is_active": false
+  }
+]

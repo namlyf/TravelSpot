@@ -58,7 +58,7 @@ TravelSpot/
 
 ## Cài đặt và chạy
 
-> Phần này sẽ hoàn thiện khi có code backend (giai đoạn 2–3).
+> Yêu cầu Node.js 20 trở lên. `npm run dev` / `npm start` dùng được từ giai đoạn 3 (khi có `src/server.js`).
 
 ```bash
 # Backend + web
@@ -66,6 +66,7 @@ cd backend
 npm install
 cp .env.example .env      # điền JWT_SECRET, PORT, PUBLIC_BASE_URL
 npm run seed              # tạo DB + dữ liệu mẫu (chạy lại được)
+npm run db:check          # kiểm tra DB: 63 tỉnh khớp bản đồ, ràng buộc
 npm run dev               # http://localhost:3000
 
 # Mobile
@@ -78,8 +79,8 @@ npx expo start            # đặt API base URL = IP LAN của máy chạy backe
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
-| Admin | _(cập nhật sau khi seed)_ | |
-| User | _(cập nhật sau khi seed)_ | |
+| Admin | `admin@travelspot.local` | `Admin@123` |
+| User | `an@travelspot.local`, `binh@travelspot.local`, `chau@travelspot.local` | `User@123` |
 
 ## Quy ước làm việc
 

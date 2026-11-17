@@ -1,0 +1,96 @@
+[
+  {
+    "province": "VNHN", "category": "EAT", "slug": "pho-thin-lo-duc",
+    "name": "Phở Thìn Lò Đúc",
+    "address": "13 Lò Đúc, Hai Bà Trưng, Hà Nội",
+    "description": "Quán phở bò lâu năm nổi tiếng với món phở tái lăn: thịt bò xào nhanh trên lửa lớn, nước dùng ngậy vị gừng, hành. Quán nhỏ, đông khách vào giờ cao điểm buổi sáng."
+  },
+  {
+    "province": "VNHN", "category": "VISIT", "slug": "van-mieu-quoc-tu-giam",
+    "name": "Văn Miếu – Quốc Tử Giám",
+    "address": "58 Quốc Tử Giám, Đống Đa, Hà Nội",
+    "description": "Quần thể di tích thờ Khổng Tử và là trường đại học đầu tiên của Việt Nam, nổi tiếng với các tấm bia tiến sĩ đặt trên lưng rùa đá."
+  },
+  {
+    "province": "VNHN", "category": "STAY", "slug": "sofitel-metropole",
+    "name": "Sofitel Legend Metropole Hà Nội",
+    "address": "15 Ngô Quyền, Hoàn Kiếm, Hà Nội",
+    "description": "Khách sạn kiến trúc Pháp cổ điển xây từ đầu thế kỷ 20, nằm gần Nhà hát Lớn và hồ Hoàn Kiếm."
+  },
+
+  {
+    "province": "VNDN", "category": "EAT", "slug": "mi-quang-ba-mua",
+    "name": "Mì Quảng Bà Mua",
+    "address": "19 Trần Bình Trọng, Hải Châu, Đà Nẵng",
+    "description": "Chuỗi quán mì Quảng quen thuộc của người Đà Nẵng: sợi mì vàng, nước nhưn đậm, ăn kèm bánh tráng nướng và rau sống."
+  },
+  {
+    "province": "VNDN", "category": "VISIT", "slug": "ba-na-hills",
+    "name": "Bà Nà Hills",
+    "address": "Xã Hòa Ninh, huyện Hòa Vang, Đà Nẵng",
+    "description": "Khu du lịch trên núi Chúa với cáp treo dài, Cầu Vàng có đôi bàn tay đá khổng lồ và làng Pháp. Khí hậu mát quanh năm."
+  },
+  {
+    "province": "VNDN", "category": "STAY", "slug": "intercontinental-son-tra",
+    "name": "InterContinental Danang Sun Peninsula Resort",
+    "address": "Bãi Bắc, bán đảo Sơn Trà, Đà Nẵng",
+    "description": "Khu nghỉ dưỡng nằm trên sườn bán đảo Sơn Trà, nhìn ra vịnh biển riêng, nhiều tầng thiết kế theo địa hình đồi."
+  },
+
+  {
+    "province": "VNSG", "category": "EAT", "slug": "pho-hoa-pasteur",
+    "name": "Phở Hòa Pasteur",
+    "address": "260C Pasteur, Quận 3, TP. Hồ Chí Minh",
+    "description": "Tiệm phở lâu năm của Sài Gòn, tô phở đầy đặn ăn kèm rau thơm, giá, quẩy theo kiểu miền Nam."
+  },
+  {
+    "province": "VNSG", "category": "VISIT", "slug": "cho-ben-thanh",
+    "name": "Chợ Bến Thành",
+    "address": "Lê Lợi, Bến Thành, Quận 1, TP. Hồ Chí Minh",
+    "description": "Ngôi chợ biểu tượng của Sài Gòn với cổng tháp đồng hồ, bán đủ đồ lưu niệm, vải vóc và khu ăn uống bên trong."
+  },
+  {
+    "province": "VNSG", "category": "STAY", "slug": "hotel-continental",
+    "name": "Hotel Continental Saigon",
+    "address": "132-134 Đồng Khởi, Quận 1, TP. Hồ Chí Minh",
+    "description": "Khách sạn lâu đời ngay trung tâm Quận 1, cạnh Nhà hát Thành phố, kiến trúc Pháp với sân vườn bên trong."
+  },
+
+  {
+    "province": "VNHP", "category": "EAT", "slug": "banh-da-cua-ba-cu",
+    "name": "Bánh đa cua Bà Cụ",
+    "address": "179 Cầu Đất, Ngô Quyền, Hải Phòng",
+    "description": "Quán bánh đa cua lâu năm: sợi bánh đa đỏ, nước dùng riêu cua, chả lá lốt, rau muống chẻ."
+  },
+  {
+    "province": "VNHP", "category": "VISIT", "slug": "nha-hat-lon-hai-phong",
+    "name": "Nhà hát Lớn Hải Phòng",
+    "address": "Quảng trường Nhà hát, Hoàng Văn Thụ, Hồng Bàng, Hải Phòng",
+    "description": "Công trình kiến trúc Pháp đầu thế kỷ 20 nằm giữa trung tâm thành phố, xung quanh là quảng trường và phố hoa."
+  },
+  {
+    "province": "VNHP", "category": "STAY", "slug": "pullman-hai-phong",
+    "name": "Khách sạn Pullman Hải Phòng (Pullman Hai Phong Grand Hotel)",
+    "address": "12 Trần Phú, Ngô Quyền, Hải Phòng",
+    "description": null
+  },
+
+  {
+    "province": "VN34", "category": "EAT", "slug": "nem-nuong-dang-van-quang",
+    "name": "Nem nướng Đặng Văn Quang",
+    "address": "2-4 Lãn Ông, Xương Huân, Nha Trang, Khánh Hòa",
+    "description": "Quán nem nướng Ninh Hòa nổi tiếng ở Nha Trang, cuốn bánh tráng với rau sống, chuối chát, khế và chấm tương đặc biệt."
+  },
+  {
+    "province": "VN34", "category": "VISIT", "slug": "thap-ba-ponagar",
+    "name": "Tháp Bà Ponagar",
+    "address": "2 Tháng 4, Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "description": "Quần thể đền tháp Chăm cổ trên đồi bên cửa sông Cái, nhìn ra cầu Xóm Bóng; lễ hội tháp Bà diễn ra vào tháng 3 âm lịch."
+  },
+  {
+    "province": "VN34", "category": "STAY", "slug": "vinpearl-resort-nha-trang",
+    "name": "Vinpearl Resort Nha Trang",
+    "address": "Đảo Hòn Tre, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "description": "Khu nghỉ dưỡng trên đảo Hòn Tre có bãi biển riêng, kết nối với VinWonders."
+  }
+]
