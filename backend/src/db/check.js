@@ -37,6 +37,9 @@ ok(n('SELECT COUNT(*) n FROM provinces WHERE is_active = 1') === 5, 'Có 5 tỉn
 console.log('\n2. Dữ liệu seed');
 ok(n('SELECT COUNT(*) n FROM places') > 0, 'Có địa điểm');
 ok(n(`SELECT COUNT(*) n FROM places p JOIN provinces v ON v.id = p.province_id WHERE v.is_active = 0`) === 0, 'Mọi địa điểm thuộc tỉnh active');
+ok(n(`SELECT COUNT(*) n FROM provinces v WHERE v.is_active = 1
+      AND (SELECT COUNT(DISTINCT category) FROM places p WHERE p.province_id = v.id) < 3`) === 0,
+  'Mỗi tỉnh active có đủ 3 loại EAT / VISIT / STAY');
 ok(n(`SELECT COUNT(*) n FROM users WHERE role = 'admin'`) === 1, 'Có đúng 1 admin');
 ok(n(`SELECT COUNT(*) n FROM users WHERE password_hash NOT LIKE '$2%'`) === 0, 'Mật khẩu đều đã băm bcrypt');
 ok(n(`SELECT COUNT(*) n FROM daily_views`) === 30, 'Có lượt truy cập 30 ngày');

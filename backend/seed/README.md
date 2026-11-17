@@ -25,7 +25,8 @@ Sau đó chạy `npm run db:check` để kiểm tra.
 - `province`: mã tỉnh — `VNHN` Hà Nội · `VNDN` Đà Nẵng · `VNSG` TP.HCM · `VNHP` Hải Phòng · `VN34` Khánh Hòa.
 - `category`: `EAT` (Ăn uống: quán ăn, nhà hàng, cafe) · `VISIT` (Du lịch: tham quan, check-in) · `STAY` (Chỗ ở).
 - `slug`: tên ngắn không dấu, nối bằng gạch ngang, **không trùng**. Dùng để đặt tên ảnh và để `samples.json` tham chiếu.
-- Mục tiêu: mỗi tỉnh 10–15 địa điểm (≈5 EAT, 4–5 VISIT, 2–3 STAY). Hiện có **27 địa điểm mẫu** — nhóm kiểm tra lại địa chỉ và bổ sung thêm.
+- Đã chốt (15/11): **mỗi tỉnh 3 địa điểm, đủ 3 loại** (1 EAT, 1 VISIT, 1 STAY) → 15 địa điểm. `npm run db:check` kiểm tra mỗi tỉnh active đủ 3 loại.
+- Hiện là **dữ liệu tạm** — nội dung (tên, địa chỉ, mô tả) sẽ hoàn thiện sau.
 
 ## Ảnh (`backend/seed-images/`, có commit)
 

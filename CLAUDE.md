@@ -37,7 +37,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Tắt active tỉnh:** địa điểm ẩn khỏi trang công khai (danh sách, tìm kiếm, yêu thích) nhưng vẫn giữ trong DB. Admin chỉ thêm địa điểm vào tỉnh active.
 - **Ảnh:** file trên đĩa `backend/uploads/`, DB lưu đường dẫn tương đối; URL ghép từ `PUBLIC_BASE_URL`. Seed copy từ `seed-images/`. JPG/PNG/WebP ≤ 2 MB, tên file ngẫu nhiên.
 - **Thứ tự:** Mobile làm sau khi backend + web xong.
-- **Demo:** 5 tỉnh active — Hà Nội (VNHN), Đà Nẵng (VNDN, chỉ Đà Nẵng cũ), TP.HCM (VNSG), Hải Phòng (VNHP), Khánh Hòa (VN34, tập trung Nha Trang); mỗi tỉnh 10–15 địa điểm.
+- **Demo:** 5 tỉnh active — Hà Nội (VNHN), Đà Nẵng (VNDN, chỉ Đà Nẵng cũ), TP.HCM (VNSG), Hải Phòng (VNHP), Khánh Hòa (VN34, tập trung Nha Trang); mỗi tỉnh **3 địa điểm, đủ 3 loại** EAT/VISIT/STAY (chốt 15/11).
 
 ## 3. Quy ước kỹ thuật
 
@@ -58,7 +58,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 |---|---|---|
 | 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
-| 2 | Database | ⏳ Đang làm — code xong, còn bổ sung dữ liệu + ảnh |
+| 2 | Database | ⏳ Đang làm — code + seed 15 địa điểm xong, còn nội dung địa điểm + ảnh |
 | 3 | Backend | ⬜ |
 | 4 | Web Client (Guest & User) | ⬜ |
 | 5 | Web Admin + System features | ⬜ |
@@ -91,14 +91,15 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 
 ### GĐ 2 — Database
 - [x] `backend/package.json`, `.env.example`, `src/config/index.js` (11/11)
-- [x] `src/db/schema.sql`: users → provinces → places → place_images → reviews → favorites → visited_provinces → contacts → daily_views; index (province_id, category), (province_id, district)
+- [x] `src/db/schema.sql`: users → provinces → places → place_images → reviews → favorites → visited_provinces → contacts → daily_views; index (province_id, category)
 - [x] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys + WAL, chạy schema nếu DB trống
 - [x] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn, 5 tỉnh active
 - [ ] 5 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4)
-- [ ] `seed/places.json`: đã có **27 địa điểm mẫu** (5–6/tỉnh) — nhóm kiểm tra địa chỉ, bổ sung lên 50–75 + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
+- [x] `seed/places.json`: 15 địa điểm = 5 tỉnh × 3 (1 EAT, 1 VISIT, 1 STAY) (15/11)
+- [ ] Hoàn thiện nội dung 15 địa điểm (tên, địa chỉ, mô tả — hiện là dữ liệu tạm) + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
 - [x] `seed/samples.json` + `src/db/seed.js`: admin + 3 user, 17 review, yêu thích, tỉnh đã đến, 3 liên hệ, lượt xem 30 ngày (11/11)
 - [x] `npm run seed` chạy lại được nhiều lần (đã test)
-- [x] `npm run db:check` (`src/db/check.js`): 22 kiểm tra — 63 tỉnh khớp SVG, cascade, restrict, set null, unique, CHECK (đã test đạt 22/22)
+- [x] `npm run db:check` (`src/db/check.js`): 23 kiểm tra — 63 tỉnh khớp SVG, mỗi tỉnh đủ 3 loại, cascade, restrict, set null, unique, CHECK — đạt 23/23 (17/11)
 - [ ] Chạy `npm install` + `npm run seed` + `npm run db:check` trên máy Windows của từng thành viên
 
 ### GĐ 3 — Backend
@@ -109,7 +110,7 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [ ] Admin địa điểm: POST/PUT/DELETE + upload/xoá ảnh (module storage)
 - [ ] Review: GET/POST /places/:id/reviews, PUT /places/:id/reviews/me; GET/DELETE /admin/reviews
 - [ ] Favorite: GET /me/favorites, PUT/DELETE /me/favorites/:placeId
-- [ ] Travel Map: GET /me/visited, PUT/DELETE /me/visited/:provinceId
+- [ ] Travel Map: GET /me/visited, PUT/DELETE /me/visited/:code
 - [ ] Liên hệ: POST /contacts; GET /admin/contacts, PATCH /admin/contacts/:id/read
 - [ ] Middleware đếm lượt truy cập + GET /admin/stats
 - [ ] Rate limit (login, review, liên hệ), escape XSS, ẩn password_hash
@@ -188,3 +189,5 @@ Còn lại:
 | 11/11/2026 | Chốt: **admin chỉ desktop** (bỏ wireframe admin tablet/mobile, bỏ CSS responsive admin). Ảnh wireframe web xếp theo khung hình `web/desktop`, `web/tablet`, `web/mobile` (mỗi thư mục đủ 12 ảnh) |
 | 11/11/2026 | **Chốt xong GĐ1** (use case, ERD, API, wireframe). Wireframe chỉ là tham khảo bố cục, khi code được thay đổi miễn giữ đủ chức năng theo đề, 3 breakpoint và khớp `docs/api.md` |
 | 11/11/2026 | GĐ2 (nhánh `feature/database`): schema.sql 9 bảng, connection, config, seed.js (chạy lại được, copy ảnh seed-images → uploads), check.js 22 kiểm tra. 27 địa điểm mẫu, tài khoản admin@travelspot.local / Admin@123, user an/binh/chau@travelspot.local / User@123 |
+| 15/11/2026 | Chốt seed: giữ 5 tỉnh active; **mỗi tỉnh 3 địa điểm đủ 3 loại** → `places.json` còn 15 (STAY Hải Phòng: Pullman Hải Phòng), nội dung địa điểm làm sau. `samples.json` còn 11 review, 5 yêu thích. `db:check` thêm kiểm tra mỗi tỉnh đủ 3 loại (23 kiểm tra) |
+| 17/11/2026 | Chạy lại `npm run seed` + `npm run db:check`: đạt 23/23 (còn cảnh báo thiếu ảnh seed). Merge `feature/database` vào `main` |
