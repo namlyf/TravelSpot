@@ -37,12 +37,10 @@ TravelSpot/
 │   ├── src/
 │   │   ├── config/          # đọc biến môi trường
 │   │   ├── db/              # kết nối, schema.sql, seed
-│   │   ├── middleware/      # auth, phân quyền, lỗi, đếm lượt truy cập, upload
-│   │   ├── routes/          # auth, provinces, places, reviews, me, contacts, admin
-│   │   ├── controllers/
-│   │   ├── services/        # truy vấn DB theo nghiệp vụ
-│   │   ├── storage/         # lưu/xoá ảnh
-│   │   └── utils/
+│   │   ├── routes/          # xxxRoute.js: khai báo URL → hàm controller
+│   │   ├── controllers/     # xxxController.js: xử lý + truy vấn DB
+│   │   ├── middlewares/     # xxxMiddleware.js: auth, phân quyền, rate limit, đếm lượt truy cập, upload
+│   │   └── utils/           # image.js: ghép URL ảnh, xoá file ảnh
 │   ├── seed/                # provinces.json, places.json
 │   ├── seed-images/         # ảnh mẫu (có commit)
 │   ├── uploads/             # ảnh khi chạy (không commit)

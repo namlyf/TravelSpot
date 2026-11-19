@@ -8,11 +8,11 @@
 //   seed-images/provinces/<code viết thường>.jpg          → ảnh bìa tỉnh
 //   seed-images/places/<code viết thường>/<slug>-1.jpg    → ảnh bìa địa điểm (ảnh số 1)
 //   seed-images/places/<code viết thường>/<slug>-2.jpg …  → bộ ảnh trang chi tiết (gồm cả ảnh 1)
-const fs = require('fs');
-const path = require('path');
-const bcrypt = require('bcryptjs');
-const config = require('../config');
-const { getDb, closeDb } = require('./connection');
+import fs from 'fs';
+import path from 'path';
+import bcrypt from 'bcryptjs';
+import config from '../config/index.js';
+import { getDb, closeDb } from './connection.js';
 
 const IMG_EXT = ['.jpg', '.jpeg', '.png', '.webp'];
 const P = config.paths;

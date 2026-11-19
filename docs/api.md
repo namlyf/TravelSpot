@@ -41,15 +41,12 @@ Thành công:
 { "data": { ... } }
 ```
 
-Danh sách có phân trang:
+Danh sách:
 ```json
 {
   "data": {
     "items": [ ... ],
-    "page": 1,
-    "limit": 12,
-    "total": 57,
-    "total_pages": 5
+    "total": 57
   }
 }
 ```
@@ -81,7 +78,7 @@ Client xử lý chung: **401 → chuyển sang màn đăng nhập (xoá token tr
 
 ### Phân trang
 
-Query `page` (mặc định 1) và `limit` (mặc định 12, tối đa 50).
+**Chưa phân trang** (chốt 19/11 — đồ án quy mô nhỏ): API danh sách trả hết kết quả một lần. Xem mục "Nâng cấp sau" trong `CLAUDE.md`.
 
 ### Ảnh
 
@@ -99,7 +96,6 @@ Chuỗi ISO 8601 UTC, ví dụ `"2026-11-11T03:15:00.000Z"`. Client tự đổi 
 |---|---|
 | `POST /api/auth/login` | 5 lần / 15 phút |
 | `POST /api/auth/register` | 5 lần / giờ |
-| `POST /api/places/:id/reviews`, `PUT .../reviews/me` | 10 lần / 10 phút |
 | `POST /api/contacts` | 3 lần / 10 phút |
 
 ---
@@ -147,9 +143,6 @@ PlaceCard + các trường:
 ```json
 {
   "description": "Quán phở bò tái lăn nổi tiếng...",
-  "images": [
-    { "id": 31, "url": "http://localhost:3000/uploads/places/9f2c1a-2.jpg", "sort_order": 0 }
-  ],
   "created_at": "2026-11-11T03:15:00.000Z",
   "my_review": null
 }
@@ -258,10 +251,10 @@ Chỉ trả địa điểm thuộc **tỉnh active**.
 | `province` | `VNHN` | Mã tỉnh |
 | `category` | `EAT` | `EAT` / `VISIT` / `STAY` |
 | `q` | `phở` | Tìm theo tên, không phân biệt hoa thường |
-| `sort` | `rating` | `rating` (mặc định, điểm cao trước) · `newest` · `name` |
-| `page`, `limit` | `1`, `12` | |
 
-`200`: danh sách phân trang các **PlaceCard**. Không có kết quả → `items: []` (không phải lỗi).
+Luôn sắp **điểm trung bình cao trước** (chưa có review xếp cuối), bằng điểm thì địa điểm mới hơn trước.
+
+`200`: `{ items: PlaceCard[], total }`. Không có kết quả → `items: []` (không phải lỗi).
 
 ### `GET /api/places/:id` — Public*
 `200`: `{ "data": { "...PlaceDetail" } }` · Lỗi: `404` (không có hoặc thuộc tỉnh chưa active).
@@ -279,46 +272,37 @@ Giống `GET /api/places` nhưng **gồm cả tỉnh chưa active**, mỗi item 
 | `name` | ✔ | 2–150 ký tự |
 | `address` | ✔ | ≤ 255 ký tự |
 | `description` | | ≤ 5000 ký tự |
-| `cover` | | 1 file ảnh bìa |
-| `images` | | Tối đa 10 file (bộ ảnh trang chi tiết) |
+| `cover` | | 1 file ảnh bìa (mỗi địa điểm **chỉ 1 ảnh**, chốt 20/11) |
 
-Ảnh: JPG / PNG / WebP, mỗi file ≤ 2 MB. Server tự đặt tên file ngẫu nhiên.
+Ảnh: JPG / PNG / WebP, ≤ 2 MB. Server tự đặt tên file ngẫu nhiên.
 
 `201`: `{ "data": { "...PlaceDetail" } }` · Lỗi: `400`, `401`, `403`, `413`, `415`.
 
 ### `PUT /api/admin/places/:id` — Admin
-`multipart/form-data`, các trường như POST, **gửi trường nào sửa trường đó**.
-Gửi `cover` mới → thay ảnh bìa cũ (xoá file cũ trên đĩa). Bộ ảnh sửa bằng 2 API ảnh bên dưới.
+`multipart/form-data`, **gửi đủ các trường** như POST (chốt 20/11), kiểm tra giống POST.
+Đổi sang tỉnh khác thì tỉnh mới phải active. Gửi `cover` mới → thay ảnh bìa cũ (xoá file cũ trên đĩa); không gửi `cover` → giữ ảnh cũ.
 
 `200`: `{ "data": { "...PlaceDetail" } }` · Lỗi: `400`, `401`, `403`, `404`, `413`, `415`.
 
 ### `DELETE /api/admin/places/:id` — Admin
-Xoá địa điểm + review, yêu thích, bộ ảnh (cascade trong DB) + **xoá file ảnh trên đĩa**.
+Xoá địa điểm + review, yêu thích (cascade trong DB) + **xoá file ảnh bìa trên đĩa**.
 Giao diện admin phải hỏi xác nhận trước khi gọi.
 
 `200`: `{ "data": { "deleted_id": 12 } }` · Lỗi: `401`, `403`, `404`.
-
-### `POST /api/admin/places/:id/images` — Admin
-`multipart/form-data`, trường `images` (tối đa 10 file / lần). Ảnh mới thêm vào cuối bộ ảnh.
-
-`201`: `{ "data": { "images": [ { "id": 40, "url": "...", "sort_order": 3 } ] } }`
-
-### `DELETE /api/admin/places/:id/images/:imageId` — Admin
-Xoá 1 ảnh (cả file trên đĩa). `200`: `{ "data": { "deleted_id": 40 } }` · Lỗi: `404`.
 
 ---
 
 ## 6. Review
 
 ### `GET /api/places/:id/reviews` — Public
-Query: `page`, `limit`. Sắp mới nhất trước.
+Sắp mới nhất trước.
 
-`200`: danh sách phân trang các **Review**, kèm thống kê:
+`200`: danh sách các **Review**, kèm thống kê:
 ```json
 {
   "data": {
     "items": [ { "...Review" } ],
-    "page": 1, "limit": 12, "total": 8, "total_pages": 1,
+    "total": 8,
     "avg_rating": 4.5,
     "rating_counts": { "1": 0, "2": 0, "3": 1, "4": 2, "5": 5 }
   }
@@ -337,17 +321,17 @@ Form hiển thị tên + email của tài khoản (chỉ đọc) — lấy từ 
 
 `201`: `{ "data": { "...Review" } }`
 
-Lỗi: `400`, `401` (Guest), `404`, `409 REVIEW_EXISTS`, `429`.
+Lỗi: `400`, `401` (Guest), `404`, `409 REVIEW_EXISTS`.
 
 ### `PUT /api/places/:id/reviews/me` — User
 Sửa review của chính mình. Body như POST. Server cập nhật `updated_at`.
 
-`200`: `{ "data": { "...Review" } }` · Lỗi: `400`, `401`, `404` (chưa có review để sửa), `429`.
+`200`: `{ "data": { "...Review" } }` · Lỗi: `400`, `401`, `404` (chưa có review để sửa).
 
 > User không tự xoá review; chỉ Admin xoá.
 
 ### `GET /api/admin/reviews` — Admin
-Query: `place_id`, `q` (tìm trong nội dung / tên người viết), `page`, `limit`. Mới nhất trước.
+Query: `place_id` (lọc theo địa điểm, không bắt buộc). Mới nhất trước.
 
 Mỗi item = Review + `user.email` + `place: { id, name, province_code }`.
 
@@ -359,7 +343,7 @@ Mỗi item = Review + `user.email` + `place: { id, name, province_code }`.
 ## 7. Yêu thích
 
 ### `GET /api/me/favorites` — User
-Query: `page`, `limit`. Danh sách phân trang các **PlaceCard** (`is_favorite` luôn `true`),
+`200`: `{ items: PlaceCard[], total }` (`is_favorite` luôn `true`),
 mới lưu trước. Địa điểm thuộc tỉnh bị tắt active được ẩn.
 
 ### `PUT /api/me/favorites/:placeId` — User
@@ -414,7 +398,7 @@ Body:
 `201`: `{ "data": { "id": 7, "created_at": "2026-11-11T03:15:00.000Z" } }` · Lỗi: `400`, `429`.
 
 ### `GET /api/admin/contacts` — Admin
-Query: `unread=1` (chỉ chưa đọc), `page`, `limit`. Mới nhất trước.
+Query: `unread=1` (chỉ chưa đọc). Mới nhất trước.
 
 Item:
 ```json
@@ -484,24 +468,22 @@ Query: `days` (mặc định 30, tối đa 90) — số ngày cho biểu đồ.
 | 11 | POST | `/api/admin/places` | Admin |
 | 12 | PUT | `/api/admin/places/:id` | Admin |
 | 13 | DELETE | `/api/admin/places/:id` | Admin |
-| 14 | POST | `/api/admin/places/:id/images` | Admin |
-| 15 | DELETE | `/api/admin/places/:id/images/:imageId` | Admin |
-| 16 | GET | `/api/places/:id/reviews` | Public |
-| 17 | POST | `/api/places/:id/reviews` | User |
-| 18 | PUT | `/api/places/:id/reviews/me` | User |
-| 19 | GET | `/api/admin/reviews` | Admin |
-| 20 | DELETE | `/api/admin/reviews/:id` | Admin |
-| 21 | GET | `/api/me/favorites` | User |
-| 22 | PUT | `/api/me/favorites/:placeId` | User |
-| 23 | DELETE | `/api/me/favorites/:placeId` | User |
-| 24 | GET | `/api/me/visited` | User |
-| 25 | PUT | `/api/me/visited/:code` | User |
-| 26 | DELETE | `/api/me/visited/:code` | User |
-| 27 | POST | `/api/contacts` | Public* |
-| 28 | GET | `/api/admin/contacts` | Admin |
-| 29 | PATCH | `/api/admin/contacts/:id/read` | Admin |
-| 30 | POST | `/api/visits` | Public |
-| 31 | GET | `/api/admin/stats` | Admin |
+| 14 | GET | `/api/places/:id/reviews` | Public |
+| 15 | POST | `/api/places/:id/reviews` | User |
+| 16 | PUT | `/api/places/:id/reviews/me` | User |
+| 17 | GET | `/api/admin/reviews` | Admin |
+| 18 | DELETE | `/api/admin/reviews/:id` | Admin |
+| 19 | GET | `/api/me/favorites` | User |
+| 20 | PUT | `/api/me/favorites/:placeId` | User |
+| 21 | DELETE | `/api/me/favorites/:placeId` | User |
+| 22 | GET | `/api/me/visited` | User |
+| 23 | PUT | `/api/me/visited/:code` | User |
+| 24 | DELETE | `/api/me/visited/:code` | User |
+| 25 | POST | `/api/contacts` | Public* |
+| 26 | GET | `/api/admin/contacts` | Admin |
+| 27 | PATCH | `/api/admin/contacts/:id/read` | Admin |
+| 28 | POST | `/api/visits` | Public |
+| 29 | GET | `/api/admin/stats` | Admin |
 
 ## 12. Checklist kiểm thử (Postman)
 
