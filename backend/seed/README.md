@@ -5,8 +5,8 @@ Sau đó chạy `npm run db:check` để kiểm tra.
 
 | File | Nội dung |
 |---|---|
-| `provinces.json` | 63 tỉnh. `code` = id path trong `web/assets/vn-63-hoangsa-truongsa.svg`. 5 tỉnh `is_active: true` |
-| `places.json` | Địa điểm của 5 tỉnh active |
+| `provinces.json` | 63 tỉnh. `code` = id path trong `web/assets/vn-63-hoangsa-truongsa.svg`. 3 tỉnh `is_active: true` (VNHN, VNDN, VNHP) |
+| `places.json` | Địa điểm của 3 tỉnh active |
 | `samples.json` | 3 user mẫu, review, yêu thích, tỉnh đã đến, liên hệ |
 
 ## Thêm địa điểm (`places.json`)
@@ -22,10 +22,10 @@ Sau đó chạy `npm run db:check` để kiểm tra.
 }
 ```
 
-- `province`: mã tỉnh — `VNHN` Hà Nội · `VNDN` Đà Nẵng · `VNSG` TP.HCM · `VNHP` Hải Phòng · `VN34` Khánh Hòa.
+- `province`: mã tỉnh — `VNHN` Hà Nội · `VNDN` Đà Nẵng · `VNHP` Hải Phòng.
 - `category`: `EAT` (Ăn uống: quán ăn, nhà hàng, cafe) · `VISIT` (Du lịch: tham quan, check-in) · `STAY` (Chỗ ở).
 - `slug`: tên ngắn không dấu, nối bằng gạch ngang, **không trùng**. Dùng để đặt tên ảnh và để `samples.json` tham chiếu.
-- Đã chốt (15/11): **mỗi tỉnh 3 địa điểm, đủ 3 loại** (1 EAT, 1 VISIT, 1 STAY) → 15 địa điểm. `npm run db:check` kiểm tra mỗi tỉnh active đủ 3 loại.
+- Đã chốt (18/11): **3 thành phố, mỗi thành phố 3 địa điểm đủ 3 loại** (1 EAT, 1 VISIT, 1 STAY) → 9 địa điểm, **mỗi địa điểm 2 review** → 18 review. `npm run db:check` kiểm tra cả hai điều này.
 - Hiện là **dữ liệu tạm** — nội dung (tên, địa chỉ, mô tả) sẽ hoàn thiện sau.
 
 ## Ảnh (`backend/seed-images/`, có commit)

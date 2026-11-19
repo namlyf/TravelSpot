@@ -145,8 +145,7 @@
   {
     "code": "VNSG",
     "name": "TP. Hồ Chí Minh",
-    "is_active": true,
-    "cover_image": "provinces/vnsg.jpg"
+    "is_active": false
   },
   {
     "code": "VN14",
@@ -161,8 +160,7 @@
   {
     "code": "VN34",
     "name": "Khánh Hòa",
-    "is_active": true,
-    "cover_image": "provinces/vn34.jpg"
+    "is_active": false
   },
   {
     "code": "VN47",

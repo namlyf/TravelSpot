@@ -38,25 +38,6 @@
   },
 
   {
-    "province": "VNSG", "category": "EAT", "slug": "pho-hoa-pasteur",
-    "name": "Phở Hòa Pasteur",
-    "address": "260C Pasteur, Quận 3, TP. Hồ Chí Minh",
-    "description": "Tiệm phở lâu năm của Sài Gòn, tô phở đầy đặn ăn kèm rau thơm, giá, quẩy theo kiểu miền Nam."
-  },
-  {
-    "province": "VNSG", "category": "VISIT", "slug": "cho-ben-thanh",
-    "name": "Chợ Bến Thành",
-    "address": "Lê Lợi, Bến Thành, Quận 1, TP. Hồ Chí Minh",
-    "description": "Ngôi chợ biểu tượng của Sài Gòn với cổng tháp đồng hồ, bán đủ đồ lưu niệm, vải vóc và khu ăn uống bên trong."
-  },
-  {
-    "province": "VNSG", "category": "STAY", "slug": "hotel-continental",
-    "name": "Hotel Continental Saigon",
-    "address": "132-134 Đồng Khởi, Quận 1, TP. Hồ Chí Minh",
-    "description": "Khách sạn lâu đời ngay trung tâm Quận 1, cạnh Nhà hát Thành phố, kiến trúc Pháp với sân vườn bên trong."
-  },
-
-  {
     "province": "VNHP", "category": "EAT", "slug": "banh-da-cua-ba-cu",
     "name": "Bánh đa cua Bà Cụ",
     "address": "179 Cầu Đất, Ngô Quyền, Hải Phòng",
@@ -73,24 +54,5 @@
     "name": "Khách sạn Pullman Hải Phòng (Pullman Hai Phong Grand Hotel)",
     "address": "12 Trần Phú, Ngô Quyền, Hải Phòng",
     "description": null
-  },
-
-  {
-    "province": "VN34", "category": "EAT", "slug": "nem-nuong-dang-van-quang",
-    "name": "Nem nướng Đặng Văn Quang",
-    "address": "2-4 Lãn Ông, Xương Huân, Nha Trang, Khánh Hòa",
-    "description": "Quán nem nướng Ninh Hòa nổi tiếng ở Nha Trang, cuốn bánh tráng với rau sống, chuối chát, khế và chấm tương đặc biệt."
-  },
-  {
-    "province": "VN34", "category": "VISIT", "slug": "thap-ba-ponagar",
-    "name": "Tháp Bà Ponagar",
-    "address": "2 Tháng 4, Vĩnh Phước, Nha Trang, Khánh Hòa",
-    "description": "Quần thể đền tháp Chăm cổ trên đồi bên cửa sông Cái, nhìn ra cầu Xóm Bóng; lễ hội tháp Bà diễn ra vào tháng 3 âm lịch."
-  },
-  {
-    "province": "VN34", "category": "STAY", "slug": "vinpearl-resort-nha-trang",
-    "name": "Vinpearl Resort Nha Trang",
-    "address": "Đảo Hòn Tre, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
-    "description": "Khu nghỉ dưỡng trên đảo Hòn Tre có bãi biển riêng, kết nối với VinWonders."
   }
 ]

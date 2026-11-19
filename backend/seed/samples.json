@@ -33,66 +33,115 @@
       "days_ago": 12
     },
     {
-      "user": "c",
-      "place": "pho-thin-lo-duc",
-      "rating": 5,
-      "content": null,
-      "days_ago": 3
-    },
-    {
       "user": "b",
       "place": "van-mieu-quoc-tu-giam",
+      "rating": 5,
+      "content": "Không gian cổ kính, yên tĩnh, rất hợp để tìm hiểu lịch sử.",
+      "days_ago": 18
+    },
+    {
+      "user": "c",
+      "place": "van-mieu-quoc-tu-giam",
       "rating": 4,
-      "content": "Không gian yên tĩnh, nên đi buổi sáng.",
-      "days_ago": 15
+      "content": "Đẹp nhưng cuối tuần đông, nên đi buổi sáng ngày thường.",
+      "days_ago": 6
     },
     {
       "user": "a",
-      "place": "ba-na-hills",
+      "place": "sofitel-metropole",
       "rating": 5,
-      "content": "Cầu Vàng đẹp, cáp treo dài, nhớ mang áo khoác.",
+      "content": "Khách sạn cổ điển, phục vụ chu đáo, vị trí ngay trung tâm.",
       "days_ago": 25
     },
     {
-      "user": "b",
-      "place": "ba-na-hills",
-      "rating": 3,
-      "content": "Cảnh đẹp nhưng rất đông, xếp hàng lâu.",
+      "user": "c",
+      "place": "sofitel-metropole",
+      "rating": 5,
+      "content": "Phòng đẹp, giá khá cao nhưng xứng đáng cho dịp đặc biệt.",
       "days_ago": 9
     },
     {
       "user": "a",
       "place": "mi-quang-ba-mua",
-      "rating": 4,
-      "content": "Mì Quảng đậm đà, giá hợp lý.",
-      "days_ago": 24
+      "rating": 3,
+      "content": "Mì Quảng đậm vị, nhiều topping, giá hợp lý.",
+      "days_ago": 15
+    },
+    {
+      "user": "c",
+      "place": "mi-quang-ba-mua",
+      "rating": 5,
+      "content": "Ăn một lần là nhớ, nước nhân vừa miệng.",
+      "days_ago": 4
+    },
+    {
+      "user": "a",
+      "place": "ba-na-hills",
+      "rating": 5,
+      "content": "Cầu Vàng đẹp, cáp treo rất đáng trải nghiệm.",
+      "days_ago": 14
     },
     {
       "user": "b",
-      "place": "cho-ben-thanh",
-      "rating": 4,
-      "content": "Nhiều đồ lưu niệm, nhớ trả giá.",
-      "days_ago": 11
+      "place": "ba-na-hills",
+      "rating": 3,
+      "content": "Vui nhưng vé hơi đắt, nên đi cả ngày để đáng tiền.",
+      "days_ago": 7
+    },
+    {
+      "user": "b",
+      "place": "intercontinental-son-tra",
+      "rating": 5,
+      "content": "Resort tuyệt đẹp, view biển, yên tĩnh và riêng tư.",
+      "days_ago": 22
+    },
+    {
+      "user": "c",
+      "place": "intercontinental-son-tra",
+      "rating": 5,
+      "content": "Dịch vụ tốt nhưng hơi xa trung tâm thành phố.",
+      "days_ago": 10
     },
     {
       "user": "b",
       "place": "banh-da-cua-ba-cu",
       "rating": 5,
-      "content": "Bánh đa cua chuẩn vị Hải Phòng.",
-      "days_ago": 7
+      "content": "Bánh đa cua chuẩn vị Hải Phòng, nước dùng ngọt thanh.",
+      "days_ago": 16
+    },
+    {
+      "user": "c",
+      "place": "banh-da-cua-ba-cu",
+      "rating": 5,
+      "content": "Ngon, rẻ, quán hơi nhỏ vào giờ cao điểm.",
+      "days_ago": 5
     },
     {
       "user": "a",
-      "place": "thap-ba-ponagar",
-      "rating": 4,
-      "content": "Kiến trúc Chăm đẹp, view sông Cái.",
-      "days_ago": 4
+      "place": "nha-hat-lon-hai-phong",
+      "rating": 3,
+      "content": "Kiến trúc Pháp đẹp, buổi tối lên đèn rất lung linh.",
+      "days_ago": 11
+    },
+    {
+      "user": "c",
+      "place": "nha-hat-lon-hai-phong",
+      "rating": 5,
+      "content": "Điểm check-in đẹp nhất trung tâm Hải Phòng.",
+      "days_ago": 3
+    },
+    {
+      "user": "a",
+      "place": "pullman-hai-phong",
+      "rating": 5,
+      "content": "Khách sạn mới, phòng rộng, view sông Cấm rất đẹp.",
+      "days_ago": 8
     },
     {
       "user": "b",
-      "place": "nem-nuong-dang-van-quang",
-      "rating": 5,
-      "content": "Nước chấm rất ngon.",
+      "place": "pullman-hai-phong",
+      "rating": 4,
+      "content": "Tiện nghi đầy đủ, bữa sáng phong phú, gần Nhà hát Lớn.",
       "days_ago": 2
     }
   ],
@@ -106,16 +155,16 @@
       "place": "ba-na-hills"
     },
     {
-      "user": "a",
-      "place": "thap-ba-ponagar"
-    },
-    {
       "user": "b",
       "place": "van-mieu-quoc-tu-giam"
     },
     {
+      "user": "b",
+      "place": "pullman-hai-phong"
+    },
+    {
       "user": "c",
-      "place": "cho-ben-thanh"
+      "place": "banh-da-cua-ba-cu"
     }
   ],
   "visited": [
@@ -128,16 +177,16 @@
       "province": "VNDN"
     },
     {
-      "user": "a",
-      "province": "VN34"
-    },
-    {
       "user": "b",
       "province": "VNHN"
     },
     {
+      "user": "a",
+      "province": "VNHP"
+    },
+    {
       "user": "c",
-      "province": "VNSG"
+      "province": "VNDN"
     }
   ],
   "contacts": [

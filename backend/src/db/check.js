@@ -32,7 +32,7 @@ const missingInDb = svgIds.filter((c) => !dbCodes.includes(c));
 const missingInSvg = dbCodes.filter((c) => !svgIds.includes(c));
 ok(missingInDb.length === 0 && missingInSvg.length === 0,
   `Mã tỉnh trong DB khớp 100% id path SVG${missingInDb.length + missingInSvg.length ? ` (lệch: ${[...missingInDb, ...missingInSvg].join(', ')})` : ''}`);
-ok(n('SELECT COUNT(*) n FROM provinces WHERE is_active = 1') === 5, 'Có 5 tỉnh active');
+ok(n('SELECT COUNT(*) n FROM provinces WHERE is_active = 1') === 3, 'Có 3 tỉnh active');
 
 console.log('\n2. Dữ liệu seed');
 ok(n('SELECT COUNT(*) n FROM places') > 0, 'Có địa điểm');
@@ -40,6 +40,8 @@ ok(n(`SELECT COUNT(*) n FROM places p JOIN provinces v ON v.id = p.province_id W
 ok(n(`SELECT COUNT(*) n FROM provinces v WHERE v.is_active = 1
       AND (SELECT COUNT(DISTINCT category) FROM places p WHERE p.province_id = v.id) < 3`) === 0,
   'Mỗi tỉnh active có đủ 3 loại EAT / VISIT / STAY');
+ok(n(`SELECT COUNT(*) n FROM places p WHERE (SELECT COUNT(*) FROM reviews r WHERE r.place_id = p.id) <> 2`) === 0,
+  'Mỗi địa điểm có đúng 2 review (dữ liệu seed)');
 ok(n(`SELECT COUNT(*) n FROM users WHERE role = 'admin'`) === 1, 'Có đúng 1 admin');
 ok(n(`SELECT COUNT(*) n FROM users WHERE password_hash NOT LIKE '$2%'`) === 0, 'Mật khẩu đều đã băm bcrypt');
 ok(n(`SELECT COUNT(*) n FROM daily_views`) === 30, 'Có lượt truy cập 30 ngày');
