@@ -1,9 +1,9 @@
 // npm run db:check — kiểm tra DB sau khi seed: số tỉnh khớp bản đồ SVG và các ràng buộc (cascade, unique, CHECK).
 // Mọi thao tác thử đều chạy trong SAVEPOINT rồi ROLLBACK nên không làm thay đổi dữ liệu.
-const fs = require('fs');
-const path = require('path');
-const config = require('../config');
-const { getDb, closeDb } = require('./connection');
+import fs from 'fs';
+import path from 'path';
+import config from '../config/index.js';
+import { getDb, closeDb } from './connection.js';
 
 const db = getDb();
 let pass = 0;

@@ -4,6 +4,7 @@
   "private": true,
   "description": "TravelSpot - backend Express + SQLite dùng chung cho web và mobile",
   "main": "src/server.js",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",

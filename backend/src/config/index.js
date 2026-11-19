@@ -1,8 +1,13 @@
 // Đọc biến môi trường từ backend/.env và gom cấu hình về một chỗ.
-const path = require('path');
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
+// ES Module không có sẵn __dirname nên tự tính
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BACKEND_DIR = path.resolve(__dirname, '..', '..');
-require('dotenv').config({ path: path.join(BACKEND_DIR, '.env') });
+
+dotenv.config({ path: path.join(BACKEND_DIR, '.env') });
 
 const env = process.env;
 
@@ -30,8 +35,4 @@ const config = {
   },
 };
 
-if (!env.JWT_SECRET && require.main && !/seed|check/.test(require.main.filename)) {
-  console.warn('[config] Chưa đặt JWT_SECRET trong .env — đang dùng giá trị mặc định chỉ dành cho máy dev.');
-}
-
-module.exports = config;
+export default config;

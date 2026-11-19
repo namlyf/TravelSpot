@@ -147,7 +147,7 @@ Quan hệ trong sơ đồ:
 | Tác nhân | Admin |
 | Mô tả | Admin xoá vĩnh viễn một địa điểm khỏi hệ thống |
 | Tiền điều kiện | Đăng nhập với role `admin`; địa điểm tồn tại |
-| Hậu điều kiện | Địa điểm, toàn bộ review, yêu thích, bộ ảnh bị xoá khỏi DB; file ảnh bị xoá khỏi `uploads/`; web và mobile không còn thấy địa điểm |
+| Hậu điều kiện | Địa điểm, toàn bộ review, yêu thích bị xoá khỏi DB; file ảnh bìa bị xoá khỏi `uploads/`; web và mobile không còn thấy địa điểm |
 
 **Luồng chính**
 1. Admin mở trang Quản lý địa điểm (`GET /api/admin/places`).
@@ -155,7 +155,7 @@ Quan hệ trong sơ đồ:
 3. Hệ thống hiện hộp xác nhận (tự làm bằng HTML, không dùng `confirm()` của trình duyệt): "Xoá *[tên]*? Toàn bộ X review, Y lượt yêu thích và ảnh sẽ bị xoá vĩnh viễn."
 4. Admin bấm "Xoá vĩnh viễn".
 5. Client gọi `DELETE /api/admin/places/:id`.
-6. Hệ thống lấy danh sách file ảnh (cover + place_images), xoá bản ghi địa điểm (DB tự cascade review, favorites, place_images), rồi xoá các file ảnh trên đĩa.
+6. Hệ thống lấy đường dẫn ảnh bìa, xoá bản ghi địa điểm (DB tự cascade review, favorites), rồi xoá file ảnh trên đĩa.
 7. Trả `200 { deleted_id }`; client bỏ dòng khỏi bảng, hiện "Đã xoá".
 
 **Luồng thay thế / ngoại lệ**

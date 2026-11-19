@@ -6,8 +6,6 @@ Bản 11/11/2026. Wireframe mức thô (khung xám): chỉ chốt **khối nào 
 - `web/desktop/`, `web/tablet/`, `web/mobile/`: ảnh web người dùng, **mỗi thư mục là một khung hình**, đủ 12 ảnh (W1–W9 + W1-popup + W4-guest).
 - `admin/`: ảnh trang quản trị — **admin chỉ có trên desktop** (≥1200px).
 - `mobile/`: ảnh app mobile (Expo), khung điện thoại 390px.
-- `src/`: mã HTML + `wf.css` sinh ra các ảnh. Mở `src/html/*.html` bằng trình duyệt rồi kéo giãn cửa sổ để thấy bố cục đổi theo breakpoint.
-  `wf.css` đã có sẵn 3 ngưỡng (`<800`, `800–1199`, `≥1200`) cho web người dùng — có thể tham khảo khi code CSS thật. Phần admin trong `wf.css` không có media query.
 
 Kích thước chụp web: **desktop 1440px** (≥1200) · **tablet 1024px** (800–1199) · **mobile 390px** (<800). Admin: chỉ 1440px.
 
@@ -33,7 +31,7 @@ Trang quản trị **chỉ thiết kế và hỗ trợ màn hình desktop (≥12
 | W1 | Trang chủ | `W1.png` | `GET /api/provinces` | Bản đồ + Giới thiệu (2 cột → 1 cột). Tỉnh đã mở màu đậm, chưa mở xám, quần đảo chỉ hiển thị. Mobile: nút +/− và tab "Danh sách tỉnh" |
 | W1-popup | Popup quảng cáo | `W1-popup.png` | — | Hiện sau 60s; ✕/"Để sau" → set cookie |
 | W2 | Trang tỉnh | `W2.png` | `GET /api/provinces/:code`, `PUT/DELETE /api/me/visited/:code` | Ảnh bìa, nút "Đã đến", bài HTML tĩnh + khối "Khám phá" (3 loại → W3) |
-| W3 | Danh sách địa điểm | `W3.png` | `GET /api/places` | Chip lọc loại, ô tìm, sắp xếp, phân trang |
+| W3 | Danh sách địa điểm | `W3.png` | `GET /api/places` | Chip lọc loại, ô tìm, sắp xếp (chưa phân trang — chốt 19/11) |
 | W4 | Chi tiết – User | `W4.png` | `GET /api/places/:id`, `GET/POST /api/places/:id/reviews`, `PUT .../reviews/me`, `PUT/DELETE /api/me/favorites/:id` | Ảnh lớn + 4 ảnh nhỏ, thông tin, ♥; form đánh giá (tên/email chỉ đọc) + tổng hợp sao |
 | W4-guest | Chi tiết – Guest | `W4-guest.png` | như trên | Thay form bằng nút "Đăng nhập để đánh giá" |
 | W5 | Đăng nhập | `W5.png` | `POST /api/auth/login` | Admin → /admin/ |
