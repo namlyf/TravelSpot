@@ -41,7 +41,7 @@ API tương ứng: `docs/api.md`.
 | A6 | Xem / xoá review | Admin | Web (desktop) | `GET/DELETE /api/admin/reviews` |
 | A7 | Xem phản hồi liên hệ | Admin | Web (desktop) | `GET /api/admin/contacts`, `PATCH .../read` |
 | S1 | Popup quảng cáo (60 giây, cookie) | Hệ thống | Web | — |
-| S2 | Đếm lượt truy cập | Hệ thống | Web, mobile | middleware, `POST /api/visits` |
+| S2 | Đếm lượt truy cập | Hệ thống | Web | middleware (mobile chưa đếm — chốt 20/11) |
 | S3 | Xác thực JWT | Hệ thống | Web, mobile | middleware |
 | S4 | Kiểm tra phân quyền | Hệ thống | Web, mobile | middleware |
 

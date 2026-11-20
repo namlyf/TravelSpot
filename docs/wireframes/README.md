@@ -68,7 +68,7 @@ Thanh tab dưới: **Khám phá · Yêu thích · Travel Map · Tài khoản**.
 | M8 | Liên hệ | Tài khoản | `POST /api/contacts` |
 | M9 | Tài khoản / hồ sơ | Tài khoản | `GET /api/auth/me`, logout |
 
-Mở app: gọi `POST /api/visits` (đếm lượt) và `GET /api/auth/me` (tự đăng nhập lại nếu còn token).
+Mở app: gọi `GET /api/auth/me` (tự đăng nhập lại nếu còn token).
 
 ## Trạng thái chung (mọi màn)
 
