@@ -420,12 +420,10 @@ Middleware chạy khi Express trả **trang HTML** của web (không đếm requ
 - Nếu chưa có cookie `ts_visit` hoặc giá trị khác ngày hôm nay (giờ Việt Nam) → tăng `daily_views.count` của ngày hôm nay và set cookie `ts_visit=YYYY-MM-DD` hết hạn cuối ngày.
 - Kết quả: 1 lượt / trình duyệt / ngày; F5 nhiều lần không tăng.
 
-### `POST /api/visits` — Public (mobile)
-App gọi 1 lần khi mở; server dùng cùng quy tắc 1 lượt/ngày theo header `X-Device-Id`
-(app tự sinh và lưu UUID). `200`: `{ "data": { "counted": true } }`
+Chỉ đếm lượt truy cập **web** (chốt 20/11). App mobile không đếm — xem mục "Nâng cấp sau" trong `CLAUDE.md`.
 
 ### `GET /api/admin/stats` — Admin
-Query: `days` (mặc định 30, tối đa 90) — số ngày cho biểu đồ.
+Biểu đồ luôn là **30 ngày gần nhất** (chốt 20/11, không có query).
 
 `200`:
 ```json
@@ -447,7 +445,7 @@ Query: `days` (mặc định 30, tối đa 90) — số ngày cho biểu đồ.
 }
 ```
 - `top_places`: 5 địa điểm điểm cao nhất, chỉ tính địa điểm có ≥ 1 review.
-- `views_by_day`: đủ `days` ngày, ngày không có lượt → `count: 0` (để vẽ biểu đồ liền mạch).
+- `views_by_day`: đủ 30 ngày (cũ → mới), ngày không có lượt → `count: 0` (để vẽ biểu đồ liền mạch).
 
 ---
 
@@ -482,10 +480,12 @@ Query: `days` (mặc định 30, tối đa 90) — số ngày cho biểu đồ.
 | 25 | POST | `/api/contacts` | Public* |
 | 26 | GET | `/api/admin/contacts` | Admin |
 | 27 | PATCH | `/api/admin/contacts/:id/read` | Admin |
-| 28 | POST | `/api/visits` | Public |
-| 29 | GET | `/api/admin/stats` | Admin |
+| 28 | GET | `/api/admin/stats` | Admin |
 
 ## 12. Checklist kiểm thử (Postman)
+
+Đã có collection tự kiểm tra phần lớn các mục dưới: `docs/postman/TravelSpot.postman_collection.json` (hướng dẫn `docs/postman/README.md`).
+Các mục còn phải thử tay: upload ảnh > 2 MB / PDF (chọn file trong Postman), hiển thị `<script>` trên web (GĐ4), F5 trang chủ (GĐ4).
 
 - [ ] Không token gọi API User/Admin → `401`; token user gọi API Admin → `403`.
 - [ ] Guest `POST /api/places/:id/reviews` → `401`; review lần 2 → `409`; `PUT .../reviews/me` sửa được.

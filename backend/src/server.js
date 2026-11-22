@@ -5,8 +5,12 @@ import { getDb } from './db/connection.js';
 import authRoute from './routes/authRoute.js';
 import provinceRoute from './routes/provinceRoute.js';
 import placeRoute from './routes/placeRoute.js';
+import reviewRoute from './routes/reviewRoute.js';
+import meRoute from './routes/meRoute.js';
+import contactRoute from './routes/contactRoute.js';
 import adminRoute from './routes/adminRoute.js';
 import { requireAuth, requireAdmin } from './middlewares/authMiddleware.js';
+import { countVisit } from './middlewares/visitMiddleware.js';
 
 const app = express();
 const PORT = config.port;
@@ -18,6 +22,11 @@ app.use(cookieParser());
 app.use('/api/auth', authRoute);
 app.use('/api/provinces', provinceRoute);
 app.use('/api/places', placeRoute);
+app.use('/api/places', reviewRoute); // /api/places/:id/reviews
+app.use('/api/contacts', contactRoute);
+
+// private route (phải đăng nhập)
+app.use('/api/me', requireAuth, meRoute);
 
 // admin route (phải đăng nhập + là admin)
 app.use('/api/admin', requireAuth, requireAdmin, adminRoute);
@@ -37,6 +46,9 @@ app.use((err, req, res, next) => {
 
 // ảnh đã upload
 app.use('/uploads', express.static(config.paths.uploads));
+
+// đếm lượt truy cập khi mở trang web (1 lượt / trình duyệt / ngày)
+app.use(countVisit);
 
 // trang web tĩnh (web/), cho phép gõ /contact thay vì /contact.html
 app.use(express.static(config.paths.web, { extensions: ['html'] }));

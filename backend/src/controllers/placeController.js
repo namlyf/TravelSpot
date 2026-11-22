@@ -6,7 +6,7 @@ const CATEGORIES = ['EAT', 'VISIT', 'STAY'];
 // Câu SELECT dùng chung: địa điểm + tỉnh + điểm trung bình + số review + đã yêu thích chưa
 // Tham số ? đầu tiên là id user (Guest truyền 0 → is_favorite luôn 0)
 // WHERE 1 = 1 để phía sau nối thêm điều kiện bằng AND cho dễ
-const PLACE_SELECT = `
+export const PLACE_SELECT = `
   SELECT pl.id, pl.name, pl.category, pl.address, pl.description, pl.cover_image, pl.created_at,
          pr.code AS province_code, pr.name AS province_name, pr.is_active AS province_active,
          (SELECT ROUND(AVG(rating), 1) FROM reviews WHERE place_id = pl.id) AS avg_rating,
@@ -18,7 +18,7 @@ const PLACE_SELECT = `
 
 // Đổi 1 dòng trong DB sang kiểu PlaceCard của api.md
 // is_favorite chỉ trả khi đã đăng nhập; admin xem thêm province.is_active
-const formatPlaceCard = (row, isLoggedIn, isAdmin) => {
+export const formatPlaceCard = (row, isLoggedIn, isAdmin) => {
   const place = {
     id: row.id,
     name: row.name,

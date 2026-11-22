@@ -45,10 +45,10 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - PK `INTEGER PRIMARY KEY AUTOINCREMENT`; thời gian ISO 8601 UTC; `PRAGMA foreign_keys = ON` mỗi lần mở kết nối.
 - Điểm trung bình / số review tính bằng truy vấn, không lưu sẵn. Xoá cứng.
 - Truy vấn luôn tham số hoá; escape nội dung review khi hiển thị; không bao giờ trả `password_hash`.
-- API: **mọi endpoint có tiền tố `/api`**; đặc tả đầy đủ ở `docs/api.md` (29 endpoint) — code backend/web/mobile phải theo đúng file này, đổi API thì sửa file này trước, rồi cập nhật `docs/API_Design.xlsx` cho khớp.
+- API: **mọi endpoint có tiền tố `/api`**; đặc tả đầy đủ ở `docs/api.md` (28 endpoint) — code backend/web/mobile phải theo đúng file này, đổi API thì sửa file này trước, rồi cập nhật `docs/API_Design.xlsx` cho khớp.
 - Response: `{ data }` / `{ error: { code, message, fields? } }`; mã 400, 401, 403, 404, 409, 413, 415, 429; **chưa phân trang** — API danh sách trả `{ items, total }` (chốt 19/11). Ảnh luôn trả URL đầy đủ.
 - Travel Map dùng mã tỉnh: `PUT/DELETE /api/me/visited/:code`.
-- Đếm lượt truy cập: 1 lượt/session/ngày vào `daily_views`.
+- Đếm lượt truy cập: chỉ web, 1 lượt / trình duyệt / ngày (cookie `ts_visit`) vào `daily_views`; không đếm `/api`, ảnh, CSS, JS, `web/provinces/*.html`.
 - Không commit: `node_modules/`, `.env`, `backend/data/`, `backend/uploads/`.
 - **Mức độ (chốt 19/11):** đồ án trên lớp, quy mô nhỏ → chỉ làm logic cơ bản đủ chức năng theo đề. Phần "làm kỹ" (tối ưu, mở rộng quy mô) không làm ngay mà ghi vào mục **8. Nâng cấp sau**, xong đồ án mới xem lại.
 - **Phong cách code backend (chốt 18/11, theo mẫu project Moji):**
@@ -56,6 +56,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
   - Chia 3 lớp: `routes/xxxRoute.js` (chỉ khai báo URL → hàm) → `controllers/xxxController.js` (logic + SQL viết thẳng, không tách service) → `middlewares/xxxMiddleware.js`.
   - Mỗi controller: `export const ten = async (req, res) => { try { ... } catch (error) { console.error(...); return res.status(500).json(...) } }`; kiểm tra input bằng `if` rồi `return res.status(...).json(...)` ngay; comment tiếng Việt từng bước.
   - Response vẫn đúng `docs/api.md`: `{ data }` / `{ error: { code, message, fields? } }`.
+  - API của user đang đăng nhập (`/api/me/...`) khai báo trong `routes/meRoute.js`, gắn bằng `app.use('/api/me', requireAuth, meRoute)`.
   - Mọi API admin khai báo trong `routes/adminRoute.js`, gắn ở `server.js` bằng `app.use('/api/admin', requireAuth, requireAdmin, adminRoute)`; hàm xử lý vẫn nằm trong controller của từng nhóm (vd `updateProvinceActive` trong `provinceController.js`).
   - Ảnh trả về luôn qua `toImageUrl()`, xoá file ảnh bằng `deleteImage()` (`utils/image.js`). Upload ảnh qua `uploadCover` (`middlewares/uploadMiddleware.js`).
   - `requireAdmin` luôn đặt sau `requireAuth`. Không làm tính năng ngoài `docs/api.md`, không thêm thư viện.
@@ -67,8 +68,8 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 |---|---|---|
 | 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
-| 2 | Database | ⏳ Đang làm — code + seed 9 địa điểm / 18 review xong, còn nội dung địa điểm + ảnh |
-| 3 | Backend | ⏳ Đang làm — xong Nền, Auth, Tỉnh, Địa điểm (public + admin) |
+| 2 | Database | ⏳ Gần xong — code, seed, 12 ảnh xong; còn nội dung 9 địa điểm (dữ liệu tạm) + bài giới thiệu 3 tỉnh (GĐ4) |
+| 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt |
 | 4 | Web Client (Guest & User) | ⬜ |
 | 5 | Web Admin + System features | ⬜ |
 | 6 | Mobile App | ⬜ |
@@ -117,13 +118,13 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Tỉnh: GET /provinces, GET /provinces/:code; PATCH /admin/provinces/:id (19/11) — `routes/provinceRoute.js`, `routes/adminRoute.js`, `controllers/provinceController.js`
 - [x] Địa điểm: GET /places (lọc province, category, q), GET /places/:id (kèm bộ ảnh, is_favorite, my_review) (20/11) — `routes/placeRoute.js`, `controllers/placeController.js`
 - [x] Admin địa điểm: GET danh sách, POST/PUT/DELETE + upload/xoá ảnh bìa (20/11) — thêm vào `placeController.js`, `adminRoute.js`; `middlewares/uploadMiddleware.js`, `utils/image.js`
-- [ ] Review: GET/POST /places/:id/reviews, PUT /places/:id/reviews/me; GET/DELETE /admin/reviews
-- [ ] Favorite: GET /me/favorites, PUT/DELETE /me/favorites/:placeId
-- [ ] Travel Map: GET /me/visited, PUT/DELETE /me/visited/:code
-- [ ] Liên hệ: POST /contacts; GET /admin/contacts, PATCH /admin/contacts/:id/read
-- [ ] Middleware đếm lượt truy cập + GET /admin/stats
-- [ ] Rate limit (login, register ✔ 18/11; còn liên hệ — review bỏ, chốt 20/11), escape XSS, ẩn password_hash
-- [ ] Postman collection → `docs/postman/`; test đủ 3 vai trò (401/403/409)
+- [x] Review: GET/POST /places/:id/reviews, PUT /places/:id/reviews/me; GET/DELETE /admin/reviews (20/11) — `routes/reviewRoute.js`, `controllers/reviewController.js`, thêm 2 dòng vào `adminRoute.js`
+- [x] Favorite: GET /me/favorites, PUT/DELETE /me/favorites/:placeId (20/11) — `routes/meRoute.js`, `controllers/favoriteController.js`
+- [x] Travel Map: GET /me/visited, PUT/DELETE /me/visited/:code (20/11) — `controllers/visitedController.js`, thêm 3 dòng vào `meRoute.js`
+- [x] Liên hệ: POST /contacts; GET /admin/contacts, PATCH /admin/contacts/:id/read (20/11) — `routes/contactRoute.js`, `controllers/contactController.js`
+- [x] Middleware đếm lượt truy cập (chỉ web) + GET /admin/stats (20/11) — `middlewares/visitMiddleware.js`, `controllers/statsController.js`, `utils/date.js`
+- [x] Rate limit: login, register (18/11), liên hệ (20/11); review bỏ (chốt 20/11). Ẩn password_hash: mọi SELECT user chỉ lấy id, name, email, role, created_at. Escape XSS: server lưu nguyên văn, web hiển thị bằng `textContent` (kiểm tra ở GĐ4)
+- [x] Postman collection → `docs/postman/TravelSpot.postman_collection.json` (54 request, 28 API, test sẵn 401/403/404/409; hướng dẫn `docs/postman/README.md`) (22/11)
 
 ### GĐ 4 — Web Client (Guest & User)
 - [ ] CSS nền: biến, layout chung, 3 breakpoint
@@ -211,6 +212,12 @@ Còn lại:
 | 20/11/2026 | GĐ3 phần 4 — Địa điểm: `GET /api/places` (chỉ tỉnh active; lọc `province`, `category` — sai → 400; `q` tìm tên bằng JS để không phân biệt hoa/thường cả chữ có dấu; sắp điểm TB cao trước, chưa có review cuối, bằng điểm thì mới hơn trước; `is_favorite` khi có token), `GET /api/places/:id` (bộ ảnh, `created_at`, `my_review` khi có token; tỉnh tắt → 404). Đã chạy thật: lọc, tìm, yêu thích, tắt/bật tỉnh đều đúng |
 | 20/11/2026 | Chốt: **mỗi địa điểm chỉ 1 ảnh bìa** (bỏ bộ ảnh, bỏ 2 API ảnh → còn 29 API); `PUT /api/admin/places/:id` **gửi đủ các trường**. Đã sửa `api.md`, `API_Design.xlsx`, `use-cases.md`, `GET /api/places/:id` bỏ trường `images` |
 | 20/11/2026 | GĐ3 phần 5 — Admin địa điểm: `GET /api/admin/places` (gồm tỉnh tắt, thêm `province.is_active`), `POST` / `PUT` (multipart, 1 ảnh `cover`, JPG/PNG/WebP ≤ 2 MB → 413/415; tỉnh phải active, sửa mà giữ tỉnh cũ thì không cần; lỗi thì xoá ảnh vừa upload; thay ảnh thì xoá file cũ), `DELETE` (cascade review, yêu thích + xoá file ảnh). Gộp `utils/imageUrl.js` → `utils/image.js`, bỏ thư mục `storage/`. Đã chạy thật với ảnh thật, ảnh 2,1 MB, file PDF; kiểm tra file trên đĩa sau mỗi bước |
+| 20/11/2026 | Nhánh mới `feature/backend-2` (PR #2 `feature/backend` đã merge vào `main`). GĐ3 phần 6 — Review: `GET /api/places/:id/reviews` (mới nhất trước, `avg_rating`, `rating_counts`, không trả email), `POST` (rating nguyên 1–5, content ≤ 1000, trùng → 409), `PUT .../reviews/me` (cập nhật `updated_at`, chưa có → 404), `GET /api/admin/reviews?place_id=` (kèm email, địa điểm), `DELETE /api/admin/reviews/:id`. Địa điểm thuộc tỉnh tắt → 404. Nội dung lưu nguyên văn, web phải dùng `textContent`. Đã chạy thật |
+| 20/11/2026 | Postman: workspace **TravelSpot** (cloud), environment `TravelSpot Local` (baseUrl, tài khoản demo, token tự lưu), collection `TravelSpot API` 9 folder / 28 endpoint kèm test mã lỗi 400/401/403/404/409. Cập nhật theo API mới: bỏ `POST /api/visits`, stats không còn `days`; thêm test yêu thích (idempotent, 404, Guest 401), travel map (mã sai 404), liên hệ (User có token, `is_read` sai 400, 404), stats (User 403). Chưa export ra `docs/postman/` |
+| 20/11/2026 | GĐ3 phần 7 — Yêu thích: `GET /api/me/favorites` (PlaceCard, mới lưu trước, ẩn tỉnh tắt nhưng không xoá), `PUT` (`INSERT OR IGNORE`, gọi lại không lỗi, địa điểm không có / tỉnh tắt → 404), `DELETE` (luôn 200). Thêm `routes/meRoute.js` gắn `requireAuth` ở `server.js`; `placeController.js` export `PLACE_SELECT`, `formatPlaceCard` để dùng lại. Đã chạy thật |
+| 20/11/2026 | GĐ3 phần 8 — Travel Map: `GET /api/me/visited` (mới đánh dấu trước, `visited_count`, `total` = COUNT(provinces)), `PUT /api/me/visited/:code` (`INSERT OR IGNORE`; mã sai → 404, tỉnh tắt → 400 PROVINCE_INACTIVE), `DELETE` (mã sai → 404, tỉnh tắt vẫn bỏ được). Tỉnh bị tắt sau khi đánh dấu vẫn hiện và vẫn tính vào X. Sửa comment `favoriteController.js` cho rõ trường hợp tỉnh bị tắt sau khi yêu thích. Đã chạy thật |
+| 20/11/2026 | Chốt: chỉ đếm lượt truy cập **web** (bỏ `POST /api/visits`), biểu đồ stats **cố định 30 ngày** (bỏ `?days=`) → còn **28 API**; sửa `api.md`, `API_Design.xlsx`, `use-cases.md`, `wireframes/README.md`, ghi vào mục 8. GĐ3 phần 9 — Liên hệ: `POST /api/contacts` (optionalAuth, rate limit 3/10 phút, lưu `user_id` nếu đăng nhập), `GET /api/admin/contacts?unread=1` (+ `unread_count`), `PATCH /api/admin/contacts/:id/read`. Phần 10 — `countVisit` (cookie `ts_visit` hết hạn 0 giờ đêm VN), `GET /api/admin/stats` (số liệu tổng, top 5 địa điểm, 30 ngày đủ ngày). Đã chạy thật |
+| 22/11/2026 | **Xong GĐ3.** Postman collection `docs/postman/TravelSpot.postman_collection.json`: 10 thư mục, 54 request phủ 28 API, tự lưu token / id vào biến, tắt cookie, test mã trạng thái + không lộ `password_hash` / email; tạo địa điểm test rồi xoá ở cuối. Chạy thử 59/59 test đạt. Hướng dẫn + lưu ý rate limit: `docs/postman/README.md` |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 
@@ -223,3 +230,5 @@ Những phần cố ý chưa làm để giữ code đơn giản. Khi nâng cấp
 | Tìm review (admin) | Chỉ lọc theo `place_id` | Thêm `q` tìm trong nội dung / tên người viết |
 | Rate limit review | Không giới hạn (đã có unique 1 review / user / địa điểm) | `rateLimit(10, 10)` cho POST / PUT review |
 | Bộ ảnh địa điểm | Chỉ 1 ảnh bìa (bảng `place_images` có sẵn nhưng không dùng) | Thêm lại trường `images` trong chi tiết + 2 API `POST /api/admin/places/:id/images`, `DELETE .../images/:imageId`; web/app làm khung trượt ảnh |
+| Đếm lượt truy cập mobile | Chỉ đếm web (middleware + cookie) | Thêm `POST /api/visits` theo header `X-Device-Id`, 1 lượt / thiết bị / ngày (cần thêm bảng hoặc cột lưu thiết bị đã đếm) |
+| Số ngày biểu đồ | Cố định 30 ngày | Thêm query `days` (mặc định 30, tối đa 90) cho `GET /api/admin/stats` |
