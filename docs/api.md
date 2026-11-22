@@ -484,6 +484,9 @@ Biểu đồ luôn là **30 ngày gần nhất** (chốt 20/11, không có query
 
 ## 12. Checklist kiểm thử (Postman)
 
+Đã có collection tự kiểm tra phần lớn các mục dưới: `docs/postman/TravelSpot.postman_collection.json` (hướng dẫn `docs/postman/README.md`).
+Các mục còn phải thử tay: upload ảnh > 2 MB / PDF (chọn file trong Postman), hiển thị `<script>` trên web (GĐ4), F5 trang chủ (GĐ4).
+
 - [ ] Không token gọi API User/Admin → `401`; token user gọi API Admin → `403`.
 - [ ] Guest `POST /api/places/:id/reviews` → `401`; review lần 2 → `409`; `PUT .../reviews/me` sửa được.
 - [ ] Token qua cookie (web) và qua `Authorization: Bearer` (Postman/mobile) đều chạy.

@@ -68,8 +68,8 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 |---|---|---|
 | 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
-| 2 | Database | ⏳ Đang làm — code + seed 9 địa điểm / 18 review xong, còn nội dung địa điểm + ảnh |
-| 3 | Backend | ⏳ Đang làm — xong 28 API + đếm lượt truy cập; còn Postman collection |
+| 2 | Database | ⏳ Gần xong — code, seed, 12 ảnh xong; còn nội dung 9 địa điểm (dữ liệu tạm) + bài giới thiệu 3 tỉnh (GĐ4) |
+| 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt |
 | 4 | Web Client (Guest & User) | ⬜ |
 | 5 | Web Admin + System features | ⬜ |
 | 6 | Mobile App | ⬜ |
@@ -124,7 +124,7 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Liên hệ: POST /contacts; GET /admin/contacts, PATCH /admin/contacts/:id/read (20/11) — `routes/contactRoute.js`, `controllers/contactController.js`
 - [x] Middleware đếm lượt truy cập (chỉ web) + GET /admin/stats (20/11) — `middlewares/visitMiddleware.js`, `controllers/statsController.js`, `utils/date.js`
 - [x] Rate limit: login, register (18/11), liên hệ (20/11); review bỏ (chốt 20/11). Ẩn password_hash: mọi SELECT user chỉ lấy id, name, email, role, created_at. Escape XSS: server lưu nguyên văn, web hiển thị bằng `textContent` (kiểm tra ở GĐ4)
-- [ ] Postman collection → `docs/postman/`; test đủ 3 vai trò (401/403/409)
+- [x] Postman collection → `docs/postman/TravelSpot.postman_collection.json` (54 request, 28 API, test sẵn 401/403/404/409; hướng dẫn `docs/postman/README.md`) (22/11)
 
 ### GĐ 4 — Web Client (Guest & User)
 - [ ] CSS nền: biến, layout chung, 3 breakpoint
@@ -217,6 +217,7 @@ Còn lại:
 | 20/11/2026 | GĐ3 phần 7 — Yêu thích: `GET /api/me/favorites` (PlaceCard, mới lưu trước, ẩn tỉnh tắt nhưng không xoá), `PUT` (`INSERT OR IGNORE`, gọi lại không lỗi, địa điểm không có / tỉnh tắt → 404), `DELETE` (luôn 200). Thêm `routes/meRoute.js` gắn `requireAuth` ở `server.js`; `placeController.js` export `PLACE_SELECT`, `formatPlaceCard` để dùng lại. Đã chạy thật |
 | 20/11/2026 | GĐ3 phần 8 — Travel Map: `GET /api/me/visited` (mới đánh dấu trước, `visited_count`, `total` = COUNT(provinces)), `PUT /api/me/visited/:code` (`INSERT OR IGNORE`; mã sai → 404, tỉnh tắt → 400 PROVINCE_INACTIVE), `DELETE` (mã sai → 404, tỉnh tắt vẫn bỏ được). Tỉnh bị tắt sau khi đánh dấu vẫn hiện và vẫn tính vào X. Sửa comment `favoriteController.js` cho rõ trường hợp tỉnh bị tắt sau khi yêu thích. Đã chạy thật |
 | 20/11/2026 | Chốt: chỉ đếm lượt truy cập **web** (bỏ `POST /api/visits`), biểu đồ stats **cố định 30 ngày** (bỏ `?days=`) → còn **28 API**; sửa `api.md`, `API_Design.xlsx`, `use-cases.md`, `wireframes/README.md`, ghi vào mục 8. GĐ3 phần 9 — Liên hệ: `POST /api/contacts` (optionalAuth, rate limit 3/10 phút, lưu `user_id` nếu đăng nhập), `GET /api/admin/contacts?unread=1` (+ `unread_count`), `PATCH /api/admin/contacts/:id/read`. Phần 10 — `countVisit` (cookie `ts_visit` hết hạn 0 giờ đêm VN), `GET /api/admin/stats` (số liệu tổng, top 5 địa điểm, 30 ngày đủ ngày). Đã chạy thật |
+| 22/11/2026 | **Xong GĐ3.** Postman collection `docs/postman/TravelSpot.postman_collection.json`: 10 thư mục, 54 request phủ 28 API, tự lưu token / id vào biến, tắt cookie, test mã trạng thái + không lộ `password_hash` / email; tạo địa điểm test rồi xoá ở cuối. Chạy thử 59/59 test đạt. Hướng dẫn + lưu ý rate limit: `docs/postman/README.md` |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 

@@ -56,7 +56,7 @@ TravelSpot/
 
 ## Cài đặt và chạy
 
-> Yêu cầu Node.js 20 trở lên. `npm run dev` / `npm start` dùng được từ giai đoạn 3 (khi có `src/server.js`).
+> Yêu cầu Node.js 20 trở lên. Trên Windows (cmd) dùng `copy .env.example .env` thay cho `cp`.
 
 ```bash
 # Backend + web
@@ -66,6 +66,8 @@ cp .env.example .env      # điền JWT_SECRET, PORT, PUBLIC_BASE_URL
 npm run seed              # tạo DB + dữ liệu mẫu (chạy lại được)
 npm run db:check          # kiểm tra DB: 63 tỉnh khớp bản đồ, ràng buộc
 npm run dev               # http://localhost:3000
+
+# Test 28 API: Postman → Import docs/postman/TravelSpot.postman_collection.json → Run (xem docs/postman/README.md)
 
 # Mobile
 cd mobile
