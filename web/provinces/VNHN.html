@@ -1,0 +1,84 @@
+<!-- Bài giới thiệu Hà Nội.
+     Chỉ viết phần nội dung (không có <html>, <head>, <body>); province.html tự chèn vào.
+     data-slot="lead"  : đoạn mô tả ngắn hiện trên ảnh bìa
+     data-slot="facts" : khung 3 thông tin dưới ảnh (giữ đúng 3 khối .fact;
+                         data-icon = calendar | weather | transport)
+     Phần còn lại      : các mục chi tiết (mỗi mục 1 <section class="province-section">) -->
+
+<p data-slot="lead">
+  Thủ đô nghìn năm văn hiến bên bờ sông Hồng, Hà Nội hòa quyện giữa bề dày lịch sử và nhịp sống hiện đại.
+  Nổi tiếng với kiến trúc hàng thế kỷ, những hồ nước thanh bình, phố cổ nhộn nhịp và nền ẩm thực đường phố
+  nổi tiếng thế giới, Hà Nội mang đến một chuyến du lịch văn hóa khó quên.
+</p>
+
+<div data-slot="facts">
+  <div class="fact">
+    <span class="fact-icon" data-icon="calendar"></span>
+    <div>
+      <p class="fact-label">Thời điểm tốt nhất</p>
+      <p class="fact-title">Tháng 9 – Tháng 11</p>
+      <p class="fact-text">Mùa thu trời mát, ít mưa, hoa sữa nở khắp phố — lý tưởng để dạo bộ phố cổ.</p>
+    </div>
+  </div>
+  <div class="fact">
+    <span class="fact-icon" data-icon="weather"></span>
+    <div>
+      <p class="fact-label">Khí hậu &amp; thời tiết</p>
+      <p class="fact-title">Nhiệt đới gió mùa, bốn mùa rõ rệt</p>
+      <p class="fact-text">Mùa hè nóng ẩm, mưa nhiều; mùa đông lạnh và khô, có những ngày dưới 10°C.</p>
+    </div>
+  </div>
+  <div class="fact">
+    <span class="fact-icon" data-icon="transport"></span>
+    <div>
+      <p class="fact-label">Cách di chuyển</p>
+      <p class="fact-title">Sân bay Quốc tế Nội Bài</p>
+      <p class="fact-text">Cách trung tâm khoảng 30 km; trong thành phố có xe buýt, taxi và tàu điện trên cao.</p>
+    </div>
+  </div>
+</div>
+
+<section class="province-section">
+  <h2>Các điểm tham quan hàng đầu</h2>
+  <ul class="highlight-list">
+    <li><strong>Hồ Hoàn Kiếm &amp; Đền Ngọc Sơn</strong>Trái tim mang tính biểu tượng của thành phố, nổi bật với Cầu Thê Húc đỏ rực rỡ và lối đi dạo ven hồ yên ả.</li>
+    <li><strong>Khu Phố Cổ</strong>Mê cung nhộn nhịp gồm 36 phố phường lịch sử, mỗi con phố vốn mang tên truyền thống gắn liền với một nghề thủ công hoặc buôn bán cụ thể.</li>
+    <li><strong>Văn Miếu – Quốc Tử Giám</strong>Trường đại học quốc gia đầu tiên của Việt Nam, được xây dựng vào năm 1070, trưng bày kiến trúc truyền thống nguyên sơ và những sân giếng thanh tịnh.</li>
+    <li><strong>Khu di tích Lăng Chủ tịch Hồ Chí Minh</strong>Quần thể di tích lịch sử vĩ đại tưởng nhớ vị lãnh tụ huyền thoại của Việt Nam, bao quanh bởi những khu vườn xanh tươi và các mốc lịch sử quan trọng.</li>
+    <li><strong>Hoàng thành Thăng Long</strong>Di sản Thế giới được UNESCO công nhận, phản ánh bề dày lịch sử hoàng gia qua nhiều thế kỷ và các kho tàng khảo cổ học.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Những trải nghiệm hàng đầu</h2>
+  <ul class="highlight-list">
+    <li><strong>Dạo bước qua Phố Cổ</strong>Khám phá các con hẻm nhỏ hẹp, chiêm ngưỡng nhà ống và ghé qua những ban công quán cà phê ẩn mình.</li>
+    <li><strong>Xem múa rối nước</strong>Trải nghiệm một loại hình nghệ thuật dân gian tiêu biểu của miền Bắc Việt Nam tại Nhà hát Múa rối nước Thăng Long.</li>
+    <li><strong>Đi xích lô</strong>Thưởng thức chuyến tham quan thong thả, thoáng đãng quanh khu vực trung tâm lịch sử với nhịp điệu thư thái.</li>
+    <li><strong>Trải nghiệm Tour Đêm</strong>Khám phá chiều sâu lịch sử Hà Nội sau khi màn đêm buông xuống với các tour đêm độc đáo tại Nhà tù Hỏa Lò hoặc Hoàng thành Thăng Long.</li>
+    <li><strong>Mua sắm tại Chợ đêm Cuối tuần</strong>Khám phá các mặt hàng thủ công, quà lưu niệm và các gian hàng đường phố rực rỡ dọc theo các tuyến phố đi bộ.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Hương vị phải thử</h2>
+  <ul class="highlight-list">
+    <li><strong>Phở Hà Nội</strong>Món mì nước kinh điển của Việt Nam với thịt bò hoặc thịt gà mềm nhừ được chan trong nước dùng thơm lừng.</li>
+    <li><strong>Bún chả</strong>Chả lợn nướng than hoa và thịt ba chỉ ăn kèm bún tươi, rau sống và nước chấm ấm chua ngọt.</li>
+    <li><strong>Cà phê trứng (Cà phê Giảng)</strong>Thức uống huyền thoại của Hà Nội gồm cà phê phin đậm đà phủ bên trên là lớp lòng đỏ trứng đánh bông mịn màng, béo ngậy.</li>
+    <li><strong>Chả cá Lã Vọng</strong>Cá ướp nghệ áp chảo ăn kèm thì là, hành hoa, đậu phộng và bún tươi.</li>
+    <li><strong>Bia hơi</strong>Bia tươi địa phương mát lạnh được thưởng thức trên những chiếc ghế nhựa thấp dọc theo các góc phố nhộn nhịp.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Sự kiện &amp; Lễ hội đặc trưng</h2>
+  <ul class="highlight-list">
+    <li><strong>Tết Nguyên Đán (Tháng 1 – Tháng 2)</strong>Trải nghiệm Hà Nội trong không khí lễ hội rộn ràng nhất, với hoa đào nở rộ, các truyền thống đầy màu sắc và tinh thần tươi vui của năm mới Âm lịch.</li>
+    <li><strong>Tết Trung Thu (Tháng 9 – Tháng 10)</strong>Ngắm nhìn Khu Phố Cổ Hà Nội bừng sáng với đèn lồng rực rỡ, các màn múa lân sôi động và hương vị ngọt ngào của bánh trung thu truyền thống.</li>
+    <li><strong>Lễ hội Mùa thu Hà Nội (Tháng 9 – Tháng 10)</strong>Phải lòng mùa thu quyến rũ của Hà Nội qua các chương trình biểu diễn nghệ thuật sôi động, nghệ thuật thủ công truyền thống và các món ngon theo mùa.</li>
+    <li><strong>Lễ hội Chùa Hương (Tháng 1 – Tháng 3)</strong>Bắt đầu hành trình tâm linh qua những ngọn núi hùng vĩ, đường thủy thanh bình và những ngôi chùa linh thiêng.</li>
+    <li><strong>Lễ hội Cổ Loa (Mùng 6 tháng Giêng Âm lịch)</strong>Bước vào quá khứ cổ xưa của Việt Nam với các nghi lễ lâu đời, màn trình diễn dân gian lôi cuốn và các trò chơi truyền thống.</li>
+    <li><strong>Lễ hội đền Gióng (Mùng 9 tháng Tư Âm lịch)</strong>Khám phá di sản văn hóa thế giới được UNESCO công nhận, nơi các nghi lễ hoành tráng và màn tái hiện trận chiến mang tính biểu tượng làm sống lại một truyền thuyết cổ xưa.</li>
+  </ul>
+</section>

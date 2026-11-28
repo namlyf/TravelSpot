@@ -31,6 +31,8 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Bản đồ:** `web/assets/vn-63-hoangsa-truongsa.svg`. Path trong `#provinces`, `id` = `provinces.code` (VNHN, VNDN, VNSG, VNHP, VN34...), `data-name` = tên tiếng Việt. Nhóm `#islands` (Hoàng Sa → VNDN, Trường Sa → VN34) chỉ hiển thị, không click. Tỉnh chưa active tô xám, không click.
 - **Travel Map:** "đã đến X/63" (mẫu số = COUNT(provinces)). Chỉ đánh dấu được tỉnh active; tỉnh bị tắt sau đó vẫn tính vào X. Đánh dấu tỉnh chưa active → 400.
 - **Yêu thích (chốt 28/11):** **bỏ** để giảm khối lượng (không có trong đề). Bỏ bảng `favorites`, 3 API `/api/me/favorites`, trường `is_favorite`, trang W7, tab/màn M6, nút ♥. Ghi vào mục 8.
+- **Trang tỉnh W2 (chốt 28/11):** bố cục mới — thanh đường dẫn dưới header, ảnh bìa lớn + tên + mô tả ngắn + nút "Xem địa điểm", khung 3 thông tin (thời điểm tốt nhất, khí hậu, di chuyển) đè lên ảnh, rồi bài chi tiết. **Bỏ nút "Đã đến"** ở trang tỉnh (chỉ đánh dấu ở Travel Map) và **bỏ 3 ô loại địa điểm**. Mô tả ngắn + 3 thông tin viết trong file tĩnh `web/provinces/<MÃ>.html` (`data-slot="lead"`, `data-slot="facts"`), API không đổi.
+- **Bỏ trang W3 `places.html` (chốt 28/11):** địa điểm của tỉnh hiện ở cuối trang tỉnh (chip lọc loại + lưới thẻ). `GET /api/places` vẫn giữ (dùng ở trang tỉnh, app).
 - **Popup:** một nội dung mặc định cố định trong web (không có API, không có is_featured).
 - **Giới thiệu:** HTML tĩnh trên trang chủ, cạnh bản đồ.
 - **Liên hệ (chốt 10/11):** trang riêng `web/contact.html` (link trên header + nút cuối phần Giới thiệu): thông tin liên hệ (email, SĐT, địa chỉ, giờ hỗ trợ) + form họ tên, email, nội dung (≤2000 ký tự). Guest tự nhập, User điền sẵn tên/email (lưu kèm user_id). Mobile có màn Liên hệ. Admin: mục Phản hồi, lọc chưa đọc, đánh dấu đã đọc. API: `POST /contacts` (optionalAuth, rate limit), `GET /admin/contacts?unread=`, `PATCH /admin/contacts/:id/read`.
@@ -73,7 +75,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
 | 2 | Database | ⏳ Gần xong — code, seed, 12 ảnh xong; còn nội dung 9 địa điểm (dữ liệu tạm) + bài giới thiệu 3 tỉnh (GĐ4) |
 | 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt. 28/11 bỏ Yêu thích → **25 API**, Postman 53/53 test đạt (28/11) |
-| 4 | Web Client (Guest & User) | ⬜ |
+| 4 | Web Client (Guest & User) | ✅ Xong code (28/11) — 7 trang, đã thử bằng API giả lập ở 390/1024/1440px; **còn chạy thử với server thật** |
 | 5 | Web Admin + System features | ⬜ |
 | 6 | Mobile App | ⬜ |
 | 7 | Integration + Testing + Báo cáo | ⬜ |
@@ -107,7 +109,7 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] `src/db/schema.sql`: users → provinces → places → reviews → visited_provinces → contacts → daily_views; index (province_id, category)
 - [x] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys + WAL, chạy schema nếu DB trống
 - [x] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn, 3 tỉnh active (18/11)
-- [ ] 3 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4)
+- [ ] 3 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4) — bài giới thiệu 3 tỉnh đã có bản **nội dung tạm** (28/11), nhóm sửa lại
 - [x] `seed/places.json`: 9 địa điểm = 3 thành phố × 3 (1 EAT, 1 VISIT, 1 STAY); `samples.json` 18 review = 2/địa điểm (18/11)
 - [ ] Hoàn thiện nội dung 9 địa điểm (tên, địa chỉ, mô tả — hiện là dữ liệu tạm) + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
 - [x] `seed/samples.json` + `src/db/seed.js`: admin + 3 user, 17 review, tỉnh đã đến, 3 liên hệ, lượt xem 30 ngày (11/11)
@@ -130,17 +132,19 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Postman collection → `docs/postman/TravelSpot.postman_collection.json` (54 request, 28 API — 28/11 còn 49 request, 25 API; test sẵn 401/403/404/409; hướng dẫn `docs/postman/README.md`) (22/11)
 
 ### GĐ 4 — Web Client (Guest & User)
-- [ ] CSS nền: biến, layout chung, 3 breakpoint
-- [ ] `js/api.js` (fetch wrapper), header đổi theo trạng thái đăng nhập
-- [ ] Đăng ký / đăng nhập / đăng xuất
-- [ ] Trang chủ: bản đồ SVG (hover tên, click tỉnh active, tỉnh chưa active xám, quần đảo có nhãn) + Giới thiệu tĩnh; màn nhỏ: thu phóng hoặc danh sách tỉnh
-- [ ] Trang tỉnh: cover, tên, nút "Đã đến", chèn bài giới thiệu từ `provinces/<code>.html`
-- [ ] Trang danh sách địa điểm: lọc theo loại (Ăn uống / Du lịch / Chỗ ở), tìm theo tên
-- [ ] Chi tiết địa điểm: thông tin, ảnh, điểm TB, review; form đánh giá / chế độ sửa; Guest thấy nút đăng nhập
-- [ ] Trang Liên hệ: thông tin liên hệ + form (User điền sẵn), báo gửi thành công/lỗi
-- [ ] Travel Map: tô màu tỉnh đã đến, click bật/tắt, "đã đến X/63"
-- [ ] Popup 60 giây + cookie + cách xoá cookie để demo
-- [ ] Loading / lỗi / rỗng ở mọi trang
+- [x] CSS nền: biến, layout chung, 3 breakpoint (28/11) — `web/css/style.css`, màu đỏ `#c62828` / trắng / chữ đen
+- [x] `js/api.js` (fetch wrapper + hàm tiện ích), `js/header.js` (header đổi theo đăng nhập, menu ☰ dưới 800px, footer) (28/11)
+- [x] Đăng ký / đăng nhập / đăng xuất (28/11) — `login.html` + `js/login.js`, `register.html` + `js/register.js`, đăng xuất ở `js/header.js`
+- [x] Trang chủ: bản đồ SVG (hover tên, click tỉnh active, tỉnh chưa active xám, quần đảo có nhãn) + Giới thiệu tĩnh; màn nhỏ: thu phóng hoặc danh sách tỉnh (28/11) — `index.html`, `js/map.js` (dùng chung W8), `js/home.js`
+- [x] Trang tỉnh: đường dẫn, cover, tên, mô tả ngắn, khung 3 thông tin, mục địa điểm cuối trang, chèn bài giới thiệu từ `provinces/<code>.html` (28/11) — `province.html`, `js/province.js`
+- [x] ~~Trang danh sách địa điểm (W3)~~ — **đã bỏ 28/11**, địa điểm hiện ở cuối trang tỉnh
+- [x] Chi tiết địa điểm: thông tin, ảnh, điểm TB, review; form đánh giá / chế độ sửa; Guest thấy nút đăng nhập (28/11) — `place.html`, `js/place.js`
+- [x] Trang Liên hệ: thông tin liên hệ + form (User điền sẵn), báo gửi thành công/lỗi (28/11) — `contact.html`, `js/contact.js`
+- [x] Travel Map: tô màu tỉnh đã đến, click bật/tắt, "đã đến X/63" (28/11) — `travel-map.html`, `js/travel-map.js`
+- [x] Popup 60 giây + cookie + cách xoá cookie để demo (28/11) — `js/popup.js`; `/?demo=1` → hiện sau 5 giây
+- [x] Loading / lỗi / rỗng ở mọi trang (28/11) — `showState()` trong `api.js`
+- [ ] Chạy thử toàn bộ GĐ4 với server thật (`npm run seed` + `npm run dev`), theo mục "Kiểm tra xong chưa" từng trang trong `docs/frontend-guide.md`
+- [ ] Thay nội dung tạm: địa chỉ ở `contact.html` (+ footer trong `header.js`), lead + 3 thông tin của Hà Nội / Đà Nẵng trong `web/provinces/`
 
 ### GĐ 5 — Web Admin + System
 - [ ] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive)
@@ -226,6 +230,23 @@ Còn lại:
 | 28/11/2026 | Chốt **bỏ tính năng Yêu thích** (giảm khối lượng GĐ4/GĐ6, không có trong đề) → còn **25 API, 8 bảng**. Sửa `api.md` (bỏ mục 7, `is_favorite`, `GET /api/places` thành Public), `API_Design.xlsx`; backend: xoá `favoriteController.js`, bỏ 3 route trong `meRoute.js`, bỏ `is_favorite` trong `placeController.js`, bỏ `optionalAuth` ở `GET /api/places`; DB: bỏ bảng `favorites` trong `schema.sql`, `seed.js`, `samples.json`, `check.js` (vẫn 24 kiểm tra); tài liệu: `travelspot.dbml`, `use-cases.md` + `usecase.drawio` (bỏ U4/U5, đánh lại U4–U7), `frontend-guide.md`, `wireframes/README.md` (W7, M6 ghi "đã bỏ"), `TravelSpot.docx`, Postman (bỏ thư mục Yêu thích → 49 request, 53 test). **Đã chạy lại** seed + `db:check` 24/24 + Postman 53/53 (newman, 49 request). **Còn:** xuất lại `ERD.png`, `usecase.png` |
 | 28/11/2026 | Dọn file thừa: xoá wireframe `W7.png` (3 khung hình) + `M6.png` (tính năng Yêu thích đã bỏ), 4 file `.gitkeep` trong `backend/seed-images/` (thư mục đã có ảnh), DB test `backend/data/postman-test.db*`. `ERD.jpg` thay bằng `ERD.png` |
 | 28/11/2026 | Chốt **bỏ bảng `place_images`** (API không dùng từ 20/11) → còn **7 bảng**. Sửa `schema.sql` (đánh lại số 4–7), `seed.js` (chỉ copy ảnh bìa `<slug>-1`), `check.js` (kiểm tra cascade chỉ còn review, vẫn 24 kiểm tra), `seed/README.md`, `travelspot.dbml`, `TravelSpot.docx`; ghi cách làm lại vào mục 8. API không đổi. **Còn:** `npm run seed` + `db:check` trên máy, xuất lại `ERD.png` |
+| 28/11/2026 | GĐ4 bước 0 — Nền chung (nhánh nên dùng: `feature/web`): chốt màu **đỏ `#c62828` / trắng / chữ đen `#111`** (bản đồ: đã đến đỏ, đang mở hồng `#fca5a5`, chưa mở xám). `web/css/style.css` (biến, header đỏ, footer, nút, form, chip, lưới thẻ 4/2/1 cột, trạng thái tải/lỗi/rỗng, 3 breakpoint), `web/js/api.js` (`api()`, `goToLogin`, `CATEGORY_NAMES`, `imageOrDefault`, `formatDate`, `showState`), `web/js/header.js` (`getCurrentUser()` gọi `/api/auth/me` 1 lần; menu Guest/User/Admin; Đăng xuất; footer + link xoá cookie popup), `web/assets/no-image.svg`, `web/index.html` khung tạm |
+| 28/11/2026 | GĐ4 bước 1 — Đăng nhập (W5): `login.html`, `js/login.js` (đã đăng nhập → về trang `next` / admin → `/admin/`; kiểm tra ô trống trên trình duyệt; lỗi 401/429 hiện hộp đỏ; khoá nút khi đang gửi). `api.js` thêm `getNextUrl()` (chỉ nhận đường dẫn nội bộ, chặn `//trang-la.com`), `showFieldErrors`, `clearFieldErrors`, `showAlert`, `hideAlert`. Header: link Đăng ký cũng kèm `next`; ở trang đăng nhập/đăng ký giữ nguyên `next`. Đã thử bằng API giả lập: ô trống, sai mật khẩu, đúng → quay lại `next`, `next` độc hại → về trang chủ |
+| 28/11/2026 | GĐ4 bước 2 — Đăng ký (W6): `register.html`, `js/register.js` (kiểm tra trên trình duyệt cùng điều kiện server: tên 2–50, email hợp lệ ≤100, mật khẩu 6–72, nhập lại khớp — ô nhập lại không gửi lên server; 409 EMAIL_EXISTS hiện dưới ô email; 400 hiện theo `fields`; 429/mất kết nối hiện hộp đỏ; thành công → server đã đăng nhập, về trang `next`). Đã thử bằng API giả lập |
+| 28/11/2026 | GĐ4 bước 3 — Trang chủ (W1): `js/map.js` dùng chung (`loadMap` tải + chèn SVG, `paintMap` tô theo trạng thái visited/active/inactive, tooltip theo chuột, Tab + Enter cho tỉnh bấm được, quần đảo tô theo tỉnh quản lý, không bấm); `js/home.js` (`GET /api/provinces`, tỉnh đang mở tô **đỏ** + bấm → `province.html?code=`, chưa mở xám, tooltip "Hà Nội — 3 địa điểm"; lỗi → bản đồ xám + Thử lại; dưới 800px hiện danh sách tỉnh đang mở); `index.html` (bản đồ trái + Giới thiệu tĩnh phải từ 1200px, xếp dọc dưới 1200px); CSS phần 10–11. Đã thử bằng API giả lập ở 1440/1024/390px |
+| 28/11/2026 | GĐ4 bước 4 — Trang tỉnh (W2): `province.html`, `js/province.js` (`GET /api/provinces/:code`; ảnh bìa + tên; nút "Đánh dấu đã đến" / "✓ Đã đến" gọi `PUT/DELETE /api/me/visited/:code`, báo "Bạn đã đến X/63 tỉnh"; Guest bấm → đăng nhập, admin ẩn nút; 3 ô Ăn uống / Du lịch / Chỗ ở kèm số lượng → `places.html?province=&category=`; tải bài giới thiệu từ `content_url`, thiếu bài → "Chưa có bài giới thiệu"; 404 → "Không tìm thấy tỉnh"). Bài giới thiệu `web/provinces/VNHN.html`, `VNDN.html`, `VNHP.html` là **nội dung tạm**. CSS phần 12. Đã thử bằng API giả lập |
+| 28/11/2026 | Sửa trang tỉnh theo thiết kế mới: đường dẫn "⌂ Bản đồ / Tên tỉnh" trên ảnh, bỏ nút "Đã đến" và 3 ô Khám phá, thêm mô tả ngắn + nút "Xem N địa điểm" trên ảnh và khung 3 thông tin (📅 thời điểm tốt nhất, 🌡️ khí hậu, ✈️ di chuyển) đè lên mép ảnh. File `provinces/*.html` thêm `data-slot="lead"` và `data-slot="facts"` (nội dung vẫn tạm). Sửa `frontend-guide.md` mục W2 |
+| 28/11/2026 | Trang tỉnh: đổi font có chân sang **Playfair Display** (tên tỉnh, tiêu đề mục) + **Noto Serif** (mô tả) qua Google Fonts ở `province.html` (Georgia lỗi dấu tiếng Việt; dự phòng Times New Roman); thay emoji bằng icon SVG tự vẽ (lịch, nhiệt kế, tàu) qua `data-icon` = calendar / weather / transport trong `province.js`. Nội dung 3 tỉnh theo bản nhóm gửi: lead + 3 thông tin + 4 mục (điểm đến, trải nghiệm, ẩm thực, lễ hội) dạng `<section class="province-section">` + `<ul class="highlight-list">`, hiện 2 cột từ 1200px |
+| 28/11/2026 | Trang tỉnh hiện luôn **mục "Địa điểm ở …"** ở cuối trang: `GET /api/places?province=<MÃ>` lấy 1 lần, chip Tất cả / Ăn uống / Du lịch / Chỗ ở kèm số lượng (lọc trên trình duyệt), lưới thẻ; nút trên ảnh bìa cuộn xuống `#places`. Thẻ địa điểm tách thành `js/place-card.js` (`createPlaceCard()`, dùng lại ở W3). Sửa `frontend-guide.md` W2 |
+| 28/11/2026 | Trang tỉnh: bỏ nút "Xem N địa điểm ở …" trên ảnh bìa (địa điểm đã hiện ở cuối trang) |
+| 28/11/2026 | GĐ4 bước 5 — Danh sách địa điểm (W3): `places.html`, `js/places.js` (`GET /api/places` lọc ở server theo `province`, `category`, `q`; ô tìm gõ xong 300ms mới gọi, Enter tìm ngay; ô chọn tỉnh từ `GET /api/provinces?active=1`; chip loại; bộ lọc ghi lên URL bằng `history.replaceState`; tiêu đề "Địa điểm ở …"; thẻ hiện tên tỉnh khi không lọc tỉnh; rỗng → "Không có địa điểm phù hợp" + "Xoá bộ lọc"; `?category=` sai thì bỏ qua). Đã thử bằng API giả lập |
+| 28/11/2026 | Chốt **bỏ W3**: xoá `web/places.html`, `web/js/places.js`, CSS bộ lọc, link "Tất cả địa điểm" ở footer; sửa `frontend-guide.md`, `wireframes/README.md`. Xoá `web/provinces/.gitkeep` |
+| 28/11/2026 | GĐ4 bước 6 — Chi tiết địa điểm (W4): `place.html`, `js/place.js`. Đường dẫn "⌂ Bản đồ / Tỉnh / Địa điểm"; ảnh trái + thông tin phải (loại, tên, sao + điểm TB + số đánh giá, địa chỉ, nút "‹ Quay lại <tỉnh>" về `province.html#places`, mô tả giữ xuống dòng); khu Đánh giá: form (Guest → "Đăng nhập để đánh giá", admin ẩn, User: tên + email chỉ đọc, chọn 1–5 sao, nội dung ≤1000 + đếm ký tự; có `my_review` → điền sẵn, nút "Cập nhật đánh giá"; POST / PUT rồi tải lại điểm + danh sách; 409 → chuyển chế độ sửa), danh sách đánh giá hiện 5 + "Xem thêm" (chia trên trình duyệt), "(đã sửa)" khi có `updated_at`, tổng hợp 5★→1★ bên phải. Nội dung đánh giá gán bằng `textContent` (đã thử `<script>alert(1)</script>` không chạy). Font Playfair / Noto Serif. Đã thử bằng API giả lập: Guest, User mới, User đã đánh giá, admin, 404, 390px. Lưu ý: file sửa bằng lệnh ở máy làm việc của Claude có thể chép sang máy chậm → luôn so md5 sau khi ghi |
+| 28/11/2026 | GĐ4 bước 7 — Travel Map (W8): `travel-map.html`, `js/travel-map.js` (dùng lại `map.js`; Guest → đăng nhập, admin → "Tài khoản quản trị không dùng Travel Map"; `GET /api/provinces` + `GET /api/me/visited`; tô 3 màu đã đến đỏ / đang mở hồng / chưa mở xám; bấm tỉnh → `PUT`/`DELETE /api/me/visited/:code`, cập nhật "X / 63 tỉnh", thanh tiến độ, % ; tỉnh đã đến nhưng bị tắt vẫn bấm để bỏ được; danh sách nút bật/tắt tỉnh đang mở (tiện trên điện thoại) + chip tỉnh đã đến). CSS phần 14. Đã thử bằng API giả lập |
+| 28/11/2026 | Travel Map: bỏ danh sách nút "Tỉnh đang mở" và chip "Tỉnh đã đến" bên phải, chỉ giữ khung "X / 63 tỉnh" + thanh tiến độ; đánh dấu bằng cách bấm trên bản đồ |
+| 28/11/2026 | GĐ4 bước 8 — Liên hệ (W9): `contact.html`, `js/contact.js` (thông tin liên hệ viết sẵn: email, điện thoại, địa chỉ, giờ hỗ trợ + icon SVG tự vẽ; form họ tên / email / nội dung 10–2000 + đếm ký tự; kiểm tra trên trình duyệt cùng điều kiện server; User điền sẵn tên + email; admin ẩn form, nhắc xem ở Quản trị → Phản hồi; gửi xong báo cảm ơn + xoá ô nội dung; 429 hiện hộp đỏ). Địa chỉ trong trang là **nội dung tạm**. CSS phần 15. Đã thử bằng API giả lập |
+| 28/11/2026 | GĐ4 bước 9 — Popup quảng cáo (S1): `web/js/popup.js` nạp ở `index.html` (60 giây, không có cookie `ts_popup_closed` mới hiện; nội dung viết sẵn trong `POPUP_AD`: Sun World Ba Na Hills → `/place.html?id=5`, ảnh `web/assets/popup-ba-na-hills.jpg` copy từ seed-images; ✕ hoặc Esc → set cookie 30 ngày; "Xem ngay" không set cookie; link footer xoá cookie; `?demo=1` → 5 giây). CSS phần 16. Đã thử bằng đồng hồ giả lập: 59s chưa hiện, 61s hiện, đóng → tải lại không hiện, xoá cookie → hiện lại |
+| 28/11/2026 | GĐ4 bước 10 — Rà soát: so md5 24 file web máy ↔ Claude khớp; `innerHTML` chỉ dùng cho khung viết sẵn / SVG / bài tỉnh của nhóm, dữ liệu người dùng luôn `textContent`; link nội bộ đều tồn tại (trừ `/admin/` — GĐ5); chạy 7 trang × 3 khung hình (390/1024/1440) bằng API giả lập: không lỗi JS, không tràn ngang, không ảnh vỡ; đếm lượt truy cập bỏ qua `provinces/*.html`, ảnh, CSS, JS. Sửa: ảnh trang chi tiết địa điểm tối đa 440px chiều cao dưới 1200px. Ghi chú: Guest mở trang nào console cũng có dòng "401" của `/api/auth/me` — đúng thiết kế API, không phải lỗi. **Xong code GĐ4** |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 

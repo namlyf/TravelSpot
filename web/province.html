@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tỉnh thành — TravelSpot</title>
+  <!-- font có chân hỗ trợ đầy đủ tiếng Việt (chỉ là font chữ, không phải thư viện giao diện) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Đường dẫn: dưới header, trên ảnh -->
+    <nav class="breadcrumb-bar" aria-label="Đường dẫn">
+      <div class="container">
+        <a href="/">⌂ Bản đồ</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current" id="province-crumb"></span>
+      </div>
+    </nav>
+
+    <!-- đang tải / lỗi / không tìm thấy -->
+    <div id="province-status" class="container"></div>
+
+    <div id="province-page" class="hidden">
+      <!-- Ảnh bìa + tên + mô tả ngắn -->
+      <section class="province-hero">
+        <img id="province-cover" class="province-hero-img" src="/assets/no-image.svg" alt="">
+        <div class="province-hero-overlay">
+          <div class="container">
+            <h1 id="province-name"></h1>
+            <div id="province-lead" class="province-lead"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khung 3 thông tin: thời điểm tốt nhất, khí hậu, di chuyển -->
+      <div class="container">
+        <section id="province-facts" class="province-facts hidden" aria-label="Thông tin nhanh"></section>
+      </div>
+
+      <!-- Bài giới thiệu chi tiết -->
+      <div class="container section">
+        <article class="province-content" id="province-content"></article>
+      </div>
+
+      <!-- Địa điểm của tỉnh: GET /api/places?province=<MÃ> -->
+      <section class="container section province-places" id="places" aria-labelledby="places-title">
+        <h2 id="places-title">Địa điểm</h2>
+        <div class="chips" id="category-chips" role="group" aria-label="Lọc theo loại">
+          <button class="chip active" type="button" data-category="">Tất cả</button>
+          <button class="chip" type="button" data-category="EAT">Ăn uống</button>
+          <button class="chip" type="button" data-category="VISIT">Du lịch</button>
+          <button class="chip" type="button" data-category="STAY">Chỗ ở</button>
+        </div>
+        <div id="places-status"></div>
+        <div class="card-grid" id="places-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/place-card.js"></script>
+  <script src="/js/province.js"></script>
+</body>
+</html>

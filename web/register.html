@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký — TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <div class="form-card">
+        <h1>Đăng ký</h1>
+        <p class="muted">Tạo tài khoản để đánh giá địa điểm và đánh dấu tỉnh đã đến.</p>
+
+        <!-- thông báo lỗi chung (mất kết nối, đăng ký quá nhiều lần…) -->
+        <div id="register-alert" class="hidden" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="name">Họ tên</label>
+            <input class="input" type="text" id="name" name="name" autocomplete="name"
+                   maxlength="50" placeholder="Nguyễn Văn A" required>
+            <div class="field-error" data-for="name"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email"
+                   maxlength="100" placeholder="ten@example.com" required>
+            <div class="field-error" data-for="email"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password"
+                   maxlength="72" placeholder="Từ 6 ký tự" required>
+            <div class="field-error" data-for="password"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password2">Nhập lại mật khẩu</label>
+            <input class="input" type="password" id="password2" name="password2" autocomplete="new-password"
+                   maxlength="72" required>
+            <div class="field-error" data-for="password2"></div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="register-submit">Đăng ký</button>
+        </form>
+
+        <p class="muted" style="margin-top: 16px; text-align: center">
+          Đã có tài khoản? <a id="login-link" href="/login.html">Đăng nhập</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

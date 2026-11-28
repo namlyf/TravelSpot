@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <div class="form-card">
+        <h1>Đăng nhập</h1>
+        <p class="muted">Đăng nhập để khám phá Việt Nam.</p>
+
+        <!-- thông báo lỗi chung (sai mật khẩu, quá số lần thử…) -->
+        <div id="login-alert" class="hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email"
+                   placeholder="ten@example.com" required>
+            <div class="field-error" data-for="email"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input class="input" type="password" id="password" name="password" autocomplete="current-password"
+                   required>
+            <div class="field-error" data-for="password"></div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit">Đăng nhập</button>
+        </form>
+
+        <p class="muted" style="margin-top: 16px; text-align: center">
+          Chưa có tài khoản? <a id="register-link" href="/register.html">Đăng ký</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
