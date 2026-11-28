@@ -3,22 +3,20 @@ import { toImageUrl, deleteImage } from '../utils/image.js';
 
 const CATEGORIES = ['EAT', 'VISIT', 'STAY'];
 
-// Câu SELECT dùng chung: địa điểm + tỉnh + điểm trung bình + số review + đã yêu thích chưa
-// Tham số ? đầu tiên là id user (Guest truyền 0 → is_favorite luôn 0)
+// Câu SELECT dùng chung: địa điểm + tỉnh + điểm trung bình + số review
 // WHERE 1 = 1 để phía sau nối thêm điều kiện bằng AND cho dễ
-export const PLACE_SELECT = `
+const PLACE_SELECT = `
   SELECT pl.id, pl.name, pl.category, pl.address, pl.description, pl.cover_image, pl.created_at,
          pr.code AS province_code, pr.name AS province_name, pr.is_active AS province_active,
          (SELECT ROUND(AVG(rating), 1) FROM reviews WHERE place_id = pl.id) AS avg_rating,
-         (SELECT COUNT(*) FROM reviews WHERE place_id = pl.id) AS review_count,
-         EXISTS (SELECT 1 FROM favorites WHERE place_id = pl.id AND user_id = ?) AS is_favorite
+         (SELECT COUNT(*) FROM reviews WHERE place_id = pl.id) AS review_count
   FROM places pl
   JOIN provinces pr ON pr.id = pl.province_id
   WHERE 1 = 1`;
 
 // Đổi 1 dòng trong DB sang kiểu PlaceCard của api.md
-// is_favorite chỉ trả khi đã đăng nhập; admin xem thêm province.is_active
-export const formatPlaceCard = (row, isLoggedIn, isAdmin) => {
+// admin xem thêm province.is_active
+const formatPlaceCard = (row, isAdmin) => {
   const place = {
     id: row.id,
     name: row.name,
@@ -30,7 +28,6 @@ export const formatPlaceCard = (row, isLoggedIn, isAdmin) => {
     review_count: row.review_count,
   };
   if (isAdmin) place.province.is_active = row.province_active === 1;
-  if (isLoggedIn) place.is_favorite = row.is_favorite === 1;
   return place;
 };
 
@@ -38,15 +35,14 @@ export const formatPlaceCard = (row, isLoggedIn, isAdmin) => {
 // onlyActive = true: chỉ tìm trong tỉnh đang bật (trang công khai)
 const findPlaceDetail = (id, user, onlyActive) => {
   const db = getDb();
-  const userId = user ? user.id : 0;
 
   let sql = `${PLACE_SELECT} AND pl.id = ?`;
   if (onlyActive) sql += ' AND pr.is_active = 1';
-  const row = db.prepare(sql).get(userId, id);
+  const row = db.prepare(sql).get(id);
   if (!row) return null;
 
   const place = {
-    ...formatPlaceCard(row, !!user, !onlyActive),
+    ...formatPlaceCard(row, !onlyActive),
     description: row.description,
     created_at: row.created_at,
   };
@@ -79,7 +75,6 @@ const findPlaceDetail = (id, user, onlyActive) => {
 // Danh sách địa điểm có lọc, dùng chung cho trang công khai và trang admin
 const listPlaces = (req, res, isAdmin) => {
   const db = getDb();
-  const userId = req.user ? req.user.id : 0;
 
   // lấy input
   const province = (req.query.province || '').trim().toUpperCase();
@@ -99,7 +94,7 @@ const listPlaces = (req, res, isAdmin) => {
 
   // ghép điều kiện lọc
   let sql = PLACE_SELECT;
-  const params = [userId];
+  const params = [];
   if (!isAdmin) {
     sql += ' AND pr.is_active = 1'; // trang công khai chỉ thấy tỉnh đang bật
   }
@@ -122,7 +117,7 @@ const listPlaces = (req, res, isAdmin) => {
     rows = rows.filter((row) => row.name.toLowerCase().includes(q));
   }
 
-  const items = rows.map((row) => formatPlaceCard(row, !!req.user, isAdmin));
+  const items = rows.map((row) => formatPlaceCard(row, isAdmin));
   return res.status(200).json({ data: { items, total: items.length } });
 };
 
@@ -296,7 +291,7 @@ export const deletePlace = (req, res) => {
       return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không tìm thấy địa điểm' } });
     }
 
-    // xoá địa điểm (DB tự xoá review, yêu thích nhờ ON DELETE CASCADE)
+    // xoá địa điểm (DB tự xoá review nhờ ON DELETE CASCADE)
     db.prepare('DELETE FROM places WHERE id = ?').run(id);
 
     // xoá file ảnh bìa trên đĩa (DB không tự xoá file)

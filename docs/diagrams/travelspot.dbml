@@ -4,7 +4,7 @@
 
 Project TravelSpot {
   database_type: 'SQLite'
-  Note: '9 bảng. Bài giới thiệu tỉnh là HTML tĩnh (web/provinces/<code>.html), không nằm trong DB.'
+  Note: '7 bảng (28/11 bỏ bảng favorites, place_images). Bài giới thiệu tỉnh là HTML tĩnh (web/provinces/<code>.html), không nằm trong DB.'
 }
 
 Table users {
@@ -39,13 +39,6 @@ Table places {
   }
 }
 
-Table place_images {
-  id integer [pk, increment]
-  place_id integer [not null]
-  file_path text [not null]
-  sort_order integer [not null, default: 0]
-}
-
 Table reviews {
   id integer [pk, increment]
   place_id integer [not null]
@@ -58,16 +51,6 @@ Table reviews {
   indexes {
     (user_id, place_id) [unique, note: '1 user 1 review / địa điểm']
     place_id
-  }
-}
-
-Table favorites {
-  user_id integer [not null]
-  place_id integer [not null]
-  created_at text [not null]
-
-  indexes {
-    (user_id, place_id) [pk]
   }
 }
 
@@ -98,11 +81,8 @@ Table daily_views {
 
 // Quan hệ (delete: hành vi khi xoá bản ghi cha)
 Ref: places.province_id > provinces.id [delete: restrict]
-Ref: place_images.place_id > places.id [delete: cascade]
 Ref: reviews.place_id > places.id [delete: cascade]
 Ref: reviews.user_id > users.id [delete: cascade]
-Ref: favorites.user_id > users.id [delete: cascade]
-Ref: favorites.place_id > places.id [delete: cascade]
 Ref: visited_provinces.user_id > users.id [delete: cascade]
 Ref: visited_provinces.province_id > provinces.id [delete: restrict]
 Ref: contacts.user_id > users.id [delete: set null]

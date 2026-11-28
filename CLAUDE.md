@@ -10,7 +10,7 @@ Tài liệu đầy đủ: `docs/TravelSpot.docx` (bản chốt 11/11/2026). Đ�
 ## 1. Bối cảnh
 
 TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịch Việt Nam qua bản đồ SVG.
-Đồ án môn học, nhóm 3 người. Vai trò: Guest (web), User (web + mobile), Admin (web `/admin`, **chỉ desktop**).
+Đồ án môn học, nhóm 3 người. Vai trò: Guest (chỉ web), User (web + mobile), Admin (web `/admin`, **chỉ desktop**). **App bắt buộc đăng nhập** (chốt 23/11).
 
 **Ràng buộc từ đề (dễ mất điểm):**
 - Không dùng thư viện UI dựng sẵn / không copy code (phạt -10). Web: HTML/CSS/JS thuần. Mobile: tự viết component bằng View/Text/Pressable.
@@ -27,25 +27,27 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Review địa điểm:** chỉ User đăng nhập; sao 1–5 bắt buộc, chữ tuỳ chọn (≤1000 ký tự); `unique(user_id, place_id)`; sửa được; chỉ Admin xoá. Form hiện tên + email tài khoản (chỉ đọc). POST lần 2 → 409; Guest POST → 401.
 - **Tỉnh (chốt 11/11):** 63 tỉnh (ranh giới trước sáp nhập 2025). DB chỉ lưu `id, code, name, is_active, cover_image`; admin chỉ bật/tắt `is_active`. Bài giới thiệu tỉnh là **HTML tĩnh** `web/provinces/<code>.html` (chỉ phần nội dung), `province.html` fetch rồi chèn vào. Không có `province_sections`, không có `summary`. Mobile chỉ hiện ảnh bìa, tên, danh sách địa điểm.
 - **Loại địa điểm (chốt 11/11):** `EAT` = Ăn uống (quán ăn, nhà hàng, cafe), `VISIT` = Du lịch (tham quan, check-in), `STAY` = Chỗ ở. Lọc chủ yếu theo loại + tìm theo tên.
-- **Địa điểm (chốt 11/11):** cột `id, province_id, category, name, address, description, cover_image, created_at` ; **mỗi địa điểm chỉ 1 ảnh bìa** (chốt 20/11) — bảng `place_images` vẫn có trong DB nhưng API không dùng. Không có district, price_level, opening_hours, phone, map_url, summary.
+- **Địa điểm (chốt 11/11):** cột `id, province_id, category, name, address, description, cover_image, created_at` ; **mỗi địa điểm chỉ 1 ảnh bìa** (chốt 20/11) — đã bỏ bảng `place_images` (chốt 28/11). Không có district, price_level, opening_hours, phone, map_url, summary.
 - **Bản đồ:** `web/assets/vn-63-hoangsa-truongsa.svg`. Path trong `#provinces`, `id` = `provinces.code` (VNHN, VNDN, VNSG, VNHP, VN34...), `data-name` = tên tiếng Việt. Nhóm `#islands` (Hoàng Sa → VNDN, Trường Sa → VN34) chỉ hiển thị, không click. Tỉnh chưa active tô xám, không click.
 - **Travel Map:** "đã đến X/63" (mẫu số = COUNT(provinces)). Chỉ đánh dấu được tỉnh active; tỉnh bị tắt sau đó vẫn tính vào X. Đánh dấu tỉnh chưa active → 400.
+- **Yêu thích (chốt 28/11):** **bỏ** để giảm khối lượng (không có trong đề). Bỏ bảng `favorites`, 3 API `/api/me/favorites`, trường `is_favorite`, trang W7, tab/màn M6, nút ♥. Ghi vào mục 8.
 - **Popup:** một nội dung mặc định cố định trong web (không có API, không có is_featured).
 - **Giới thiệu:** HTML tĩnh trên trang chủ, cạnh bản đồ.
 - **Liên hệ (chốt 10/11):** trang riêng `web/contact.html` (link trên header + nút cuối phần Giới thiệu): thông tin liên hệ (email, SĐT, địa chỉ, giờ hỗ trợ) + form họ tên, email, nội dung (≤2000 ký tự). Guest tự nhập, User điền sẵn tên/email (lưu kèm user_id). Mobile có màn Liên hệ. Admin: mục Phản hồi, lọc chưa đọc, đánh dấu đã đọc. API: `POST /contacts` (optionalAuth, rate limit), `GET /admin/contacts?unread=`, `PATCH /admin/contacts/:id/read`.
-- **Xoá địa điểm:** cascade review, favorites + xoá file ảnh bìa trên đĩa; admin xác nhận trước.
-- **Tắt active tỉnh:** địa điểm ẩn khỏi trang công khai (danh sách, tìm kiếm, yêu thích) nhưng vẫn giữ trong DB. Admin chỉ thêm địa điểm vào tỉnh active.
+- **Xoá địa điểm:** cascade review + xoá file ảnh bìa trên đĩa; admin xác nhận trước.
+- **Tắt active tỉnh:** địa điểm ẩn khỏi trang công khai (danh sách, tìm kiếm) nhưng vẫn giữ trong DB. Admin chỉ thêm địa điểm vào tỉnh active.
 - **Ảnh:** file trên đĩa `backend/uploads/`, DB lưu đường dẫn tương đối; URL ghép từ `PUBLIC_BASE_URL`. Seed copy từ `seed-images/`. JPG/PNG/WebP ≤ 2 MB, tên file ngẫu nhiên.
 - **Thứ tự:** Mobile làm sau khi backend + web xong.
+- **App mobile (chốt 23/11):** chỉ dùng khi đã đăng nhập — chưa có token chỉ hiện màn Đăng nhập / Đăng ký, không có chế độ Guest. Admin không dùng app.
 - **Demo:** 3 thành phố active — Hà Nội (VNHN), Đà Nẵng (VNDN, chỉ Đà Nẵng cũ), Hải Phòng (VNHP); mỗi thành phố **3 địa điểm, đủ 3 loại** EAT/VISIT/STAY, **mỗi địa điểm 2 review** (chốt 18/11; trước đó 5 tỉnh gồm cả TP.HCM, Khánh Hòa).
 
 ## 3. Quy ước kỹ thuật
 
-- Database (SQLite, 9 bảng): `users`, `provinces`, `places`, `place_images`, `reviews`, `favorites`, `visited_provinces`, `contacts`, `daily_views`. ERD: `docs/diagrams/travelspot.dbml`. `contacts.user_id` cho phép NULL, ON DELETE SET NULL. Chi tiết cột/ràng buộc: mục 8 trong docx.
+- Database (SQLite, 7 bảng): `users`, `provinces`, `places`, `reviews`, `visited_provinces`, `contacts`, `daily_views`. ERD: `docs/diagrams/travelspot.dbml`. `contacts.user_id` cho phép NULL, ON DELETE SET NULL. Chi tiết cột/ràng buộc: mục 8 trong docx.
 - PK `INTEGER PRIMARY KEY AUTOINCREMENT`; thời gian ISO 8601 UTC; `PRAGMA foreign_keys = ON` mỗi lần mở kết nối.
 - Điểm trung bình / số review tính bằng truy vấn, không lưu sẵn. Xoá cứng.
 - Truy vấn luôn tham số hoá; escape nội dung review khi hiển thị; không bao giờ trả `password_hash`.
-- API: **mọi endpoint có tiền tố `/api`**; đặc tả đầy đủ ở `docs/api.md` (28 endpoint) — code backend/web/mobile phải theo đúng file này, đổi API thì sửa file này trước, rồi cập nhật `docs/API_Design.xlsx` cho khớp.
+- API: **mọi endpoint có tiền tố `/api`**; đặc tả đầy đủ ở `docs/api.md` (25 endpoint) — code backend/web/mobile phải theo đúng file này, đổi API thì sửa file này trước, rồi cập nhật `docs/API_Design.xlsx` cho khớp.
 - Response: `{ data }` / `{ error: { code, message, fields? } }`; mã 400, 401, 403, 404, 409, 413, 415, 429; **chưa phân trang** — API danh sách trả `{ items, total }` (chốt 19/11). Ảnh luôn trả URL đầy đủ.
 - Travel Map dùng mã tỉnh: `PUT/DELETE /api/me/visited/:code`.
 - Đếm lượt truy cập: chỉ web, 1 lượt / trình duyệt / ngày (cookie `ts_visit`) vào `daily_views`; không đếm `/api`, ảnh, CSS, JS, `web/provinces/*.html`.
@@ -60,6 +62,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
   - Mọi API admin khai báo trong `routes/adminRoute.js`, gắn ở `server.js` bằng `app.use('/api/admin', requireAuth, requireAdmin, adminRoute)`; hàm xử lý vẫn nằm trong controller của từng nhóm (vd `updateProvinceActive` trong `provinceController.js`).
   - Ảnh trả về luôn qua `toImageUrl()`, xoá file ảnh bằng `deleteImage()` (`utils/image.js`). Upload ảnh qua `uploadCover` (`middlewares/uploadMiddleware.js`).
   - `requireAdmin` luôn đặt sau `requireAuth`. Không làm tính năng ngoài `docs/api.md`, không thêm thư viện.
+- **Làm giao diện (GĐ4–6) theo `docs/frontend-guide.md`:** mỗi màn hình ghi API gọi khi nào, trường → ô hiển thị, xử lý lỗi, mục "Xong khi".
 - Mỗi trang web là một file HTML khung: đọc `code`/`id` trên URL, gọi API, render bằng JS.
 
 ## 4. Trạng thái tổng
@@ -69,7 +72,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 | 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
 | 2 | Database | ⏳ Gần xong — code, seed, 12 ảnh xong; còn nội dung 9 địa điểm (dữ liệu tạm) + bài giới thiệu 3 tỉnh (GĐ4) |
-| 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt |
+| 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt. 28/11 bỏ Yêu thích → **25 API**, Postman 53/53 test đạt (28/11) |
 | 4 | Web Client (Guest & User) | ⬜ |
 | 5 | Web Admin + System features | ⬜ |
 | 6 | Mobile App | ⬜ |
@@ -87,27 +90,27 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Xoá/chuyển `vn.svg` cũ (Simplemaps) ra khỏi thư mục gốc
 
 ### GĐ 1 — Requirement + Thiết kế
-- [x] Use Case Diagram (Guest, User kế thừa Guest, Admin, Hệ thống) theo mã G1–G8, U1–U9, A1–A7, S1–S4 → `docs/diagrams/usecase.png` + `usecase.drawio` (11/11)
-- [x] Đặc tả use case → `docs/use-cases.md`: danh sách 28 UC + chi tiết G7, U2/U3, U6, A4, G8/U9, S1 (11/11)
-- [x] ERD 9 bảng: `docs/diagrams/travelspot.dbml` (11/11)
-- [x] Dán DBML vào dbdiagram.io, xuất ảnh → `docs/diagrams/ERD.jpg`
+- [x] Use Case Diagram (Guest, User kế thừa Guest, Admin, Hệ thống) theo mã G1–G8, U1–U7 (28/11 bỏ 2 UC yêu thích), A1–A7, S1–S4 → `docs/diagrams/usecase.png` + `usecase.drawio` (11/11)
+- [x] Đặc tả use case → `docs/use-cases.md`: danh sách 26 UC + chi tiết G7, U2/U3, U4, A4, G8/U7, S1 (11/11)
+- [x] ERD 7 bảng (28/11 bỏ `favorites`, `place_images`): `docs/diagrams/travelspot.dbml` (11/11)
+- [x] Dán DBML vào dbdiagram.io, xuất ảnh → `docs/diagrams/ERD.png` (28/11 xuất lại, thay ERD.jpg)
 - [x] Bảng thiết kế API dạng Excel → `docs/API_Design.xlsx` (khớp `docs/api.md`)
 - [x] Danh sách API (method, path, quyền, body, mã lỗi) → `docs/api.md` (11/11)
 - [x] Cả nhóm đọc và duyệt `docs/api.md`
 - [x] Wireframe web người dùng W1–W9 (+ popup, + bản Guest) theo 3 khung hình → `docs/wireframes/web/desktop|tablet|mobile/` (11/11)
 - [x] Wireframe admin A1–A6 (+ hộp xoá), chỉ desktop → `docs/wireframes/admin/` (11/11)
-- [x] Wireframe app mobile M1–M9 (tab: Khám phá, Yêu thích, Travel Map, Tài khoản) → `docs/wireframes/mobile` (11/11). Mô tả + API từng màn: `docs/wireframes/README.md`
+- [x] Wireframe app mobile M1–M9 (tab: Khám phá, Travel Map, Tài khoản — 28/11 bỏ tab Yêu thích, M6) → `docs/wireframes/mobile` (11/11). Mô tả + API từng màn: `docs/wireframes/README.md`
 - [x] Cả nhóm duyệt (11/11)
 
 ### GĐ 2 — Database
 - [x] `backend/package.json`, `.env.example`, `src/config/index.js` (11/11)
-- [x] `src/db/schema.sql`: users → provinces → places → place_images → reviews → favorites → visited_provinces → contacts → daily_views; index (province_id, category)
+- [x] `src/db/schema.sql`: users → provinces → places → reviews → visited_provinces → contacts → daily_views; index (province_id, category)
 - [x] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys + WAL, chạy schema nếu DB trống
 - [x] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn, 3 tỉnh active (18/11)
 - [ ] 3 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4)
 - [x] `seed/places.json`: 9 địa điểm = 3 thành phố × 3 (1 EAT, 1 VISIT, 1 STAY); `samples.json` 18 review = 2/địa điểm (18/11)
 - [ ] Hoàn thiện nội dung 9 địa điểm (tên, địa chỉ, mô tả — hiện là dữ liệu tạm) + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
-- [x] `seed/samples.json` + `src/db/seed.js`: admin + 3 user, 17 review, yêu thích, tỉnh đã đến, 3 liên hệ, lượt xem 30 ngày (11/11)
+- [x] `seed/samples.json` + `src/db/seed.js`: admin + 3 user, 17 review, tỉnh đã đến, 3 liên hệ, lượt xem 30 ngày (11/11)
 - [x] `npm run seed` chạy lại được nhiều lần (đã test)
 - [x] `npm run db:check` (`src/db/check.js`): 24 kiểm tra — 63 tỉnh khớp SVG, mỗi tỉnh đủ 3 loại, mỗi địa điểm 2 review, cascade, restrict, set null, unique, CHECK — đạt 24/24 (18/11)
 - [ ] Chạy `npm install` + `npm run seed` + `npm run db:check` trên máy Windows của từng thành viên
@@ -116,15 +119,15 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Nền: `server.js` (gắn route, 404 API, JSON hỏng → 400, phục vụ `/uploads` + web tĩnh); chuyển toàn bộ backend sang ES Module (18/11)
 - [x] Auth: register, login, logout, me; bcrypt; JWT cookie + Bearer; 3 middleware (18/11) — `routes/authRoute.js`, `controllers/authController.js`, `middlewares/authMiddleware.js`, `middlewares/rateLimitMiddleware.js`
 - [x] Tỉnh: GET /provinces, GET /provinces/:code; PATCH /admin/provinces/:id (19/11) — `routes/provinceRoute.js`, `routes/adminRoute.js`, `controllers/provinceController.js`
-- [x] Địa điểm: GET /places (lọc province, category, q), GET /places/:id (kèm bộ ảnh, is_favorite, my_review) (20/11) — `routes/placeRoute.js`, `controllers/placeController.js`
+- [x] Địa điểm: GET /places (lọc province, category, q), GET /places/:id (kèm my_review) (20/11) — `routes/placeRoute.js`, `controllers/placeController.js`
 - [x] Admin địa điểm: GET danh sách, POST/PUT/DELETE + upload/xoá ảnh bìa (20/11) — thêm vào `placeController.js`, `adminRoute.js`; `middlewares/uploadMiddleware.js`, `utils/image.js`
 - [x] Review: GET/POST /places/:id/reviews, PUT /places/:id/reviews/me; GET/DELETE /admin/reviews (20/11) — `routes/reviewRoute.js`, `controllers/reviewController.js`, thêm 2 dòng vào `adminRoute.js`
-- [x] Favorite: GET /me/favorites, PUT/DELETE /me/favorites/:placeId (20/11) — `routes/meRoute.js`, `controllers/favoriteController.js`
+- [x] ~~Favorite: GET /me/favorites, PUT/DELETE /me/favorites/:placeId (20/11)~~ — **đã bỏ 28/11** (xoá `favoriteController.js`)
 - [x] Travel Map: GET /me/visited, PUT/DELETE /me/visited/:code (20/11) — `controllers/visitedController.js`, thêm 3 dòng vào `meRoute.js`
 - [x] Liên hệ: POST /contacts; GET /admin/contacts, PATCH /admin/contacts/:id/read (20/11) — `routes/contactRoute.js`, `controllers/contactController.js`
 - [x] Middleware đếm lượt truy cập (chỉ web) + GET /admin/stats (20/11) — `middlewares/visitMiddleware.js`, `controllers/statsController.js`, `utils/date.js`
 - [x] Rate limit: login, register (18/11), liên hệ (20/11); review bỏ (chốt 20/11). Ẩn password_hash: mọi SELECT user chỉ lấy id, name, email, role, created_at. Escape XSS: server lưu nguyên văn, web hiển thị bằng `textContent` (kiểm tra ở GĐ4)
-- [x] Postman collection → `docs/postman/TravelSpot.postman_collection.json` (54 request, 28 API, test sẵn 401/403/404/409; hướng dẫn `docs/postman/README.md`) (22/11)
+- [x] Postman collection → `docs/postman/TravelSpot.postman_collection.json` (54 request, 28 API — 28/11 còn 49 request, 25 API; test sẵn 401/403/404/409; hướng dẫn `docs/postman/README.md`) (22/11)
 
 ### GĐ 4 — Web Client (Guest & User)
 - [ ] CSS nền: biến, layout chung, 3 breakpoint
@@ -133,8 +136,7 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [ ] Trang chủ: bản đồ SVG (hover tên, click tỉnh active, tỉnh chưa active xám, quần đảo có nhãn) + Giới thiệu tĩnh; màn nhỏ: thu phóng hoặc danh sách tỉnh
 - [ ] Trang tỉnh: cover, tên, nút "Đã đến", chèn bài giới thiệu từ `provinces/<code>.html`
 - [ ] Trang danh sách địa điểm: lọc theo loại (Ăn uống / Du lịch / Chỗ ở), tìm theo tên
-- [ ] Chi tiết địa điểm: thông tin, ảnh, điểm TB, review, ♥; form đánh giá / chế độ sửa; Guest thấy nút đăng nhập
-- [ ] Trang Yêu thích
+- [ ] Chi tiết địa điểm: thông tin, ảnh, điểm TB, review; form đánh giá / chế độ sửa; Guest thấy nút đăng nhập
 - [ ] Trang Liên hệ: thông tin liên hệ + form (User điền sẵn), báo gửi thành công/lỗi
 - [ ] Travel Map: tô màu tỉnh đã đến, click bật/tắt, "đã đến X/63"
 - [ ] Popup 60 giây + cookie + cách xoá cookie để demo
@@ -155,13 +157,13 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [ ] Màn chính: lưới/danh sách tỉnh + tìm kiếm
 - [ ] Đăng nhập / đăng ký
 - [ ] Thông tin tỉnh + danh sách địa điểm, lọc category
-- [ ] Chi tiết + đánh giá/sửa review trong màn; Guest thấy lời nhắc
-- [ ] Yêu thích; Travel Map (lưới, X/63); Hồ sơ + đăng xuất
+- [ ] Chi tiết + đánh giá/sửa review trong màn (app không có Guest)
+- [ ] Travel Map (lưới, X/63); Hồ sơ + đăng xuất
 - [ ] Màn Liên hệ (POST /contacts)
 - [ ] Loading / lỗi mạng / rỗng; chạy trên Expo Go máy thật
 
 ### GĐ 7 — Integration + Testing
-- [ ] Test chéo web ↔ mobile: review, favorite, visited, liên hệ, admin xoá/sửa
+- [ ] Test chéo web ↔ mobile: review, visited, liên hệ, admin xoá/sửa
 - [ ] Phân quyền & JWT (hết hạn, sai token, sai quyền)
 - [ ] Responsive 3 breakpoint, popup + cookie, đếm lượt truy cập
 - [ ] Bảo mật: XSS, SQL tham số hoá, không lộ password_hash
@@ -183,6 +185,7 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 
 Còn lại:
 - [ ] Ghi rõ trong báo cáo: dùng ranh giới 63 tỉnh trước sáp nhập 1/7/2025.
+- [ ] Hỏi GV: app có được dùng `react-native-svg` (để vẽ bản đồ trên app) không? Chưa hỏi thì app dùng lưới tỉnh.
 
 ## 7. Nhật ký
 
@@ -218,6 +221,11 @@ Còn lại:
 | 20/11/2026 | GĐ3 phần 8 — Travel Map: `GET /api/me/visited` (mới đánh dấu trước, `visited_count`, `total` = COUNT(provinces)), `PUT /api/me/visited/:code` (`INSERT OR IGNORE`; mã sai → 404, tỉnh tắt → 400 PROVINCE_INACTIVE), `DELETE` (mã sai → 404, tỉnh tắt vẫn bỏ được). Tỉnh bị tắt sau khi đánh dấu vẫn hiện và vẫn tính vào X. Sửa comment `favoriteController.js` cho rõ trường hợp tỉnh bị tắt sau khi yêu thích. Đã chạy thật |
 | 20/11/2026 | Chốt: chỉ đếm lượt truy cập **web** (bỏ `POST /api/visits`), biểu đồ stats **cố định 30 ngày** (bỏ `?days=`) → còn **28 API**; sửa `api.md`, `API_Design.xlsx`, `use-cases.md`, `wireframes/README.md`, ghi vào mục 8. GĐ3 phần 9 — Liên hệ: `POST /api/contacts` (optionalAuth, rate limit 3/10 phút, lưu `user_id` nếu đăng nhập), `GET /api/admin/contacts?unread=1` (+ `unread_count`), `PATCH /api/admin/contacts/:id/read`. Phần 10 — `countVisit` (cookie `ts_visit` hết hạn 0 giờ đêm VN), `GET /api/admin/stats` (số liệu tổng, top 5 địa điểm, 30 ngày đủ ngày). Đã chạy thật |
 | 22/11/2026 | **Xong GĐ3.** Postman collection `docs/postman/TravelSpot.postman_collection.json`: 10 thư mục, 54 request phủ 28 API, tự lưu token / id vào biến, tắt cookie, test mã trạng thái + không lộ `password_hash` / email; tạo địa điểm test rồi xoá ở cuối. Chạy thử 59/59 test đạt. Hướng dẫn + lưu ý rate limit: `docs/postman/README.md` |
+| 23/11/2026 | Viết `docs/frontend-guide.md` — hướng dẫn làm giao diện cho nhóm: quy ước chung (hàm `api()`, đăng nhập web cookie / app Bearer, bảng xử lý lỗi, quy tắc `textContent`, 4 trạng thái, dữ liệu test) + 10 màn web (W1–W9), 7 mục admin (A0–A6), 10 mục app (M0–M9) + mục chờ chốt. Sửa `wireframes/README.md` (popup chỉ ✕ set cookie, W3 bỏ sắp xếp, W4/A3 chỉ 1 ảnh) và `use-cases.md` (A3). Phát hiện: admin không mở được form sửa địa điểm thuộc tỉnh đang tắt (chờ chốt) |
+| 23/11/2026 | Chốt: **app mobile bắt buộc đăng nhập** (không có Guest; mở app chưa có token → màn Đăng nhập). Sửa `frontend-guide.md` (phần app), `README.md`, `use-cases.md`, `wireframes/README.md`. Viết lại `frontend-guide.md` cho dễ hiểu (mỗi màn 5 phần ngắn) |
+| 28/11/2026 | Chốt **bỏ tính năng Yêu thích** (giảm khối lượng GĐ4/GĐ6, không có trong đề) → còn **25 API, 8 bảng**. Sửa `api.md` (bỏ mục 7, `is_favorite`, `GET /api/places` thành Public), `API_Design.xlsx`; backend: xoá `favoriteController.js`, bỏ 3 route trong `meRoute.js`, bỏ `is_favorite` trong `placeController.js`, bỏ `optionalAuth` ở `GET /api/places`; DB: bỏ bảng `favorites` trong `schema.sql`, `seed.js`, `samples.json`, `check.js` (vẫn 24 kiểm tra); tài liệu: `travelspot.dbml`, `use-cases.md` + `usecase.drawio` (bỏ U4/U5, đánh lại U4–U7), `frontend-guide.md`, `wireframes/README.md` (W7, M6 ghi "đã bỏ"), `TravelSpot.docx`, Postman (bỏ thư mục Yêu thích → 49 request, 53 test). **Đã chạy lại** seed + `db:check` 24/24 + Postman 53/53 (newman, 49 request). **Còn:** xuất lại `ERD.png`, `usecase.png` |
+| 28/11/2026 | Dọn file thừa: xoá wireframe `W7.png` (3 khung hình) + `M6.png` (tính năng Yêu thích đã bỏ), 4 file `.gitkeep` trong `backend/seed-images/` (thư mục đã có ảnh), DB test `backend/data/postman-test.db*`. `ERD.jpg` thay bằng `ERD.png` |
+| 28/11/2026 | Chốt **bỏ bảng `place_images`** (API không dùng từ 20/11) → còn **7 bảng**. Sửa `schema.sql` (đánh lại số 4–7), `seed.js` (chỉ copy ảnh bìa `<slug>-1`), `check.js` (kiểm tra cascade chỉ còn review, vẫn 24 kiểm tra), `seed/README.md`, `travelspot.dbml`, `TravelSpot.docx`; ghi cách làm lại vào mục 8. API không đổi. **Còn:** `npm run seed` + `db:check` trên máy, xuất lại `ERD.png` |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 
@@ -229,6 +237,8 @@ Những phần cố ý chưa làm để giữ code đơn giản. Khi nâng cấp
 | Sắp xếp địa điểm | Luôn điểm TB cao trước | Thêm query `sort` = `rating` / `newest` / `name` |
 | Tìm review (admin) | Chỉ lọc theo `place_id` | Thêm `q` tìm trong nội dung / tên người viết |
 | Rate limit review | Không giới hạn (đã có unique 1 review / user / địa điểm) | `rateLimit(10, 10)` cho POST / PUT review |
-| Bộ ảnh địa điểm | Chỉ 1 ảnh bìa (bảng `place_images` có sẵn nhưng không dùng) | Thêm lại trường `images` trong chi tiết + 2 API `POST /api/admin/places/:id/images`, `DELETE .../images/:imageId`; web/app làm khung trượt ảnh |
+| Bộ ảnh địa điểm | Chỉ 1 ảnh bìa (`places.cover_image`); bảng `place_images` đã bỏ (28/11) | Tạo lại bảng `place_images` (id, place_id CASCADE, file_path, sort_order) + seed ảnh `<slug>-2, -3…`; thêm lại trường `images` trong chi tiết + 2 API `POST /api/admin/places/:id/images`, `DELETE .../images/:imageId`; web/app làm khung trượt ảnh |
 | Đếm lượt truy cập mobile | Chỉ đếm web (middleware + cookie) | Thêm `POST /api/visits` theo header `X-Device-Id`, 1 lượt / thiết bị / ngày (cần thêm bảng hoặc cột lưu thiết bị đã đếm) |
 | Số ngày biểu đồ | Cố định 30 ngày | Thêm query `days` (mặc định 30, tối đa 90) cho `GET /api/admin/stats` |
+| Bản đồ trên app | Lưới / danh sách tỉnh (M1, M7) | Nếu GV cho dùng `react-native-svg`: chuyển SVG thành `mapData.ts` ({ code, d }), vẽ `<Svg><Path onPress/>` ở màn Travel Map (M7), giữ lưới bên dưới vì tỉnh nhỏ khó bấm |
+| Yêu thích địa điểm | Đã bỏ (chốt 28/11) | Thêm lại bảng `favorites` (user_id, place_id, created_at; PK ghép; CASCADE), 3 API `GET /api/me/favorites`, `PUT/DELETE /api/me/favorites/:placeId`, trường `is_favorite` trong PlaceCard; web: nút ♥ + trang Yêu thích (W7); app: tab Yêu thích (M6) |

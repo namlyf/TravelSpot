@@ -7,7 +7,7 @@ Sau đó chạy `npm run db:check` để kiểm tra.
 |---|---|
 | `provinces.json` | 63 tỉnh. `code` = id path trong `web/assets/vn-63-hoangsa-truongsa.svg`. 3 tỉnh `is_active: true` (VNHN, VNDN, VNHP) |
 | `places.json` | Địa điểm của 3 tỉnh active |
-| `samples.json` | 3 user mẫu, review, yêu thích, tỉnh đã đến, liên hệ |
+| `samples.json` | 3 user mẫu, review, tỉnh đã đến, liên hệ |
 
 ## Thêm địa điểm (`places.json`)
 
@@ -33,11 +33,10 @@ Sau đó chạy `npm run db:check` để kiểm tra.
 ```
 seed-images/
 ├── provinces/vnhn.jpg                 ← ảnh bìa tỉnh (tên = mã tỉnh viết thường)
-└── places/vnhn/pho-thin-lo-duc-1.jpg  ← ảnh 1 = ảnh bìa địa điểm
-                pho-thin-lo-duc-2.jpg  ← ảnh 2, 3… = thêm vào bộ ảnh trang chi tiết
+└── places/vnhn/pho-thin-lo-duc-1.jpg  ← ảnh bìa địa điểm (mỗi địa điểm chỉ 1 ảnh, luôn đặt số -1)
 ```
 
-- Đuôi `.jpg`, `.jpeg`, `.png` hoặc `.webp`; đánh số liên tục từ 1 (thiếu số 2 thì bỏ qua 3, 4…).
+- Đuôi `.jpg`, `.jpeg`, `.png` hoặc `.webp`; ảnh 2, 3… nếu có sẽ bị bỏ qua.
 - Nén trước khi commit: cạnh dài ~1600px, dung lượng ~150–300 KB.
 - Dùng ảnh tự chụp hoặc nguồn miễn phí bản quyền (Unsplash, Pexels, Wikimedia Commons) và **ghi nguồn** vào báo cáo.
 - Chưa có ảnh vẫn seed được (chỉ hiện cảnh báo); web/app sẽ hiện ảnh mặc định.

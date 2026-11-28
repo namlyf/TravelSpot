@@ -1,13 +1,13 @@
 # TravelSpot — Use Case
 
-Bản chốt 11/11/2026. Sơ đồ: `docs/diagrams/usecase.png` (bản sửa được: `docs/diagrams/usecase.drawio`, mở bằng https://app.diagrams.net).
+Bản chốt 11/11/2026 (28/11: bỏ Yêu thích — xoá 2 use case yêu thích, đánh lại mã U4–U7). Sơ đồ: `docs/diagrams/usecase.png` (bản sửa được: `docs/diagrams/usecase.drawio`, mở bằng https://app.diagrams.net).
 API tương ứng: `docs/api.md`.
 
 ## 1. Tác nhân
 
 | Tác nhân | Mô tả |
 |---|---|
-| Guest | Người dùng chưa đăng nhập, dùng web (mobile chỉ duyệt) |
+| Guest | Người dùng chưa đăng nhập, **chỉ dùng web** (app bắt buộc đăng nhập — chốt 23/11) |
 | User | Người đã đăng nhập; **kế thừa toàn bộ use case của Guest** |
 | Admin | Quản trị viên, chỉ dùng web `/admin` trên desktop (≥1200px) |
 | Hệ thống | Các xử lý tự động: popup, đếm lượt truy cập, xác thực, phân quyền |
@@ -16,26 +16,24 @@ API tương ứng: `docs/api.md`.
 
 | Mã | Use case | Tác nhân | Nền tảng | API chính |
 |---|---|---|---|---|
-| G1 | Xem bản đồ Việt Nam | Guest | Web (mobile: lưới tỉnh) | `GET /api/provinces` |
-| G2 | Xem trang tỉnh | Guest | Web, mobile | `GET /api/provinces/:code` |
-| G3 | Xem / lọc địa điểm (loại, tên) | Guest | Web, mobile | `GET /api/places` |
-| G4 | Xem chi tiết địa điểm & review | Guest | Web, mobile | `GET /api/places/:id`, `GET /api/places/:id/reviews` |
+| G1 | Xem bản đồ Việt Nam | Guest | Web (mobile: lưới tỉnh, sau khi đăng nhập) | `GET /api/provinces` |
+| G2 | Xem trang tỉnh | Guest | Web; mobile (sau khi đăng nhập) | `GET /api/provinces/:code` |
+| G3 | Xem / lọc địa điểm (loại, tên) | Guest | Web; mobile (sau khi đăng nhập) | `GET /api/places` |
+| G4 | Xem chi tiết địa điểm & review | Guest | Web; mobile (sau khi đăng nhập) | `GET /api/places/:id`, `GET /api/places/:id/reviews` |
 | G5 | Xem Giới thiệu | Guest | Web | (HTML tĩnh) |
 | G6 | Đăng ký | Guest | Web, mobile | `POST /api/auth/register` |
 | G7 | Đăng nhập | Guest | Web, mobile | `POST /api/auth/login` |
-| G8 | Gửi liên hệ | Guest | Web, mobile | `POST /api/contacts` |
+| G8 | Gửi liên hệ | Guest | Web; mobile (sau khi đăng nhập) | `POST /api/contacts` |
 | U1 | Đăng xuất | User | Web, mobile | `POST /api/auth/logout` |
 | U2 | Đánh giá địa điểm | User | Web, mobile | `POST /api/places/:id/reviews` |
 | U3 | Sửa review của mình («extend» U2) | User | Web, mobile | `PUT /api/places/:id/reviews/me` |
-| U4 | Yêu thích / bỏ yêu thích địa điểm | User | Web, mobile | `PUT/DELETE /api/me/favorites/:placeId` |
-| U5 | Xem danh sách yêu thích | User | Web, mobile | `GET /api/me/favorites` |
-| U6 | Đánh dấu / bỏ đánh dấu tỉnh đã đến | User | Web, mobile | `PUT/DELETE /api/me/visited/:code` |
-| U7 | Xem Travel Map cá nhân | User | Web, mobile | `GET /api/me/visited` |
-| U8 | Xem hồ sơ | User | Mobile | `GET /api/auth/me` |
-| U9 | Gửi liên hệ, điền sẵn tên/email («extend» G8) | User | Web, mobile | `POST /api/contacts` |
+| U4 | Đánh dấu / bỏ đánh dấu tỉnh đã đến | User | Web, mobile | `PUT/DELETE /api/me/visited/:code` |
+| U5 | Xem Travel Map cá nhân | User | Web, mobile | `GET /api/me/visited` |
+| U6 | Xem hồ sơ | User | Mobile | `GET /api/auth/me` |
+| U7 | Gửi liên hệ, điền sẵn tên/email («extend» G8) | User | Web, mobile | `POST /api/contacts` |
 | A1 | Xem Dashboard thống kê | Admin | Web (desktop) | `GET /api/admin/stats` |
 | A2 | Thêm địa điểm | Admin | Web (desktop) | `POST /api/admin/places` |
-| A3 | Sửa địa điểm | Admin | Web (desktop) | `PUT /api/admin/places/:id` + 2 API ảnh |
+| A3 | Sửa địa điểm | Admin | Web (desktop) | `PUT /api/admin/places/:id` (1 ảnh bìa, chốt 20/11) |
 | A4 | Xoá địa điểm | Admin | Web (desktop) | `DELETE /api/admin/places/:id` |
 | A5 | Bật / tắt active tỉnh | Admin | Web (desktop) | `PATCH /api/admin/provinces/:id` |
 | A6 | Xem / xoá review | Admin | Web (desktop) | `GET/DELETE /api/admin/reviews` |
@@ -48,7 +46,7 @@ API tương ứng: `docs/api.md`.
 Quan hệ trong sơ đồ:
 - User **kế thừa** Guest.
 - U3 «extend» U2: chỉ xảy ra khi user đã có review cho địa điểm.
-- U9 «extend» G8: khi đã đăng nhập, form liên hệ được điền sẵn.
+- U7 «extend» G8: khi đã đăng nhập, form liên hệ được điền sẵn.
 - Mọi use case của User và Admin «include» G7 Đăng nhập; mỗi request được S3 + S4 kiểm tra.
 
 ---
@@ -112,7 +110,7 @@ Quan hệ trong sơ đồ:
 
 ---
 
-### UC U6 — Đánh dấu tỉnh đã đến
+### UC U4 — Đánh dấu tỉnh đã đến
 
 | Mục | Nội dung |
 |---|---|
@@ -132,7 +130,7 @@ Quan hệ trong sơ đồ:
 
 **Luồng thay thế / ngoại lệ**
 - 3a. Guest → nút dẫn tới đăng nhập (G7).
-- 3b. Trên Travel Map (U7): bấm tỉnh active → bật/tắt như bước 4–6; tỉnh tô màu ngay. Tỉnh chưa active → chỉ hiện tooltip "Chưa mở", không gửi API.
+- 3b. Trên Travel Map (U5): bấm tỉnh active → bật/tắt như bước 4–6; tỉnh tô màu ngay. Tỉnh chưa active → chỉ hiện tooltip "Chưa mở", không gửi API.
 - 5a. Tỉnh vừa bị admin tắt → `400 PROVINCE_INACTIVE` → báo "Tỉnh này tạm thời chưa mở".
 - 5b. Mất mạng → trả nút về trạng thái cũ, báo lỗi.
 
@@ -147,15 +145,15 @@ Quan hệ trong sơ đồ:
 | Tác nhân | Admin |
 | Mô tả | Admin xoá vĩnh viễn một địa điểm khỏi hệ thống |
 | Tiền điều kiện | Đăng nhập với role `admin`; địa điểm tồn tại |
-| Hậu điều kiện | Địa điểm, toàn bộ review, yêu thích bị xoá khỏi DB; file ảnh bìa bị xoá khỏi `uploads/`; web và mobile không còn thấy địa điểm |
+| Hậu điều kiện | Địa điểm, toàn bộ review bị xoá khỏi DB; file ảnh bìa bị xoá khỏi `uploads/`; web và mobile không còn thấy địa điểm |
 
 **Luồng chính**
 1. Admin mở trang Quản lý địa điểm (`GET /api/admin/places`).
 2. Admin bấm "Xoá" ở dòng địa điểm cần xoá.
-3. Hệ thống hiện hộp xác nhận (tự làm bằng HTML, không dùng `confirm()` của trình duyệt): "Xoá *[tên]*? Toàn bộ X review, Y lượt yêu thích và ảnh sẽ bị xoá vĩnh viễn."
+3. Hệ thống hiện hộp xác nhận (tự làm bằng HTML, không dùng `confirm()` của trình duyệt): "Xoá *[tên]*? Toàn bộ X review và ảnh sẽ bị xoá vĩnh viễn."
 4. Admin bấm "Xoá vĩnh viễn".
 5. Client gọi `DELETE /api/admin/places/:id`.
-6. Hệ thống lấy đường dẫn ảnh bìa, xoá bản ghi địa điểm (DB tự cascade review, favorites), rồi xoá file ảnh trên đĩa.
+6. Hệ thống lấy đường dẫn ảnh bìa, xoá bản ghi địa điểm (DB tự cascade review), rồi xoá file ảnh trên đĩa.
 7. Trả `200 { deleted_id }`; client bỏ dòng khỏi bảng, hiện "Đã xoá".
 
 **Luồng thay thế / ngoại lệ**
@@ -167,7 +165,7 @@ Quan hệ trong sơ đồ:
 
 ---
 
-### UC G8 / U9 — Gửi liên hệ
+### UC G8 / U7 — Gửi liên hệ
 
 | Mục | Nội dung |
 |---|---|
@@ -185,7 +183,7 @@ Quan hệ trong sơ đồ:
 6. Client xoá nội dung form, hiện "Cảm ơn bạn, chúng tôi đã nhận được ý kiến".
 
 **Luồng thay thế / ngoại lệ**
-- 2a. **U9** — User đã đăng nhập: họ tên và email được điền sẵn từ `GET /api/auth/me` (vẫn sửa được).
+- 2a. **U7** — User đã đăng nhập: họ tên và email được điền sẵn từ `GET /api/auth/me` (vẫn sửa được).
 - 3a. Thiếu trường, email sai, nội dung < 10 hoặc > 2000 ký tự → báo lỗi dưới ô nhập.
 - 5a. Gửi quá 3 lần / 10 phút → `429` → "Bạn gửi quá nhanh, vui lòng thử lại sau".
 

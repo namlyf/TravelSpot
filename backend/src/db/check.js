@@ -66,14 +66,10 @@ sandbox(() => {
   ok(true, 'Review không có nội dung chữ vẫn lưu được');
   ok(throws(() => db.prepare('INSERT INTO reviews (place_id, user_id, rating) VALUES (?, ?, 4)').run(pid, anyUser)),
     'Review lần 2 của cùng user cho cùng địa điểm bị từ chối (UNIQUE)');
-  db.prepare('INSERT INTO favorites (user_id, place_id) VALUES (?, ?)').run(anyUser, pid);
-  db.prepare(`INSERT INTO place_images (place_id, file_path) VALUES (?, 'places/x.jpg')`).run(pid);
   ok(throws(() => db.prepare('DELETE FROM provinces WHERE id = ?').run(anyProvince)), 'Không xoá được tỉnh đang có địa điểm (RESTRICT)');
   db.prepare('DELETE FROM places WHERE id = ?').run(pid);
-  ok(n('SELECT COUNT(*) n FROM reviews WHERE place_id = ?', pid) === 0
-    && n('SELECT COUNT(*) n FROM favorites WHERE place_id = ?', pid) === 0
-    && n('SELECT COUNT(*) n FROM place_images WHERE place_id = ?', pid) === 0,
-    'Xoá địa điểm → tự xoá review, yêu thích, ảnh (CASCADE)');
+  ok(n('SELECT COUNT(*) n FROM reviews WHERE place_id = ?', pid) === 0,
+    'Xoá địa điểm → tự xoá review (CASCADE)');
 });
 
 sandbox(() => {

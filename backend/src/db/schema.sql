@@ -1,4 +1,4 @@
--- TravelSpot - schema SQLite (bản chốt 11/11/2026, 9 bảng)
+-- TravelSpot - schema SQLite (bản chốt 11/11/2026, 7 bảng — 28/11 bỏ bảng favorites, place_images)
 -- ERD: docs/diagrams/travelspot.dbml
 -- Quy ước: thời gian là TEXT ISO 8601 UTC; boolean là INTEGER 0/1.
 -- PRAGMA foreign_keys = ON được bật trong connection.js mỗi lần mở kết nối.
@@ -35,16 +35,7 @@ CREATE TABLE IF NOT EXISTS places (
 );
 CREATE INDEX IF NOT EXISTS idx_places_province_category ON places (province_id, category);
 
--- 4. Bộ ảnh của địa điểm (trang chi tiết)
-CREATE TABLE IF NOT EXISTS place_images (
-  id         INTEGER PRIMARY KEY AUTOINCREMENT,
-  place_id   INTEGER NOT NULL REFERENCES places(id) ON DELETE CASCADE,
-  file_path  TEXT    NOT NULL,
-  sort_order INTEGER NOT NULL DEFAULT 0
-);
-CREATE INDEX IF NOT EXISTS idx_place_images_place ON place_images (place_id, sort_order);
-
--- 5. Đánh giá: mỗi user 1 review / địa điểm
+-- 4. Đánh giá: mỗi user 1 review / địa điểm
 CREATE TABLE IF NOT EXISTS reviews (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   place_id   INTEGER NOT NULL REFERENCES places(id) ON DELETE CASCADE,
@@ -57,15 +48,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 );
 CREATE INDEX IF NOT EXISTS idx_reviews_place ON reviews (place_id, created_at);
 
--- 6. Yêu thích
-CREATE TABLE IF NOT EXISTS favorites (
-  user_id    INTEGER NOT NULL REFERENCES users(id)  ON DELETE CASCADE,
-  place_id   INTEGER NOT NULL REFERENCES places(id) ON DELETE CASCADE,
-  created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-  PRIMARY KEY (user_id, place_id)
-);
-
--- 7. Travel Map: tỉnh đã đến
+-- 5. Travel Map: tỉnh đã đến
 CREATE TABLE IF NOT EXISTS visited_provinces (
   user_id     INTEGER NOT NULL REFERENCES users(id)     ON DELETE CASCADE,
   province_id INTEGER NOT NULL REFERENCES provinces(id) ON DELETE RESTRICT,
@@ -73,7 +56,7 @@ CREATE TABLE IF NOT EXISTS visited_provinces (
   PRIMARY KEY (user_id, province_id)
 );
 
--- 8. Phản hồi liên hệ (Guest gửi thì user_id = NULL)
+-- 6. Phản hồi liên hệ (Guest gửi thì user_id = NULL)
 CREATE TABLE IF NOT EXISTS contacts (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id    INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -85,7 +68,7 @@ CREATE TABLE IF NOT EXISTS contacts (
 );
 CREATE INDEX IF NOT EXISTS idx_contacts_read ON contacts (is_read, created_at);
 
--- 9. Lượt truy cập theo ngày (ngày theo giờ Việt Nam, YYYY-MM-DD)
+-- 7. Lượt truy cập theo ngày (ngày theo giờ Việt Nam, YYYY-MM-DD)
 CREATE TABLE IF NOT EXISTS daily_views (
   date  TEXT    PRIMARY KEY,
   count INTEGER NOT NULL DEFAULT 0 CHECK (count >= 0)
