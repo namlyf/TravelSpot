@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "64af41da-92a1-5e29-8500-a42ac1ba42ff",
     "name": "TravelSpot API",
-    "description": "28 API của TravelSpot (docs/api.md). Chạy `npm run seed` rồi `npm run dev` trước, sau đó Run collection từ trên xuống. Hướng dẫn: docs/postman/README.md",
+    "description": "25 API của TravelSpot (docs/api.md). Chạy `npm run seed` rồi `npm run dev` trước, sau đó Run collection từ trên xuống. Hướng dẫn: docs/postman/README.md",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -640,7 +640,7 @@
     },
     {
       "name": "4. Admin địa điểm",
-      "description": "Thêm / sửa địa điểm test (lưu newPlaceId). Xoá ở thư mục 10. Muốn thử upload ảnh: ở ô cover chọn 1 file JPG/PNG/WebP ≤ 2 MB.",
+      "description": "Thêm / sửa địa điểm test (lưu newPlaceId). Xoá ở thư mục 9. Muốn thử upload ảnh: ở ô cover chọn 1 file JPG/PNG/WebP ≤ 2 MB.",
       "item": [
         {
           "name": "[Admin] Danh sách (gồm cả tỉnh tắt)",
@@ -753,7 +753,7 @@
                 },
                 {
                   "key": "description",
-                  "value": "Tạo bởi Postman, sẽ bị xoá ở thư mục 10.",
+                  "value": "Tạo bởi Postman, sẽ bị xoá ở thư mục 9.",
                   "type": "text"
                 },
                 {
@@ -1294,162 +1294,7 @@
       ]
     },
     {
-      "name": "6. Yêu thích",
-      "description": "",
-      "item": [
-        {
-          "name": "Thêm yêu thích địa điểm test",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Mã trạng thái 200', function () {",
-                  "  if (pm.response.code !== 200) throw new Error('Nhận ' + pm.response.code + ', cần 200');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{userToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/me/favorites/{{newPlaceId}}",
-            "description": ""
-          },
-          "protocolProfileBehavior": {
-            "disableCookies": true
-          }
-        },
-        {
-          "name": "Thêm lần 2 (không lỗi)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Mã trạng thái 200', function () {",
-                  "  if (pm.response.code !== 200) throw new Error('Nhận ' + pm.response.code + ', cần 200');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{userToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/me/favorites/{{newPlaceId}}",
-            "description": ""
-          },
-          "protocolProfileBehavior": {
-            "disableCookies": true
-          }
-        },
-        {
-          "name": "Danh sách yêu thích",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Mã trạng thái 200', function () {",
-                  "  if (pm.response.code !== 200) throw new Error('Nhận ' + pm.response.code + ', cần 200');",
-                  "});",
-                  "pm.test('Có địa điểm test', function () {",
-                  "  const id = Number(pm.collectionVariables.get('newPlaceId'));",
-                  "  if (!pm.response.json().data.items.some(p => p.id === id)) throw new Error('Thiếu địa điểm test');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{userToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/me/favorites",
-            "description": ""
-          },
-          "protocolProfileBehavior": {
-            "disableCookies": true
-          }
-        },
-        {
-          "name": "Bỏ yêu thích",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Mã trạng thái 200', function () {",
-                  "  if (pm.response.code !== 200) throw new Error('Nhận ' + pm.response.code + ', cần 200');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{userToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/me/favorites/{{newPlaceId}}",
-            "description": ""
-          },
-          "protocolProfileBehavior": {
-            "disableCookies": true
-          }
-        },
-        {
-          "name": "Guest xem yêu thích → 401",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Mã trạng thái 401', function () {",
-                  "  if (pm.response.code !== 401) throw new Error('Nhận ' + pm.response.code + ', cần 401');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/me/favorites",
-            "description": ""
-          },
-          "protocolProfileBehavior": {
-            "disableCookies": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "7. Travel Map",
+      "name": "6. Travel Map",
       "description": "",
       "item": [
         {
@@ -1575,7 +1420,7 @@
       ]
     },
     {
-      "name": "8. Liên hệ",
+      "name": "7. Liên hệ",
       "description": "Gửi tối đa 3 lần / 10 phút.",
       "item": [
         {
@@ -1737,7 +1582,7 @@
       ]
     },
     {
-      "name": "9. Thống kê",
+      "name": "8. Thống kê",
       "description": "",
       "item": [
         {
@@ -1832,7 +1677,7 @@
       ]
     },
     {
-      "name": "10. Dọn dẹp",
+      "name": "9. Dọn dẹp",
       "description": "Xoá địa điểm test, đăng xuất.",
       "item": [
         {

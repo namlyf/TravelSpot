@@ -1,6 +1,6 @@
 # TravelSpot — Tài liệu API
 
-Bản chốt 11/11/2026. Backend Node.js + Express, dùng chung cho web và mobile.
+Bản chốt 11/11/2026 (28/11: bỏ tính năng Yêu thích → 25 API). Backend Node.js + Express, dùng chung cho web và mobile.
 Database: xem `docs/diagrams/travelspot.dbml`.
 
 ---
@@ -32,7 +32,7 @@ Mọi endpoint đều có tiền tố **`/api`** để không trùng với các 
 | User | Cần token (role `user` hoặc `admin`) |
 | Admin | Cần token role `admin` |
 
-> Quy tắc nghiệp vụ: Admin không viết review, không yêu thích, không đánh dấu tỉnh (giao diện admin không có các nút này).
+> Quy tắc nghiệp vụ: Admin không viết review, không đánh dấu tỉnh (giao diện admin không có các nút này).
 
 ### Định dạng response
 
@@ -130,13 +130,11 @@ Không bao giờ trả `password_hash`.
   "cover_image": "http://localhost:3000/uploads/places/9f2c1a.jpg",
   "province": { "code": "VNHN", "name": "Hà Nội" },
   "avg_rating": 4.5,
-  "review_count": 8,
-  "is_favorite": false
+  "review_count": 8
 }
 ```
 - `category`: `EAT` (Ăn uống) · `VISIT` (Du lịch) · `STAY` (Chỗ ở).
 - `avg_rating`: làm tròn 1 chữ số, `null` khi chưa có review.
-- `is_favorite`: chỉ có khi gửi kèm token.
 
 ### PlaceDetail
 PlaceCard + các trường:
@@ -243,7 +241,7 @@ Tắt active: địa điểm của tỉnh vẫn giữ trong DB nhưng ẩn khỏ
 
 ## 5. Địa điểm
 
-### `GET /api/places` — Public*
+### `GET /api/places` — Public
 Chỉ trả địa điểm thuộc **tỉnh active**.
 
 | Query | Ví dụ | Ghi chú |
@@ -285,7 +283,7 @@ Giống `GET /api/places` nhưng **gồm cả tỉnh chưa active**, mỗi item 
 `200`: `{ "data": { "...PlaceDetail" } }` · Lỗi: `400`, `401`, `403`, `404`, `413`, `415`.
 
 ### `DELETE /api/admin/places/:id` — Admin
-Xoá địa điểm + review, yêu thích (cascade trong DB) + **xoá file ảnh bìa trên đĩa**.
+Xoá địa điểm + review (cascade trong DB) + **xoá file ảnh bìa trên đĩa**.
 Giao diện admin phải hỏi xác nhận trước khi gọi.
 
 `200`: `{ "data": { "deleted_id": 12 } }` · Lỗi: `401`, `403`, `404`.
@@ -340,23 +338,7 @@ Mỗi item = Review + `user.email` + `place: { id, name, province_code }`.
 
 ---
 
-## 7. Yêu thích
-
-### `GET /api/me/favorites` — User
-`200`: `{ items: PlaceCard[], total }` (`is_favorite` luôn `true`),
-mới lưu trước. Địa điểm thuộc tỉnh bị tắt active được ẩn.
-
-### `PUT /api/me/favorites/:placeId` — User
-Thêm vào yêu thích. Gọi lại lần nữa không lỗi (idempotent).
-
-`200`: `{ "data": { "place_id": 12, "is_favorite": true } }` · Lỗi: `401`, `404`.
-
-### `DELETE /api/me/favorites/:placeId` — User
-`200`: `{ "data": { "place_id": 12, "is_favorite": false } }` · Lỗi: `401`.
-
----
-
-## 8. Travel Map (tỉnh đã đến)
+## 7. Travel Map (tỉnh đã đến)
 
 ### `GET /api/me/visited` — User
 `200`:
@@ -385,7 +367,7 @@ Lỗi: `400 PROVINCE_INACTIVE`, `401`, `404`.
 
 ---
 
-## 9. Liên hệ
+## 8. Liên hệ
 
 ### `POST /api/contacts` — Public*
 Body:
@@ -413,7 +395,7 @@ Body: `{ "is_read": true }` (gửi `false` để đánh dấu chưa đọc lại
 
 ---
 
-## 10. Thống kê và lượt truy cập
+## 9. Thống kê và lượt truy cập
 
 ### Đếm lượt truy cập (không phải API)
 Middleware chạy khi Express trả **trang HTML** của web (không đếm request `/api`, CSS, JS, ảnh):
@@ -449,7 +431,7 @@ Biểu đồ luôn là **30 ngày gần nhất** (chốt 20/11, không có query
 
 ---
 
-## 11. Bảng tổng hợp
+## 10. Bảng tổng hợp
 
 | # | Method | Endpoint | Quyền |
 |---|---|---|---|
@@ -460,7 +442,7 @@ Biểu đồ luôn là **30 ngày gần nhất** (chốt 20/11, không có query
 | 5 | GET | `/api/provinces` | Public* |
 | 6 | GET | `/api/provinces/:code` | Public* |
 | 7 | PATCH | `/api/admin/provinces/:id` | Admin |
-| 8 | GET | `/api/places` | Public* |
+| 8 | GET | `/api/places` | Public |
 | 9 | GET | `/api/places/:id` | Public* |
 | 10 | GET | `/api/admin/places` | Admin |
 | 11 | POST | `/api/admin/places` | Admin |
@@ -471,18 +453,15 @@ Biểu đồ luôn là **30 ngày gần nhất** (chốt 20/11, không có query
 | 16 | PUT | `/api/places/:id/reviews/me` | User |
 | 17 | GET | `/api/admin/reviews` | Admin |
 | 18 | DELETE | `/api/admin/reviews/:id` | Admin |
-| 19 | GET | `/api/me/favorites` | User |
-| 20 | PUT | `/api/me/favorites/:placeId` | User |
-| 21 | DELETE | `/api/me/favorites/:placeId` | User |
-| 22 | GET | `/api/me/visited` | User |
-| 23 | PUT | `/api/me/visited/:code` | User |
-| 24 | DELETE | `/api/me/visited/:code` | User |
-| 25 | POST | `/api/contacts` | Public* |
-| 26 | GET | `/api/admin/contacts` | Admin |
-| 27 | PATCH | `/api/admin/contacts/:id/read` | Admin |
-| 28 | GET | `/api/admin/stats` | Admin |
+| 19 | GET | `/api/me/visited` | User |
+| 20 | PUT | `/api/me/visited/:code` | User |
+| 21 | DELETE | `/api/me/visited/:code` | User |
+| 22 | POST | `/api/contacts` | Public* |
+| 23 | GET | `/api/admin/contacts` | Admin |
+| 24 | PATCH | `/api/admin/contacts/:id/read` | Admin |
+| 25 | GET | `/api/admin/stats` | Admin |
 
-## 12. Checklist kiểm thử (Postman)
+## 11. Checklist kiểm thử (Postman)
 
 Đã có collection tự kiểm tra phần lớn các mục dưới: `docs/postman/TravelSpot.postman_collection.json` (hướng dẫn `docs/postman/README.md`).
 Các mục còn phải thử tay: upload ảnh > 2 MB / PDF (chọn file trong Postman), hiển thị `<script>` trên web (GĐ4), F5 trang chủ (GĐ4).
@@ -493,7 +472,7 @@ Các mục còn phải thử tay: upload ảnh > 2 MB / PDF (chọn file trong P
 - [ ] Token hết hạn / sửa 1 ký tự → `401`.
 - [ ] Không response nào chứa `password_hash`.
 - [ ] `GET /api/places/:id` của tỉnh chưa active → `404`; `PUT /api/me/visited/<tỉnh chưa active>` → `400`.
-- [ ] Xoá địa điểm → review, yêu thích, ảnh biến mất; file trong `uploads/` bị xoá.
+- [ ] Xoá địa điểm → review, ảnh biến mất; file trong `uploads/` bị xoá.
 - [ ] Upload file > 2 MB → `413`; file `.gif`/`.pdf` → `415`.
 - [ ] Gửi review chứa `<script>alert(1)</script>` → hiển thị như chữ thường trên web.
 - [ ] Đăng nhập sai 6 lần liên tiếp → `429`.

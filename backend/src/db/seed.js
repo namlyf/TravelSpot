@@ -3,11 +3,10 @@
 // Nguồn dữ liệu (backend/seed/):
 //   provinces.json  63 tỉnh (code khớp id path SVG)
 //   places.json     địa điểm của các tỉnh active
-//   samples.json    user mẫu, review, yêu thích, tỉnh đã đến, liên hệ
+//   samples.json    user mẫu, review, tỉnh đã đến, liên hệ
 // Ảnh (backend/seed-images/, có commit) được copy sang backend/uploads/ (không commit):
 //   seed-images/provinces/<code viết thường>.jpg          → ảnh bìa tỉnh
-//   seed-images/places/<code viết thường>/<slug>-1.jpg    → ảnh bìa địa điểm (ảnh số 1)
-//   seed-images/places/<code viết thường>/<slug>-2.jpg …  → bộ ảnh trang chi tiết (gồm cả ảnh 1)
+//   seed-images/places/<code viết thường>/<slug>-1.jpg    → ảnh bìa địa điểm (mỗi địa điểm chỉ 1 ảnh)
 import fs from 'fs';
 import path from 'path';
 import bcrypt from 'bcryptjs';
@@ -75,15 +74,10 @@ function findImage(relBase) {
   return null;
 }
 
-/** Ảnh của 1 địa điểm: <slug>-1, <slug>-2, … (dừng ở số đầu tiên không có). */
-function placeImages(provinceCode, slug) {
-  const list = [];
-  for (let i = 1; i <= 10; i++) {
-    const rel = findImage(path.join('places', provinceCode.toLowerCase(), `${slug}-${i}`));
-    if (!rel) break;
-    list.push(copyImage(rel));
-  }
-  return list;
+/** Ảnh bìa của 1 địa điểm: <slug>-1. Không có thì trả null. */
+function placeCover(provinceCode, slug) {
+  const rel = findImage(path.join('places', provinceCode.toLowerCase(), `${slug}-1`));
+  return rel ? copyImage(rel) : null;
 }
 
 function seed() {
@@ -100,11 +94,9 @@ function seed() {
   const insPlace = db.prepare(
     'INSERT INTO places (province_id, category, name, address, description, cover_image, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
   );
-  const insImage = db.prepare('INSERT INTO place_images (place_id, file_path, sort_order) VALUES (?, ?, ?)');
   const insReview = db.prepare(
     'INSERT INTO reviews (place_id, user_id, rating, content, created_at) VALUES (?, ?, ?, ?, ?)'
   );
-  const insFav = db.prepare('INSERT INTO favorites (user_id, place_id, created_at) VALUES (?, ?, ?)');
   const insVisited = db.prepare('INSERT INTO visited_provinces (user_id, province_id, created_at) VALUES (?, ?, ?)');
   const insContact = db.prepare(
     'INSERT INTO contacts (user_id, name, email, message, is_read, created_at) VALUES (?, ?, ?, ?, ?, ?)'
@@ -140,26 +132,22 @@ function seed() {
       if (!provinceId[pl.province]) throw new Error(`places.json: không có tỉnh ${pl.province} (${pl.name})`);
       if (!activeCodes.has(pl.province)) warnings.push(`${pl.name}: tỉnh ${pl.province} chưa active nên sẽ bị ẩn`);
       if (placeId[pl.slug]) throw new Error(`places.json: slug bị trùng "${pl.slug}"`);
-      const imgs = placeImages(pl.province, pl.slug);
-      if (imgs.length === 0) warnings.push(`Chưa có ảnh: seed-images/places/${pl.province.toLowerCase()}/${pl.slug}-1.jpg`);
+      const cover = placeCover(pl.province, pl.slug);
+      if (!cover) warnings.push(`Chưa có ảnh: seed-images/places/${pl.province.toLowerCase()}/${pl.slug}-1.jpg`);
       const id = insPlace.run(
         provinceId[pl.province], pl.category, pl.name, pl.address, pl.description || null,
-        imgs[0] || null, isoDaysAgo(40 - Math.floor(i / 2))
+        cover, isoDaysAgo(40 - Math.floor(i / 2))
       ).lastInsertRowid;
-      imgs.forEach((f, order) => insImage.run(id, f, order));
       placeId[pl.slug] = id;
     });
 
-    // 4. Review, yêu thích, tỉnh đã đến, liên hệ
+    // 4. Review, tỉnh đã đến, liên hệ
     const need = (map, key, what) => {
       if (!map[key]) throw new Error(`samples.json: không tìm thấy ${what} "${key}"`);
       return map[key];
     };
     for (const r of samples.reviews) {
       insReview.run(need(placeId, r.place, 'địa điểm'), need(userId, r.user, 'user'), r.rating, r.content, isoDaysAgo(r.days_ago, 12));
-    }
-    for (const f of samples.favorites) {
-      insFav.run(need(userId, f.user, 'user'), need(placeId, f.place, 'địa điểm'), isoDaysAgo(5));
     }
     for (const v of samples.visited) {
       insVisited.run(need(userId, v.user, 'user'), need(provinceId, v.province, 'tỉnh'), isoDaysAgo(10));
@@ -181,10 +169,8 @@ function seed() {
   console.table({
     'Tỉnh (active)': `${count('provinces')} (${count('provinces', 'WHERE is_active = 1')})`,
     'Địa điểm': count('places'),
-    'Ảnh địa điểm': count('place_images'),
     'Tài khoản': `${count('users')} (1 admin)`,
     'Review': count('reviews'),
-    'Yêu thích': count('favorites'),
     'Tỉnh đã đến': count('visited_provinces'),
     'Liên hệ': count('contacts'),
     'Ngày có lượt xem': count('daily_views'),

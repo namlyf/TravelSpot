@@ -4,7 +4,7 @@ import { optionalAuth } from '../middlewares/authMiddleware.js';
 
 const router = express.Router();
 
-router.get('/', optionalAuth, getPlaces);
+router.get('/', getPlaces);
 router.get('/:id', optionalAuth, getPlaceById);
 
 export default router;

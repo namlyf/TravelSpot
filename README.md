@@ -4,14 +4,14 @@ Website và ứng dụng mobile khám phá, đánh giá địa điểm du lịch
 Đồ án môn Lập trình Web/App.
 
 Người dùng chọn tỉnh trên bản đồ SVG → xem thông tin tỉnh → xem địa điểm theo loại
-(Ăn uống / Du lịch / Chỗ ở) → xem chi tiết, đánh giá, lưu yêu thích, đánh dấu tỉnh đã đến (Travel Map).
+(Ăn uống / Du lịch / Chỗ ở) → xem chi tiết, đánh giá, đánh dấu tỉnh đã đến (Travel Map).
 
 ## Vai trò
 
 | Vai trò | Mô tả | Nền tảng |
 |---|---|---|
-| Guest | Chưa đăng nhập: xem bản đồ, tỉnh, địa điểm, review, gửi liên hệ | Web (mobile chỉ duyệt) |
-| User | Đã đăng nhập: thêm đánh giá, yêu thích, Travel Map, gửi liên hệ (điền sẵn) | Web, mobile |
+| Guest | Chưa đăng nhập: xem bản đồ, tỉnh, địa điểm, review, gửi liên hệ | Chỉ web (app bắt buộc đăng nhập) |
+| User | Đã đăng nhập: thêm đánh giá, Travel Map, gửi liên hệ (điền sẵn) | Web, mobile |
 | Admin | Quản trị: dashboard, CRUD địa điểm, bật/tắt tỉnh, xoá review, xem phản hồi liên hệ | Web (`/admin`), chỉ desktop |
 
 ## Công nghệ
@@ -67,7 +67,7 @@ npm run seed              # tạo DB + dữ liệu mẫu (chạy lại được)
 npm run db:check          # kiểm tra DB: 63 tỉnh khớp bản đồ, ràng buộc
 npm run dev               # http://localhost:3000
 
-# Test 28 API: Postman → Import docs/postman/TravelSpot.postman_collection.json → Run (xem docs/postman/README.md)
+# Test 25 API: Postman → Import docs/postman/TravelSpot.postman_collection.json → Run (xem docs/postman/README.md)
 
 # Mobile
 cd mobile
