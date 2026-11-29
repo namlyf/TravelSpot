@@ -1,0 +1,81 @@
+<!-- Bài giới thiệu Đà Nẵng.
+     Chỉ viết phần nội dung (không có <html>, <head>, <body>); province.html tự chèn vào.
+     data-slot="lead"  : đoạn mô tả ngắn hiện trên ảnh bìa
+     data-slot="facts" : khung 3 thông tin dưới ảnh (giữ đúng 3 khối .fact;
+                         data-icon = calendar | weather | transport)
+     Phần còn lại      : các mục chi tiết (mỗi mục 1 <section class="province-section">) -->
+
+<p data-slot="lead">
+  Thành phố biển năng động của miền Trung, Đà Nẵng nổi bật với bãi biển cát trắng trải dài, những cây cầu
+  rực rỡ bắc qua sông Hàn và là cửa ngõ đến ba di sản Huế, Hội An, Mỹ Sơn.
+</p>
+
+<div data-slot="facts">
+  <div class="fact">
+    <span class="fact-icon" data-icon="calendar"></span>
+    <div>
+      <p class="fact-label">Thời điểm tốt nhất</p>
+      <p class="fact-title">Tháng 3 – Tháng 8</p>
+      <p class="fact-text">Trời nắng đẹp, biển êm, thích hợp tắm biển và lên Bà Nà Hills.</p>
+    </div>
+  </div>
+  <div class="fact">
+    <span class="fact-icon" data-icon="weather"></span>
+    <div>
+      <p class="fact-label">Khí hậu &amp; thời tiết</p>
+      <p class="fact-title">Nhiệt đới, hai mùa mưa – khô</p>
+      <p class="fact-text">Mùa khô nắng nóng; tháng 9 – 12 là mùa mưa bão, nên xem dự báo trước khi đi.</p>
+    </div>
+  </div>
+  <div class="fact">
+    <span class="fact-icon" data-icon="transport"></span>
+    <div>
+      <p class="fact-label">Cách di chuyển</p>
+      <p class="fact-title">Sân bay Quốc tế Đà Nẵng</p>
+      <p class="fact-text">Nằm ngay trong thành phố; đi Hội An khoảng 30 km, đi Huế qua hầm Hải Vân khoảng 100 km.</p>
+    </div>
+  </div>
+</div>
+
+<section class="province-section">
+  <h2>Các điểm đến hàng đầu</h2>
+  <ul class="highlight-list">
+    <li><strong>Bãi biển Mỹ Khê</strong>Bãi biển nổi tiếng thế giới với dải cát trắng trải dài, những con sóng hiền hòa và hàng dừa xanh mát ven bờ.</li>
+    <li><strong>Sun World Ba Na Hills</strong>Quần thể khu nghỉ dưỡng trên núi hoành tráng với Cầu Vàng nổi tiếng thế giới được nâng đỡ bởi đôi bàn tay đá khổng lồ, Làng Pháp và các công viên giải trí kỳ ảo.</li>
+    <li><strong>Ngũ Hành Sơn (Núi Non Nước)</strong>Cụm năm ngọn núi đá vôi và cẩm thạch ẩn chứa nhiều ngôi chùa cổ kính, các hang động linh thiêng và tầm nhìn toàn cảnh ra biển.</li>
+    <li><strong>Cầu Rồng</strong>Biểu tượng cây cầu hình con rồng bắc qua sông Hàn, có khả năng phun lửa và phun nước vào các tối cuối tuần.</li>
+    <li><strong>Bán đảo Sơn Trà &amp; Chùa Linh Ứng</strong>Khu bảo tồn thiên nhiên xanh mát với những cung đường ven biển uốn lượn đầy ấn tượng và bức tượng Phật Bà Quan Âm màu trắng uy nghi cao 67 mét hướng nhìn ra vịnh.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Những trải nghiệm không thể bỏ qua</h2>
+  <ul class="highlight-list">
+    <li><strong>Chiêm ngưỡng Cầu Vàng</strong>Đi bộ trên cây cầu ẩn hiện trong làn sương mờ ảo trên cao để có những bức ảnh tuyệt đẹp tại Bà Nà Hills.</li>
+    <li><strong>Xem biểu diễn Cầu Rồng</strong>Tập trung dọc bờ sông Hàn vào tối thứ Bảy và Chủ Nhật để chứng kiến rồng phun lửa và phun nước.</li>
+    <li><strong>Lướt sóng &amp; tắm biển tại Mỹ Khê</strong>Trải nghiệm các môn thể thao dưới nước thú vị bao gồm lướt sóng, mô tô nước, chèo SUP và dù lượn.</li>
+    <li><strong>Đi xe máy khám phá bán đảo Sơn Trà</strong>Lái xe dạo quanh các cung đường ven biển uốn lượn để ngắm loài voọc chà vá chân nâu quý hiếm và tận hưởng khung cảnh đại dương bao la.</li>
+    <li><strong>Tour đêm &amp; du thuyền trên sông</strong>Đi du thuyền ngắm cảnh sông Hàn về đêm để chiêm ngưỡng những cây cầu rực rỡ sắc màu và đường chân trời thành phố.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Hương vị ẩm thực đặc trưng</h2>
+  <ul class="highlight-list">
+    <li><strong>Mì Quảng</strong>Món mì đặc trưng của miền Trung với sợi mì vàng óng tẩm nghệ, thịt heo, tôm, trứng cút, rau thơm, bánh tráng giòn và nước dùng đậm đà, cô đặc.</li>
+    <li><strong>Bánh tráng cuốn thịt heo</strong>Thịt heo luộc thái mỏng mềm ngọt cuốn trong bánh tráng mỏng cùng rau sống, dưa leo và chuối xanh, chấm với mắm nêm đậm đà.</li>
+    <li><strong>Bún chả cá</strong>Tô bún chả cá thơm ngon với những miếng chả cá làm thủ công tươi ngon, bí đỏ, bắp cải và nước dùng cà chua đậm đà.</li>
+    <li><strong>Bánh xèo &amp; nem lụi</strong>Bánh xèo giòn rụm kiểu miền Trung và xiên nem lụi nướng sả cuốn bánh tráng, ăn kèm nước sốt đậu phộng gan thơm ngậy.</li>
+    <li><strong>Hải sản tươi sống</strong>Thưởng thức bề bề (tôm tích), hàu, sò nướng mỡ hành, tôm hùm sốt bơ tỏi và nghêu hấp ngay tại các nhà hàng ven biển.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Sự kiện &amp; Lễ hội đặc sắc</h2>
+  <ul class="highlight-list">
+    <li><strong>Lễ hội Pháo hoa Quốc tế Đà Nẵng (DIFF – Mùa hè)</strong>Sự kiện mùa hè đẳng cấp thế giới kéo dài nhiều tuần với các màn thi đấu pháo hoa mãn nhãn từ các đội quốc tế trên sông Hàn.</li>
+    <li><strong>Lễ hội Quán Thế Âm (19 tháng 2 Âm lịch)</strong>Lễ hội văn hóa Phật giáo lớn được tổ chức tại Ngũ Hành Sơn, bao gồm các nghi lễ tâm linh, thả hoa đăng và các trò chơi dân gian truyền thống.</li>
+    <li><strong>Lễ hội Cầu Ngư (Tháng 1 – Tháng 2 Âm lịch)</strong>Lễ hội truyền thống sôi nổi do ngư dân vùng biển tổ chức để cầu mong những chuyến khơi xa bình an và mùa màng bội thu.</li>
+    <li><strong>Khai trương Mùa du lịch biển Đà Nẵng (Tháng 4 – Tháng 5)</strong>Sự kiện mở màn mùa hè thường niên với các lễ hội bãi biển, giải đấu thể thao dưới nước, đại nhạc hội và hội chợ ẩm thực.</li>
+  </ul>
+</section>

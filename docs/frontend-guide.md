@@ -26,7 +26,7 @@ Mỗi màn hình có 5 phần: **Khi mở trang** → **Hiện ở đâu ← l�
 5. **Mỗi trang có 4 trạng thái:** đang tải ("Đang tải…"), lỗi (câu báo + nút "Thử lại"), rỗng (câu thông báo), có dữ liệu.
 
 **Quy ước hiển thị nhỏ:**
-- Ảnh trống (`null`) → dùng ảnh mặc định `/assets/no-image.jpg`.
+- Ảnh trống (`null`) → dùng ảnh mặc định `/assets/no-image.svg` (hàm `imageOrDefault()` trong `api.js`).
 - Loại địa điểm: `EAT` = Ăn uống, `VISIT` = Du lịch, `STAY` = Chỗ ở.
 - Điểm trống (`avg_rating` = `null`) → "Chưa có đánh giá".
 - Ngày giờ server trả theo giờ quốc tế → đổi sang giờ Việt Nam: `new Date(x).toLocaleDateString('vi-VN')`.
@@ -153,79 +153,50 @@ Hoàng Sa, Trường Sa: chỉ hiển thị kèm nhãn, không bấm được.
 - **Link "Xoá cookie popup (demo)" ở chân trang:** xoá cookie để demo lại cho thầy:
   `document.cookie = 'ts_popup_closed=; max-age=0; path=/'` rồi tải lại trang.
 
+**Đã làm (28/11):** `web/js/popup.js` (nội dung quảng cáo sửa ở hằng `POPUP_AD` đầu file; ảnh `web/assets/popup-ba-na-hills.jpg`). Phím **Esc** đóng giống ✕ (có lưu cookie). Thêm **`?demo=1`** vào địa chỉ trang chủ → popup hiện sau **5 giây** để demo nhanh.
+
 **Kiểm tra xong chưa**
 - [ ] Chờ 60 giây → popup hiện. Bấm ✕ → tải lại, chờ 60 giây không hiện nữa.
 - [ ] Bấm "Xoá cookie popup (demo)" → chờ 60 giây, popup hiện lại.
 
 ### W2. Trang tỉnh
 
-**Trang này để làm gì:** xem giới thiệu một tỉnh, đánh dấu "đã đến", đi tới danh sách địa điểm của tỉnh.
-**Địa chỉ:** `/province.html?code=VNHN` · **Wireframe:** `W2.png`
+**Trang này để làm gì:** xem giới thiệu một tỉnh, đi tới danh sách địa điểm của tỉnh.
+**Địa chỉ:** `/province.html?code=VNHN` · **Wireframe:** `W2.png` (bố cục đã đổi theo thiết kế mới 28/11, xem dưới)
+
+**Bố cục (chốt 28/11):** thanh đường dẫn "⌂ Bản đồ / Hà Nội" ngay dưới header → ảnh bìa lớn có tên tỉnh, đoạn mô tả ngắn → khung trắng 3 cột đè lên mép dưới ảnh (Thời điểm tốt nhất · Khí hậu & thời tiết · Cách di chuyển) → bài giới thiệu chi tiết → **mục "Địa điểm ở …"** (chip lọc loại + lưới thẻ). **Không có nút "Đã đến"** ở trang này (đánh dấu ở Travel Map W8). **Không có 3 ô Ăn uống / Du lịch / Chỗ ở.**
 
 **1. Khi mở trang**
 1. Lấy `code` trên địa chỉ trang.
-2. Gọi `GET /api/provinces/:code` → thông tin tỉnh.
-3. Tải bài giới thiệu: `fetch(content_url)` → chèn vào khối nội dung (file của nhóm nên được dùng `innerHTML`).
+2. Gọi `GET /api/provinces/:code` → thông tin tỉnh; gọi `GET /api/places?province=<MÃ>` → địa điểm của tỉnh (lấy hết 1 lần, lọc loại trên trình duyệt).
+3. Tải nội dung: `fetch(content_url)` → chia vào 3 chỗ (file của nhóm nên được dùng `innerHTML`).
 
 **2. Hiện ở đâu ← lấy từ đâu**
 
 | Trên trang | Lấy từ |
 |---|---|
-| Ảnh bìa, tên tỉnh | `cover_image`, `name` |
-| Nút "Đánh dấu đã đến" / "✓ Đã đến" | `is_visited` (false / true) |
-| Bài giới thiệu | File ở `content_url` (vd `/provinces/VNHN.html`) |
-| 3 ô "Ăn uống (1)", "Du lịch (1)", "Chỗ ở (1)" | `category_counts.EAT`, `.VISIT`, `.STAY` |
+| Ảnh bìa, tên tỉnh, chữ trên thanh đường dẫn | `cover_image`, `name` |
+| Chip "Tất cả (3)", "Ăn uống (1)"… + lưới thẻ địa điểm (dùng `createPlaceCard()` trong `js/place-card.js`) | danh sách `GET /api/places?province=` |
+| Đoạn mô tả ngắn trên ảnh | phần `<p data-slot="lead">` trong file `content_url` |
+| Khung 3 thông tin | phần `<div data-slot="facts">` (3 khối `.fact`) trong file `content_url` |
+| Bài giới thiệu chi tiết | phần còn lại của file `content_url` |
 
-Chưa đăng nhập: nút "Đánh dấu đã đến" vẫn hiện, bấm thì sang đăng nhập. Admin: ẩn nút.
+**Mẫu file nội dung** `web/provinces/<MÃ>.html`: xem `VNHN.html` (có chú thích ở đầu file).
 
-**3. Khi người dùng bấm**
-- **Đánh dấu đã đến:** `PUT /api/me/visited/:code` → nút đổi thành "✓ Đã đến", báo "Bạn đã đến 4/63 tỉnh" (lấy `visited_count`, `total` trong kết quả).
-- **✓ Đã đến (bỏ đánh dấu):** `DELETE /api/me/visited/:code` → nút đổi lại.
-- **Ô "Ăn uống (1)":** sang `/places.html?province=VNHN&category=EAT` (tương tự 2 ô kia).
+**3. Khi người dùng bấm:** chip loại → lọc thẻ; bấm thẻ → `/place.html?id=<id>`.
 
 **4. Khi có lỗi**
 - Tỉnh không có hoặc đang tắt → "Không tìm thấy tỉnh".
-- Chưa có bài giới thiệu → "Chưa có bài giới thiệu".
+- Chưa có file nội dung → "Chưa có bài giới thiệu" (khung 3 thông tin ẩn).
 
 **5. Kiểm tra xong chưa**
-- [ ] `?code=VNHN` hiện đủ ảnh, tên, bài viết, 3 ô số lượng.
+- [ ] `?code=VNHN` hiện đủ ảnh, tên, mô tả, khung 3 thông tin, bài viết.
 - [ ] `?code=VNSG` → "Không tìm thấy tỉnh".
-- [ ] Đánh dấu đã đến → tải lại vẫn "✓ Đã đến".
+- [ ] Mục địa điểm hiện đủ 3 thẻ; bấm "Chỗ ở" chỉ còn khách sạn; bấm thẻ → trang chi tiết.
 
-### W3. Danh sách địa điểm
+### W3. Danh sách địa điểm — đã bỏ (chốt 28/11)
 
-**Trang này để làm gì:** xem các địa điểm, lọc theo loại, tìm theo tên.
-**Địa chỉ:** `/places.html?province=VNHN&category=EAT&q=phở` (3 tham số đều không bắt buộc) · **Wireframe:** `W3.png`
-
-**1. Khi mở trang**
-1. Gọi `GET /api/places` kèm đúng các tham số đang có trên địa chỉ trang → danh sách địa điểm (đã xếp điểm cao trước).
-2. Nếu có `province`: gọi thêm `GET /api/provinces/:code` để hiện tiêu đề "Địa điểm ở Hà Nội".
-
-**2. Hiện ở đâu ← lấy từ đâu** (mỗi thẻ địa điểm)
-
-| Trên thẻ | Lấy từ |
-|---|---|
-| Ảnh | `cover_image` |
-| Nhãn loại | `category` |
-| Tên, địa chỉ | `name`, `address` |
-| Tỉnh (chỉ hiện khi không lọc theo tỉnh) | `province.name` |
-| ⭐ điểm (số đánh giá) | `avg_rating`, `review_count` |
-| "9 địa điểm" | `total` |
-
-Số cột: **4** (từ 1200px) · **2** (800–1199px) · **1** (dưới 800px).
-
-**3. Khi người dùng bấm**
-- **Chip loại** (Tất cả · Ăn uống · Du lịch · Chỗ ở) hoặc **tìm kiếm** → đổi tham số trên địa chỉ trang (`history.replaceState`) rồi gọi lại `GET /api/places`. Nhờ vậy tải lại trang vẫn giữ bộ lọc.
-- **Bấm thẻ** → sang `/place.html?id=<id>`.
-
-Không có sắp xếp, không chia trang (đã chốt cho đơn giản).
-
-**4. Khi có lỗi / rỗng:** không có kết quả → "Không có địa điểm phù hợp" + nút "Xoá bộ lọc".
-
-**5. Kiểm tra xong chưa**
-- [ ] `/places.html` hiện 9 địa điểm, điểm cao đứng đầu.
-- [ ] `?province=VNHP&category=STAY` → chỉ còn Pullman.
-- [ ] Tìm "phở" hay "PHỞ" đều ra Phở Thìn. Tìm "xyz" → "Không có địa điểm phù hợp".
+Không làm trang này. Địa điểm của mỗi tỉnh hiện ngay ở cuối trang tỉnh (W2).
 
 ### W4. Chi tiết địa điểm
 

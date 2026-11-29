@@ -1,0 +1,82 @@
+<!-- Bài giới thiệu Hải Phòng.
+     Chỉ viết phần nội dung (không có <html>, <head>, <body>); province.html tự chèn vào.
+     data-slot="lead"  : đoạn mô tả ngắn hiện trên ảnh bìa
+     data-slot="facts" : khung 3 thông tin dưới ảnh (giữ đúng 3 khối .fact;
+                         data-icon = calendar | weather | transport)
+     Phần còn lại      : các mục chi tiết (mỗi mục 1 <section class="province-section">) -->
+
+<p data-slot="lead">
+  Là một thành phố cảng biển năng động ở miền Bắc Việt Nam, Hải Phòng kết hợp độc đáo giữa di sản hàng hải
+  phong phú với kiến trúc thuộc địa Pháp quyến rũ, những công viên xanh mát và nhịp sống địa phương sôi động.
+  "Thành phố Hoa Phượng Đỏ" là cửa ngõ dẫn đến những hòn đảo tuyệt đẹp, vịnh biển yên bình và nền văn hóa ẩm thực đường phố trứ danh.
+</p>
+
+<div data-slot="facts">
+  <div class="fact">
+    <span class="fact-icon" data-icon="calendar"></span>
+    <div>
+      <p class="fact-label">Thời điểm tốt nhất</p>
+      <p class="fact-title">Tháng 4 – Tháng 10</p>
+      <p class="fact-text">Thời tiết ấm áp và có nắng, lý tưởng để khám phá các hòn đảo, bãi biển và tận hưởng những trải nghiệm ven biển sôi động.</p>
+    </div>
+  </div>
+  <div class="fact">
+    <span class="fact-icon" data-icon="weather"></span>
+    <div>
+      <p class="fact-label">Khí hậu &amp; thời tiết</p>
+      <p class="fact-title">Khí hậu cận nhiệt đới ẩm</p>
+      <p class="fact-text">Mùa hè nóng ẩm kèm theo gió biển nhẹ; mùa đông mát mẻ, khô ráo với những ngày mùa xuân dễ chịu.</p>
+    </div>
+  </div>
+  <div class="fact">
+    <span class="fact-icon" data-icon="transport"></span>
+    <div>
+      <p class="fact-label">Cách di chuyển</p>
+      <p class="fact-title">Sân bay Quốc tế Cát Bi</p>
+      <p class="fact-text">Các chuyến bay thẳng từ các thành phố lớn trong nước, cùng với các tuyến xe khách cao tốc tiện lợi và tuyến tàu hỏa phong cảnh từ Hà Nội.</p>
+    </div>
+  </div>
+</div>
+
+<section class="province-section">
+  <h2>Các điểm đến hàng đầu</h2>
+  <ul class="highlight-list">
+    <li><strong>Đảo Cát Bà &amp; Vịnh Lan Hạ</strong>Thiên đường của làn nước xanh ngọc bích, những dãy núi đá vôi kỳ vĩ, những bãi biển yên tĩnh và hệ sinh thái biển đa dạng.</li>
+    <li><strong>Nhà hát Lớn Hải Phòng &amp; Quảng trường Thành phố</strong>Công trình kiến trúc mang đậm phong cách thuộc địa Pháp tọa lạc ngay tại trung tâm văn hóa của thành phố.</li>
+    <li><strong>Khu du lịch Đồ Sơn</strong>Thị trấn nghỉ mát ven biển lịch sử nổi tiếng với các bãi biển, đồi thông thơ mộng và các lễ hội truyền thống.</li>
+    <li><strong>Chùa Dư Hàng</strong>Ngôi chùa Phật giáo cổ kính và thanh tịnh được thành lập từ nhiều thế kỷ trước, nổi bật với các đường chạm khắc gỗ tinh xảo và những khu vườn yên bình.</li>
+    <li><strong>Đình Hàng Kênh</strong>Kiệt tác kiến trúc truyền thống của Việt Nam nổi tiếng với các tác phẩm điêu khắc gỗ tinh tế và di sản phong phú.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Những trải nghiệm không thể bỏ qua</h2>
+  <ul class="highlight-list">
+    <li><strong>Tour ẩm thực bằng xe máy</strong>Khám phá những con ngõ ẩm thực huyền thoại của thành phố và thưởng thức các món ăn đường phố nổi tiếng địa phương.</li>
+    <li><strong>Du ngoạn vịnh Lan Hạ</strong>Chèo thuyền kayak qua các hang động ẩn mình, bơi lội trong các đầm phá hoang sơ và ngủ qua đêm trên một chiếc tàu yên bình.</li>
+    <li><strong>Tour đêm &amp; dạo phố</strong>Đi dạo quanh Hồ Tam Bạc và khu vực trung tâm thành phố rực rỡ ánh đèn để tận hưởng bầu không khí buổi tối sôi động.</li>
+    <li><strong>Leo núi tại Vườn quốc gia Cát Bà</strong>Đi bộ xuyên qua những lối mòn rừng nhiệt đới xanh mát lên đỉnh Kim Nông để ngắm nhìn toàn cảnh hòn đảo.</li>
+    <li><strong>Đạp xe qua các làng chài cổ</strong>Ghé thăm Làng Việt Hải trên đảo Cát Bà để trải nghiệm cuộc sống làng đảo mộc mạc đích thực.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Hương vị phải thử</h2>
+  <ul class="highlight-list">
+    <li><strong>Bánh đa cua</strong>Món ăn biểu tượng của Hải Phòng với sợi bánh đa đỏ dày, nước dùng đậm đà hương vị cua, chả cá và chả lá lốt.</li>
+    <li><strong>Bánh mì cay</strong>Bánh mì giòn rụm, nhỏ dài được kẹp pate béo ngậy và phết tương ớt đặc trưng của địa phương.</li>
+    <li><strong>Nem cua bể vuông</strong>Món nem vuông giòn rụm nhân thịt cua biển tươi, thịt lợn và nấm mộc nhĩ.</li>
+    <li><strong>Chè dừa dầm</strong>Món chè thanh mát được làm từ dừa nạo sợi, thạch dừa, sữa và trân châu.</li>
+    <li><strong>Hải sản tươi sống</strong>Thưởng thức bề bề, hàu, ngao và mực tươi ngon được chế biến trực tiếp tại các quán ăn ven biển.</li>
+  </ul>
+</section>
+
+<section class="province-section">
+  <h2>Sự kiện &amp; Lễ hội đặc trưng</h2>
+  <ul class="highlight-list">
+    <li><strong>Lễ hội Hoa Phượng Đỏ (Tháng 5)</strong>Lễ hội hiện đại lớn nhất thành phố với các màn diễu hành đường phố sôi động, biểu diễn nghệ thuật và triển lãm văn hóa.</li>
+    <li><strong>Lễ hội Chọi trâu Đồ Sơn (Mùng 9 tháng 8 Âm lịch)</strong>Lễ hội truyền thống đặc sắc có lịch sử hàng thế kỷ, tôn vinh tín ngưỡng tâm linh miền biển.</li>
+    <li><strong>Lễ hội Nghi Dương / Tụ Lượng Xá (Tháng Giêng Âm lịch)</strong>Các lễ hội lịch sử tưởng nhớ Anh hùng Dân tộc Ngô Quyền và chiến thắng lịch sử trên sông Bạch Đằng.</li>
+    <li><strong>Lễ hội Du lịch Cát Bà (Tháng 3 – Tháng 4)</strong>Sự kiện thường niên khởi động mùa du lịch biển với các giải đua thuyền, giải đấu thể thao và các chương trình âm nhạc.</li>
+  </ul>
+</section>

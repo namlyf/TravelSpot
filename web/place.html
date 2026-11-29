@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Địa điểm — TravelSpot</title>
+  <!-- font có chân hỗ trợ đầy đủ tiếng Việt (chỉ là font chữ, không phải thư viện giao diện) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Đường dẫn: Bản đồ / Tỉnh / Địa điểm -->
+    <nav class="breadcrumb-bar" aria-label="Đường dẫn">
+      <div class="container">
+        <a href="/">⌂ Bản đồ</a>
+        <span class="breadcrumb-sep">/</span>
+        <a id="crumb-province" href="/"></a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current" id="crumb-place"></span>
+      </div>
+    </nav>
+
+    <!-- đang tải / lỗi / không tìm thấy -->
+    <div id="place-status" class="container"></div>
+
+    <div id="place-page" class="container section hidden">
+      <!-- Ảnh + thông tin -->
+      <section class="place-top">
+        <img id="place-cover" class="place-cover" src="/assets/no-image.svg" alt="">
+
+        <div class="place-info">
+          <span class="badge" id="place-category"></span>
+          <h1 id="place-name"></h1>
+          <p class="place-rating" id="place-rating"></p>
+          <p class="muted" id="place-address"></p>
+          <a class="btn" id="back-link" href="/">‹ Quay lại</a>
+
+          <h2 class="place-subtitle">Giới thiệu</h2>
+          <p class="place-description" id="place-description"></p>
+        </div>
+      </section>
+
+      <!-- Đánh giá -->
+      <section class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Đánh giá</h2>
+
+        <div class="reviews-layout">
+          <div class="reviews-main">
+            <!-- Khung viết đánh giá: Guest / User / Admin hiện khác nhau -->
+            <div class="review-box" id="review-box"></div>
+
+            <!-- Danh sách đánh giá -->
+            <div id="reviews-status"></div>
+            <div class="review-list" id="review-list"></div>
+            <div class="center">
+              <button class="btn hidden" type="button" id="more-reviews">Xem thêm đánh giá</button>
+            </div>
+          </div>
+
+          <!-- Tổng hợp sao -->
+          <aside class="rating-summary" id="rating-summary" aria-label="Tổng hợp đánh giá"></aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/place.js"></script>
+</body>
+</html>

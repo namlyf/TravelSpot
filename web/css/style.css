@@ -1,0 +1,1386 @@
+/* TravelSpot — CSS chung cho web người dùng (tự viết, không dùng thư viện)
+   Màu: đỏ (chủ đạo) · trắng (nền) · đen (chữ)
+   3 ngưỡng màn hình: dưới 800px · 800–1199px · từ 1200px */
+
+/* ============ 1. Biến ============ */
+:root {
+  /* màu chính */
+  --color-primary: #c62828;       /* đỏ: header, nút chính, ngôi sao */
+  --color-primary-dark: #a31515;  /* đỏ đậm: khi rê chuột */
+  --color-primary-light: #fee2e2; /* đỏ nhạt: chip, nền nhấn */
+  --color-bg: #ffffff;            /* nền trắng */
+  --color-text: #111111;          /* chữ đen */
+  --color-text-muted: #555555;    /* chữ phụ */
+
+  /* màu phụ */
+  --color-border: #e5e5e5;
+  --color-bg-soft: #f7f7f7;       /* nền khối phụ (footer, ô xám) */
+  --color-success: #15803d;
+  --color-error: #a31515;
+
+  /* màu bản đồ */
+  --map-visited: #c62828;         /* đã đến */
+  --map-active: #fca5a5;          /* đang mở, bấm được */
+  --map-inactive: #d4d4d4;        /* chưa mở */
+
+  /* kích thước */
+  --container: 1200px;
+  --radius: 8px;
+  --header-height: 60px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* font có chân cho trang tỉnh (nạp Google Fonts ở province.html; thiếu mạng thì dùng Times New Roman) */
+  --font-display: "Playfair Display", "Times New Roman", Times, serif;
+  --font-serif: "Noto Serif", "Times New Roman", Times, serif;
+}
+
+/* ============ 2. Nền tảng ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3 {
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============ 3. Header ============ */
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-height);
+}
+
+.logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav a {
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+}
+
+.nav a:hover,
+.nav a.active {
+  background: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.header-user .user-name {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+/* nút trong header: viền trắng / nền trắng */
+.site-header .btn {
+  border-color: #fff;
+  color: #fff;
+  background: transparent;
+}
+
+.site-header .btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.site-header .btn-white {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.site-header .btn-white:hover {
+  background: var(--color-primary-light);
+}
+
+/* nút ☰ chỉ hiện trên màn nhỏ */
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* ============ 4. Footer ============ */
+.site-footer {
+  background: var(--color-bg-soft);
+  border-top: 1px solid var(--color-border);
+  padding: 32px 0 16px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.footer-grid h3 {
+  font-size: 16px;
+  color: var(--color-primary);
+}
+
+.footer-grid p {
+  margin: 0 0 6px;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-border);
+  margin-top: 24px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ============ 5. Nút ============ */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--color-primary-light);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* ============ 6. Form ============ */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input,
+textarea.input,
+select.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.input[readonly] {
+  background: var(--color-bg-soft);
+  color: var(--color-text-muted);
+}
+
+.input.is-invalid {
+  border-color: var(--color-error);
+}
+
+/* lỗi dưới từng ô (err.fields) */
+.field-error {
+  color: var(--color-error);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* hộp thông báo chung */
+.alert {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.alert-error {
+  background: var(--color-primary-light);
+  color: var(--color-error);
+}
+
+.alert-success {
+  background: #dcfce7;
+  color: var(--color-success);
+}
+
+/* khung form nhỏ ở giữa (đăng nhập, đăng ký) */
+.form-card {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ============ 7. Chip lọc, nhãn ============ */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+}
+
+.chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 13px;
+}
+
+.stars {
+  color: var(--color-primary);
+}
+
+/* ============ 8. Lưới thẻ địa điểm ============ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* từ 1200px: 4 cột */
+  gap: 20px;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-bg-soft);
+}
+
+.card-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ============ 9. Trạng thái: đang tải / lỗi / rỗng ============ */
+.state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--color-text-muted);
+}
+
+.state .btn {
+  margin-top: 12px;
+}
+
+.state-error {
+  color: var(--color-error);
+}
+
+/* ============ 10. Bản đồ (dùng chung trang chủ + Travel Map) ============ */
+.map-box {
+  position: relative; /* để đặt khung chữ tooltip */
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.vn-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vn-map path {
+  stroke: #ffffff;
+  stroke-width: 0.6;
+  transition: fill 0.15s;
+}
+
+.vn-map path.is-inactive {
+  fill: var(--map-inactive);
+}
+
+.vn-map path.is-active {
+  fill: var(--map-active);
+}
+
+.vn-map path.is-visited {
+  fill: var(--map-visited);
+}
+
+.vn-map path.is-clickable {
+  cursor: pointer;
+  /* phóng to quanh tâm của chính tỉnh đó */
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.15s, transform 0.2s ease;
+}
+
+/* rê chuột / chọn bằng phím Tab: phóng to tỉnh đang mở */
+.vn-map path.is-clickable:hover,
+.vn-map path.is-clickable:focus {
+  transform: scale(1.25);
+  stroke-width: 1;
+}
+
+.vn-map path.is-clickable:hover,
+.vn-map path.is-clickable:focus {
+  fill: var(--color-primary-dark);
+  outline: none;
+}
+
+/* đảo rất nhỏ: bỏ viền trắng, tô đậm hơn cho dễ thấy */
+.vn-map path.is-island {
+  stroke: none;
+}
+
+.vn-map path.is-island.is-inactive {
+  fill: #a3a3a3;
+}
+
+/* trang chủ chỉ có 2 trạng thái: tỉnh đang mở tô đỏ cho nổi bật */
+.map-home .vn-map path.is-active {
+  fill: var(--color-primary);
+}
+
+.map-home .vn-map path.is-clickable:hover,
+.map-home .vn-map path.is-clickable:focus {
+  fill: #7f1d1d; /* đỏ thẫm khi rê chuột */
+}
+
+.map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--color-text);
+  color: #fff;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-top: 12px;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
+.legend-color.is-visited { background: var(--map-visited); }
+.legend-color.is-active { background: var(--map-active); }
+.legend-color.is-inactive { background: var(--map-inactive); }
+.legend-color.is-open { background: var(--color-primary); }
+
+/* ============ 11. Trang chủ ============ */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* từ 1200px: bản đồ trái, giới thiệu phải */
+  gap: 40px;
+  align-items: start;
+}
+
+.home-intro {
+  background: var(--color-bg-soft);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.intro-list {
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+
+.intro-list li {
+  margin-bottom: 4px;
+}
+
+/* danh sách tỉnh đang mở: chỉ hiện trên màn nhỏ */
+.active-provinces-wrap {
+  display: none;
+  margin-top: 24px;
+}
+
+.province-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.province-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px;
+  color: var(--color-text);
+}
+
+.province-item:hover {
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.province-item img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.province-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============ 12. Trang tỉnh ============ */
+/* thanh đường dẫn: dưới header, trên ảnh */
+.breadcrumb-bar {
+  background: #fbf3f2;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+.breadcrumb-bar a {
+  color: var(--color-text);
+}
+
+.breadcrumb-sep {
+  color: var(--color-text-muted);
+  margin: 0 6px;
+}
+
+.breadcrumb-current {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* ảnh bìa lớn, chữ trắng nằm trên ảnh */
+.province-hero {
+  position: relative;
+  min-height: 460px;
+  display: flex; /* lớp phủ cao bằng cả ảnh */
+  overflow: hidden;
+  background: #2b2b2b;
+}
+
+.province-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* lớp phủ tối để chữ trắng dễ đọc */
+.province-hero-overlay {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center; /* chữ nằm giữa theo chiều dọc */
+  padding: 48px 0 110px; /* chừa chỗ dưới cho khung thông tin đè lên */
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6));
+  color: #fff;
+}
+
+.province-hero-overlay h1 {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.province-lead p {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.7;
+  max-width: 900px;
+  margin: 0;
+}
+
+/* khung 3 thông tin: đè lên mép dưới ảnh */
+.province-facts {
+  position: relative;
+  margin-top: -80px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  padding: 32px 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fact-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f5ebe9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-dark);
+}
+
+.fact-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fact p {
+  margin: 0;
+}
+
+.fact-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 6px !important;
+}
+
+.fact-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.3;
+  margin-bottom: 8px !important;
+}
+
+.fact-text {
+  font-family: var(--font-serif);
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* các mục chi tiết của tỉnh: điểm đến, trải nghiệm, ẩm thực, lễ hội */
+.province-section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.province-section:last-child {
+  border-bottom: none;
+}
+
+.province-section h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.highlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 40px;
+}
+
+.highlight-list li {
+  font-family: var(--font-serif);
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  padding-left: 16px;
+  border-left: 3px solid var(--color-primary);
+}
+
+.highlight-list strong {
+  display: block;
+  font-family: var(--font);
+  color: var(--color-text);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+/* mục địa điểm cuối trang tỉnh */
+.province-places {
+  border-top: 1px solid var(--color-border);
+}
+
+.province-places h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+.province-places .chips {
+  margin-bottom: 20px;
+}
+
+/* nhảy tới #places không bị header (sticky) che */
+#places {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.card-rating {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.card-address {
+  font-size: 14px;
+}
+
+.card-body .badge {
+  align-self: flex-start;
+}
+
+/* ============ 13. Chi tiết địa điểm ============ */
+.place-top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.place-cover {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--color-bg-soft);
+}
+
+.place-info h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  margin: 10px 0 8px;
+}
+
+.place-rating {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.place-subtitle {
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+
+.place-description {
+  white-space: pre-line; /* giữ xuống dòng trong mô tả */
+  color: var(--color-text-muted);
+}
+
+/* khu đánh giá: bên trái form + danh sách, bên phải tổng hợp */
+.reviews h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+.reviews-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.review-box,
+.review-item,
+.rating-summary {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  background: #fff;
+}
+
+.review-box {
+  margin-bottom: 16px;
+}
+
+.review-account {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* chọn sao */
+.star-input {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.star-input button {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 34px;
+  line-height: 1;
+  color: #d4d4d4;
+  cursor: pointer;
+}
+
+.star-input button.on {
+  color: var(--color-primary);
+}
+
+.star-input button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+.review-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.review-date {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-stars {
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.review-content {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere; /* chữ dài không vỡ khung */
+}
+
+.center {
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* tổng hợp sao */
+.rating-summary {
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.summary-score {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.summary-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-bg-soft);
+  overflow: hidden;
+}
+
+.summary-fill {
+  height: 100%;
+  background: var(--color-primary);
+}
+
+/* ============ 14. Travel Map ============ */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+}
+
+.travel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.travel-side {
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.travel-stats {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.travel-count {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.travel-count strong {
+  font-size: 44px;
+  color: var(--color-primary);
+}
+
+.progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-bg-soft);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+/* ============ 15. Liên hệ ============ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.contact-info {
+  background: #fbf3f2;
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-item .fact-icon {
+  background: #fff;
+}
+
+.contact-item p {
+  margin: 0;
+}
+
+.contact-value {
+  font-size: 17px;
+}
+
+.contact-value a {
+  color: var(--color-text);
+}
+
+.contact-form-box {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.contact-form-box h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ============ 16. Popup quảng cáo ============ */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: popup-fade 0.25s ease;
+}
+
+.popup {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  animation: popup-up 0.3s ease;
+}
+
+.popup-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--color-bg-soft);
+}
+
+.popup-body {
+  padding: 20px 24px 24px;
+}
+
+.popup-body h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 10px 0 8px;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup-close:hover,
+.popup-close:focus-visible {
+  background: var(--color-primary);
+  outline: none;
+}
+
+@keyframes popup-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popup-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ============ 17. Responsive ============ */
+
+/* 800–1199px: máy tính bảng */
+@media (max-width: 1199px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* trang chủ: bản đồ trên, giới thiệu dưới */
+  .home {
+    grid-template-columns: 1fr;
+  }
+
+  .home-intro {
+    position: static;
+  }
+
+  /* trang tỉnh: khung thông tin xếp dọc, chữ tiêu đề nhỏ lại */
+  .province-facts {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .highlight-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* chi tiết địa điểm */
+  .place-top,
+  .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* ảnh chiếm cả bề ngang nên giới hạn chiều cao, không phủ kín màn hình */
+  .place-cover {
+    max-height: 440px;
+  }
+
+  .rating-summary {
+    position: static;
+    order: -1;
+  }
+
+  /* Travel Map */
+  .travel-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-side {
+    position: static;
+  }
+
+  /* Liên hệ */
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .province-hero-overlay h1 {
+    font-size: 52px;
+  }
+}
+
+/* dưới 800px: điện thoại */
+@media (max-width: 799px) {
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  /* logo luôn cao bằng header, mở menu không bị lệch */
+  .logo {
+    line-height: var(--header-height);
+  }
+
+  /* menu trượt xuống khi bấm ☰ */
+  .site-header .container {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--header-height);
+    gap: 0;
+  }
+
+  .nav,
+  .header-user {
+    display: none;
+    flex: 0 0 100%; /* chiếm cả dòng, xuống dưới logo */
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 12px;
+  }
+
+  .site-header.menu-open .nav,
+  .site-header.menu-open .header-user {
+    display: flex;
+  }
+
+  .header-user {
+    gap: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 12px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* trang tỉnh: chữ nhỏ lại, khung thông tin xếp dọc */
+  .province-hero {
+    min-height: 0;
+  }
+
+  .province-hero-overlay {
+    padding: 32px 0 90px;
+  }
+
+  .province-hero-overlay h1 {
+    font-size: 38px;
+  }
+
+  .province-lead p {
+    font-size: 17px;
+  }
+
+  .province-section h2 {
+    font-size: 24px;
+  }
+
+  .province-facts {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+    margin-top: -60px;
+  }
+
+  /* chi tiết địa điểm */
+  .place-info h1 {
+    font-size: 30px;
+  }
+
+  .review-account {
+    grid-template-columns: 1fr;
+  }
+
+  .review-box,
+  .review-item,
+  .rating-summary {
+    padding: 16px;
+  }
+
+  /* Travel Map */
+  .page-title {
+    font-size: 30px;
+  }
+
+  /* Liên hệ */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-info,
+  .contact-form-box {
+    padding: 20px;
+  }
+
+  /* trang chủ: bản đồ nhỏ + danh sách tỉnh đang mở để bấm cho dễ */
+  .home {
+    gap: 24px;
+  }
+
+  .active-provinces-wrap {
+    display: block;
+  }
+
+  .home-intro {
+    padding: 20px 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .form-card {
+    margin: 20px auto;
+    padding: 20px;
+    border: none;
+  }
+}

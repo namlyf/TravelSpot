@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelSpot — Khám phá Việt Nam</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container section home">
+      <!-- Bản đồ -->
+      <section class="home-map" aria-labelledby="map-title">
+        <h1 id="map-title">Khám phá Việt Nam</h1>
+        <p class="muted">Chọn một tỉnh thành đang mở trên bản đồ để xem địa điểm ăn uống, du lịch và chỗ ở.</p>
+
+        <div id="map-status"></div>
+        <div id="map" class="map-box map-home"></div>
+
+        <div class="map-legend">
+          <span><i class="legend-color is-open"></i>Đang mở — bấm để khám phá</span>
+          <span><i class="legend-color is-inactive"></i>Chưa mở</span>
+        </div>
+
+        <!-- màn nhỏ: danh sách tỉnh đang mở cho dễ bấm -->
+        <div class="active-provinces-wrap">
+          <h2>Tỉnh thành đang mở</h2>
+          <div id="active-provinces" class="province-list"></div>
+        </div>
+      </section>
+
+      <!-- Giới thiệu (HTML tĩnh) -->
+      <aside class="home-intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">Giới thiệu TravelSpot</h2>
+        <p>
+          TravelSpot giúp bạn khám phá các địa điểm du lịch Việt Nam ngay trên bản đồ.
+          Mỗi tỉnh thành có bài giới thiệu và các địa điểm được chọn lọc theo ba nhóm:
+        </p>
+        <ul class="intro-list">
+          <li><strong>Ăn uống</strong> — quán ăn, nhà hàng, cà phê nổi tiếng</li>
+          <li><strong>Du lịch</strong> — điểm tham quan, check-in</li>
+          <li><strong>Chỗ ở</strong> — khách sạn, nơi nghỉ</li>
+        </ul>
+        <p>
+          Đăng nhập để chấm sao, viết đánh giá và đánh dấu những tỉnh bạn đã đến
+          trên <a href="/travel-map.html">Travel Map</a> của riêng mình.
+        </p>
+
+        <h3>Cách dùng</h3>
+        <ol class="intro-list">
+          <li>Bấm một tỉnh màu đỏ trên bản đồ.</li>
+          <li>Chọn loại địa điểm bạn quan tâm.</li>
+          <li>Xem đánh giá của mọi người và để lại đánh giá của bạn.</li>
+        </ol>
+
+        <p>Có góp ý hoặc muốn giới thiệu địa điểm mới?</p>
+        <a class="btn btn-primary" href="/contact">Liên hệ với chúng tôi</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/popup.js"></script>
+</body>
+</html>
