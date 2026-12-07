@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Địa điểm — Quản trị TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-layout">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <p class="muted"><a href="/admin/places.html">‹ Danh sách địa điểm</a></p>
+          <h1 id="form-title">Thêm địa điểm</h1>
+        </div>
+      </div>
+
+      <!-- đang tải / lỗi -->
+      <div id="form-status"></div>
+
+      <form id="place-form" class="panel place-form hidden" novalidate>
+        <div id="form-alert" class="hidden" role="alert"></div>
+
+        <div class="place-form-grid">
+          <!-- Cột trái: thông tin -->
+          <div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="province_id">Tỉnh thành</label>
+                <select class="input" id="province_id" name="province_id" required>
+                  <option value="">— Chọn tỉnh —</option>
+                </select>
+                <div class="field-error" data-for="province_id"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Loại</label>
+                <select class="input" id="category" name="category" required>
+                  <option value="">— Chọn loại —</option>
+                  <option value="EAT">Ăn uống</option>
+                  <option value="VISIT">Du lịch</option>
+                  <option value="STAY">Chỗ ở</option>
+                </select>
+                <div class="field-error" data-for="category"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="name">Tên địa điểm</label>
+              <input class="input" type="text" id="name" name="name" maxlength="150" required>
+              <div class="field-error" data-for="name"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Địa chỉ</label>
+              <input class="input" type="text" id="address" name="address" maxlength="255" required>
+              <div class="field-error" data-for="address"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Mô tả <span class="muted">(không bắt buộc)</span></label>
+              <textarea class="input" id="description" name="description" rows="8" maxlength="5000"></textarea>
+              <div class="field-error" data-for="description"></div>
+            </div>
+          </div>
+
+          <!-- Cột phải: ảnh bìa -->
+          <div>
+            <div class="form-group">
+              <label for="cover">Ảnh bìa <span class="muted">(JPG, PNG, WebP · tối đa 2 MB)</span></label>
+              <img id="cover-preview" class="cover-preview" src="/assets/no-image.svg" alt="Ảnh bìa">
+              <input class="input" type="file" id="cover" name="cover" accept="image/jpeg,image/png,image/webp">
+              <p class="muted small" id="cover-note">Chưa chọn ảnh.</p>
+              <div class="field-error" data-for="cover"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn" href="/admin/places.html">Huỷ</a>
+          <button class="btn btn-primary" type="submit" id="save-btn">Lưu địa điểm</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/place-form.js"></script>
+</body>
+</html>
