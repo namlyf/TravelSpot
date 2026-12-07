@@ -40,6 +40,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Tắt active tỉnh:** địa điểm ẩn khỏi trang công khai (danh sách, tìm kiếm) nhưng vẫn giữ trong DB. Admin chỉ thêm địa điểm vào tỉnh active.
 - **Ảnh:** file trên đĩa `backend/uploads/`, DB lưu đường dẫn tương đối; URL ghép từ `PUBLIC_BASE_URL`. Seed copy từ `seed-images/`. JPG/PNG/WebP ≤ 2 MB, tên file ngẫu nhiên.
 - **Thứ tự:** Mobile làm sau khi backend + web xong.
+- **Phiên bản Node (chốt 07/12):** cả nhóm dùng **Node 26** (tối thiểu 22) cho cả backend và mobile; `better-sqlite3` ^13.2.0 (bản 11 không cài được trên Node 26). Đổi bản Node thì xoá `backend/node_modules` rồi `npm install` lại.
 - **App mobile (chốt 23/11):** chỉ dùng khi đã đăng nhập — chưa có token chỉ hiện màn Đăng nhập / Đăng ký, không có chế độ Guest. Admin không dùng app.
 - **Demo:** 3 thành phố active — Hà Nội (VNHN), Đà Nẵng (VNDN, chỉ Đà Nẵng cũ), Hải Phòng (VNHP); mỗi thành phố **3 địa điểm, đủ 3 loại** EAT/VISIT/STAY, **mỗi địa điểm 2 review** (chốt 18/11; trước đó 5 tỉnh gồm cả TP.HCM, Khánh Hòa).
 
@@ -247,6 +248,7 @@ Còn lại:
 | 28/11/2026 | GĐ4 bước 8 — Liên hệ (W9): `contact.html`, `js/contact.js` (thông tin liên hệ viết sẵn: email, điện thoại, địa chỉ, giờ hỗ trợ + icon SVG tự vẽ; form họ tên / email / nội dung 10–2000 + đếm ký tự; kiểm tra trên trình duyệt cùng điều kiện server; User điền sẵn tên + email; admin ẩn form, nhắc xem ở Quản trị → Phản hồi; gửi xong báo cảm ơn + xoá ô nội dung; 429 hiện hộp đỏ). Địa chỉ trong trang là **nội dung tạm**. CSS phần 15. Đã thử bằng API giả lập |
 | 28/11/2026 | GĐ4 bước 9 — Popup quảng cáo (S1): `web/js/popup.js` nạp ở `index.html` (60 giây, không có cookie `ts_popup_closed` mới hiện; nội dung viết sẵn trong `POPUP_AD`: Sun World Ba Na Hills → `/place.html?id=5`, ảnh `web/assets/popup-ba-na-hills.jpg` copy từ seed-images; ✕ hoặc Esc → set cookie 30 ngày; "Xem ngay" không set cookie; link footer xoá cookie; `?demo=1` → 5 giây). CSS phần 16. Đã thử bằng đồng hồ giả lập: 59s chưa hiện, 61s hiện, đóng → tải lại không hiện, xoá cookie → hiện lại |
 | 28/11/2026 | GĐ4 bước 10 — Rà soát: so md5 24 file web máy ↔ Claude khớp; `innerHTML` chỉ dùng cho khung viết sẵn / SVG / bài tỉnh của nhóm, dữ liệu người dùng luôn `textContent`; link nội bộ đều tồn tại (trừ `/admin/` — GĐ5); chạy 7 trang × 3 khung hình (390/1024/1440) bằng API giả lập: không lỗi JS, không tràn ngang, không ảnh vỡ; đếm lượt truy cập bỏ qua `provinces/*.html`, ảnh, CSS, JS. Sửa: ảnh trang chi tiết địa điểm tối đa 440px chiều cao dưới 1200px. Ghi chú: Guest mở trang nào console cũng có dòng "401" của `/api/auth/me` — đúng thiết kế API, không phải lỗi. **Xong code GĐ4** |
+| 07/12/2026 | Nhánh `feature/node26`: mobile (Expo SDK 58) cần Node 26 nhưng `better-sqlite3` 11 không cài được trên Node 26 → nâng `better-sqlite3` lên **^13.2.0**, `engines` thành `>=22`, thêm `backend/.node-version` (26), sửa README. Đã chạy trên Node 26.14.0: `npm run seed`, `db:check` 24/24, newman Postman 53/53 (49 request) |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 
