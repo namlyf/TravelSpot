@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Địa điểm — Quản trị TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-layout">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Địa điểm</h1>
+          <p class="muted" id="places-count"></p>
+        </div>
+        <a class="btn btn-primary" href="/admin/place-form.html">+ Thêm địa điểm</a>
+      </div>
+
+      <div class="panel">
+        <!-- Bộ lọc (lọc ngay trên trình duyệt) -->
+        <div class="toolbar">
+          <input class="input" type="search" id="filter-q" placeholder="Tìm theo tên…" aria-label="Tìm theo tên">
+          <select class="input" id="filter-province" aria-label="Lọc theo tỉnh">
+            <option value="">Tất cả tỉnh</option>
+          </select>
+          <select class="input" id="filter-category" aria-label="Lọc theo loại">
+            <option value="">Tất cả loại</option>
+            <option value="EAT">Ăn uống</option>
+            <option value="VISIT">Du lịch</option>
+            <option value="STAY">Chỗ ở</option>
+          </select>
+        </div>
+
+        <div id="places-status"></div>
+        <table class="admin-table" id="places-table">
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên</th>
+              <th>Loại</th>
+              <th>Tỉnh</th>
+              <th class="num">Điểm</th>
+              <th class="actions">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="places-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/places.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Tỉnh thành — Quản trị TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-layout">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Tỉnh thành</h1>
+          <p class="muted" id="active-count"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <input class="input" type="search" id="filter-q" placeholder="Tìm theo tên tỉnh…" aria-label="Tìm theo tên tỉnh">
+          <select class="input" id="filter-status" aria-label="Lọc theo trạng thái">
+            <option value="">Tất cả</option>
+            <option value="on">Đang mở</option>
+            <option value="off">Đang tắt</option>
+          </select>
+        </div>
+
+        <div id="provinces-status"></div>
+        <table class="admin-table" id="provinces-table">
+          <thead>
+            <tr>
+              <th>Tên tỉnh</th>
+              <th>Mã</th>
+              <th class="num">Số địa điểm</th>
+              <th class="actions">Mở trên web</th>
+            </tr>
+          </thead>
+          <tbody id="provinces-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/provinces.js"></script>
+</body>
+</html>

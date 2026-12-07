@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Phản hồi — Quản trị TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-layout">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Phản hồi</h1>
+          <p class="muted" id="contacts-count"></p>
+        </div>
+        <label class="unread-filter">
+          <input type="checkbox" id="only-unread"> Chỉ xem chưa đọc
+        </label>
+      </div>
+
+      <div id="contacts-status"></div>
+      <div class="contact-list" id="contact-list"></div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/contacts.js"></script>
+</body>
+</html>

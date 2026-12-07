@@ -1,0 +1,561 @@
+/* TravelSpot — CSS riêng trang quản trị (/admin/)
+   Dùng chung biến màu, nút, form, thông báo trong /css/style.css.
+   Chỉ làm cho máy tính (từ 1200px), không làm responsive (chốt 11/11). */
+
+body.admin {
+  min-width: 1200px; /* màn hình nhỏ hơn thì cuộn ngang */
+  display: block;
+  background: #f6f6f6;
+}
+
+/* ============ Bố cục: menu trái + nội dung ============ */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #8e1b1b;
+  color: #fff;
+  padding: 20px 14px;
+}
+
+.admin-logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 4px 10px 2px;
+}
+
+.admin-logo:hover {
+  text-decoration: none;
+}
+
+.admin-logo-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0 10px 20px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+
+.admin-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.admin-nav a.active {
+  background: #fff;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.admin-nav svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* số đếm nhỏ cạnh menu (vd phản hồi chưa đọc) */
+.nav-count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.admin-nav a.active .nav-count {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 14px;
+}
+
+.admin-user {
+  padding: 0 12px 10px;
+  font-size: 14px;
+}
+
+.admin-user strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-user span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin-logout {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ============ Nội dung ============ */
+.admin-main {
+  padding: 28px 36px 48px;
+  min-width: 0;
+}
+
+.admin-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-page-head h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.admin-page-head p {
+  margin: 4px 0 0;
+}
+
+/* khối nền trắng */
+.panel {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.panel + .panel {
+  margin-top: 20px;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+/* bảng dữ liệu */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background: #fafafa;
+}
+
+.admin-table tbody tr:hover {
+  background: #fdf6f6;
+}
+
+.admin-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  white-space: nowrap;
+}
+
+.admin-table .actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+.btn-danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.btn-danger:hover {
+  background: var(--color-error);
+  color: #fff;
+}
+
+.btn-danger-fill {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: #fff;
+}
+
+.btn-danger-fill:hover {
+  background: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+/* thanh lọc phía trên bảng */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar .input {
+  width: auto;
+  min-width: 200px;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+/* nhãn xám, vd "Tỉnh đang tắt" */
+.tag-muted {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #ececec;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+/* ============ Dashboard (A1) ============ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  color: var(--color-text);
+}
+
+a.stat-card:hover {
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.stat-value {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+/* ============ Quản lý địa điểm (A2) ============ */
+.thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--color-bg-soft);
+}
+
+/* nút Sửa bị khoá (địa điểm thuộc tỉnh đang tắt) */
+.btn.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+.btn.is-disabled:hover {
+  background: #fff;
+}
+
+/* ============ Form thêm / sửa địa điểm (A3) ============ */
+.place-form {
+  max-width: 1100px;
+}
+
+.place-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px;
+}
+
+.cover-preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  margin-bottom: 10px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+/* ============ Công tắc bật / tắt (A4) ============ */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  vertical-align: middle;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #d4d4d4;
+  transition: background 0.2s;
+}
+
+.switch-slider::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.switch input:checked + .switch-slider {
+  background: var(--color-primary);
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(20px);
+}
+
+.switch input:focus-visible + .switch-slider {
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.switch input:disabled {
+  cursor: wait;
+}
+
+/* ============ Đánh giá (A5) ============ */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* nội dung dài: rút gọn 3 dòng */
+.review-text {
+  max-width: 420px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* ============ Phản hồi (A6) ============ */
+.unread-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.unread-filter input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 960px;
+}
+
+.contact-msg {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+/* chưa đọc: viền đỏ bên trái + tên đậm + chấm đỏ */
+.contact-msg.is-unread {
+  border-left: 4px solid var(--color-primary);
+}
+
+.contact-msg.is-unread .contact-msg-head strong::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-right: 8px;
+  vertical-align: 2px;
+}
+
+.contact-msg:not(.is-unread) .contact-msg-head strong {
+  font-weight: 500;
+}
+
+.contact-msg-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.contact-msg-date {
+  margin-left: auto;
+}
+
+.contact-msg-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+
+.contact-msg:not(.is-unread) .contact-msg-text {
+  color: var(--color-text-muted);
+}
+
+/* ============ Chặn quyền ============ */
+.admin-denied {
+  max-width: 480px;
+  margin: 120px auto;
+  text-align: center;
+}
+
+/* ============ Hộp xác nhận ============ */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  width: 440px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.dialog h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.dialog p {
+  color: var(--color-text-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ============ Thông báo nhỏ góc dưới ============ */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 300;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: toast-in 0.2s ease;
+}
+
+.toast.toast-error {
+  background: var(--color-error);
+}
+
+@keyframes toast-in {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
