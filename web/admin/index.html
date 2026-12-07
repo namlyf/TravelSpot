@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Dashboard — Quản trị TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-layout">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="muted">Tổng quan hoạt động của TravelSpot.</p>
+        </div>
+        <button class="btn btn-sm" type="button" id="refresh-btn">↻ Tải lại</button>
+      </div>
+
+      <!-- đang tải / lỗi -->
+      <div id="dash-status"></div>
+
+      <!-- 5 ô số liệu -->
+      <div class="stat-grid hidden" id="dash-content">
+        <div class="stat-card">
+          <span class="stat-label">Lượt truy cập hôm nay</span>
+          <strong class="stat-value" id="s-today-views"></strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Người dùng</span>
+          <strong class="stat-value" id="s-users"></strong>
+        </div>
+        <a class="stat-card" href="/admin/places.html">
+          <span class="stat-label">Địa điểm</span>
+          <strong class="stat-value" id="s-places"></strong>
+        </a>
+        <a class="stat-card" href="/admin/provinces.html">
+          <span class="stat-label">Tỉnh đã mở</span>
+          <strong class="stat-value" id="s-provinces"></strong>
+        </a>
+        <a class="stat-card" href="/admin/contacts.html">
+          <span class="stat-label">Phản hồi chưa đọc</span>
+          <strong class="stat-value" id="s-unread"></strong>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/dashboard.js"></script>
+</body>
+</html>

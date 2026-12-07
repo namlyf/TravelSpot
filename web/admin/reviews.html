@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Đánh giá — Quản trị TravelSpot</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-layout">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Đánh giá</h1>
+          <p class="muted" id="reviews-count"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <select class="input" id="filter-place" aria-label="Lọc theo địa điểm">
+            <option value="">Tất cả địa điểm</option>
+          </select>
+        </div>
+
+        <div id="reviews-status"></div>
+        <table class="admin-table" id="reviews-table">
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Người viết</th>
+              <th>Địa điểm</th>
+              <th>Sao</th>
+              <th>Nội dung</th>
+              <th class="actions">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="reviews-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/reviews.js"></script>
+</body>
+</html>

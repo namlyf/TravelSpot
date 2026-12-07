@@ -33,6 +33,8 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Yêu thích (chốt 28/11):** **bỏ** để giảm khối lượng (không có trong đề). Bỏ bảng `favorites`, 3 API `/api/me/favorites`, trường `is_favorite`, trang W7, tab/màn M6, nút ♥. Ghi vào mục 8.
 - **Trang tỉnh W2 (chốt 28/11):** bố cục mới — thanh đường dẫn dưới header, ảnh bìa lớn + tên + mô tả ngắn + nút "Xem địa điểm", khung 3 thông tin (thời điểm tốt nhất, khí hậu, di chuyển) đè lên ảnh, rồi bài chi tiết. **Bỏ nút "Đã đến"** ở trang tỉnh (chỉ đánh dấu ở Travel Map) và **bỏ 3 ô loại địa điểm**. Mô tả ngắn + 3 thông tin viết trong file tĩnh `web/provinces/<MÃ>.html` (`data-slot="lead"`, `data-slot="facts"`), API không đổi.
 - **Bỏ trang W3 `places.html` (chốt 28/11):** địa điểm của tỉnh hiện ở cuối trang tỉnh (chip lọc loại + lưới thẻ). `GET /api/places` vẫn giữ (dùng ở trang tỉnh, app).
+- **Sửa địa điểm thuộc tỉnh đang tắt (chốt 01/12):** chọn cách đơn giản — **không thêm API**; ở bảng Quản lý địa điểm (A2) nút Sửa của địa điểm thuộc tỉnh tắt bị mờ, ghi "Bật tỉnh để sửa" (vì form sửa dùng `GET /api/places/:id`, tỉnh tắt trả 404). Xoá vẫn làm được.
+- **Dashboard rút gọn (chốt 01/12):** chỉ 5 ô số liệu (lượt truy cập **hôm nay**, người dùng, địa điểm, tỉnh đã mở, phản hồi chưa đọc). Bỏ biểu đồ 30 ngày, bảng top 5, ô đánh giá, tổng lượt truy cập. API `GET /api/admin/stats` không đổi (vẫn trả đủ trường, web chỉ dùng một phần).
 - **Popup:** một nội dung mặc định cố định trong web (không có API, không có is_featured).
 - **Giới thiệu:** HTML tĩnh trên trang chủ, cạnh bản đồ.
 - **Liên hệ (chốt 10/11):** trang riêng `web/contact.html` (link trên header + nút cuối phần Giới thiệu): thông tin liên hệ (email, SĐT, địa chỉ, giờ hỗ trợ) + form họ tên, email, nội dung (≤2000 ký tự). Guest tự nhập, User điền sẵn tên/email (lưu kèm user_id). Mobile có màn Liên hệ. Admin: mục Phản hồi, lọc chưa đọc, đánh dấu đã đọc. API: `POST /contacts` (optionalAuth, rate limit), `GET /admin/contacts?unread=`, `PATCH /admin/contacts/:id/read`.
@@ -77,7 +79,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 | 2 | Database | ⏳ Gần xong — code, seed, 12 ảnh xong; còn nội dung 9 địa điểm (dữ liệu tạm) + bài giới thiệu 3 tỉnh (GĐ4) |
 | 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt. 28/11 bỏ Yêu thích → **25 API**, Postman 53/53 test đạt (28/11) |
 | 4 | Web Client (Guest & User) | ✅ Xong code (28/11) — 7 trang, đã thử bằng API giả lập ở 390/1024/1440px; **còn chạy thử với server thật** |
-| 5 | Web Admin + System features | ⬜ |
+| 5 | Web Admin + System features | ✅ Xong code (01/12) — A0–A6; **còn chạy thử với server thật** |
 | 6 | Mobile App | ⬜ |
 | 7 | Integration + Testing + Báo cáo | ⬜ |
 
@@ -148,13 +150,13 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [ ] Thay nội dung tạm: địa chỉ ở `contact.html` (+ footer trong `header.js`), lead + 3 thông tin của Hà Nội / Đà Nẵng trong `web/provinces/`
 
 ### GĐ 5 — Web Admin + System
-- [ ] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive)
-- [ ] Dashboard: lượt truy cập, số user/địa điểm/review, tỉnh active/63, phản hồi chưa đọc, top rating, biểu đồ tự vẽ (canvas/SVG)
-- [ ] Quản lý địa điểm: bảng, thêm/sửa/xoá (xác nhận), upload ảnh
-- [ ] Bảng 63 tỉnh với công tắc active
-- [ ] Danh sách review + nút Xoá
-- [ ] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc
-- [ ] Kiểm tra: user thường vào /admin bị chặn; F5 không tăng lượt truy cập
+- [x] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive) (01/12) — `admin/admin.css`, `admin/admin.js`
+- [x] Dashboard (rút gọn 01/12): 5 ô — lượt truy cập hôm nay, người dùng, địa điểm, tỉnh đã mở X/63, phản hồi chưa đọc — `admin/index.html`, `admin/dashboard.js`
+- [x] Quản lý địa điểm: bảng + lọc + xoá (xác nhận), form thêm/sửa + upload ảnh (01/12) — `admin/places.html`, `admin/places.js`, `admin/place-form.html`, `admin/place-form.js`
+- [x] Bảng 63 tỉnh với công tắc active (01/12) — `admin/provinces.html`, `admin/provinces.js`
+- [x] Danh sách review + nút Xoá (01/12) — `admin/reviews.html`, `admin/reviews.js`
+- [x] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc (01/12) — `admin/contacts.html`, `admin/contacts.js`
+- [ ] Kiểm tra với server thật: user thường vào /admin bị chặn (đã thử bằng API giả lập); F5 không tăng lượt truy cập; bật/tắt tỉnh, thêm/sửa/xoá địa điểm, xoá đánh giá phản ánh đúng trên web
 
 ### GĐ 6 — Mobile
 - [ ] Khởi tạo Expo + TS; `api/client.ts` (base URL IP LAN, Bearer, xử lý 401)
@@ -248,7 +250,14 @@ Còn lại:
 | 28/11/2026 | GĐ4 bước 8 — Liên hệ (W9): `contact.html`, `js/contact.js` (thông tin liên hệ viết sẵn: email, điện thoại, địa chỉ, giờ hỗ trợ + icon SVG tự vẽ; form họ tên / email / nội dung 10–2000 + đếm ký tự; kiểm tra trên trình duyệt cùng điều kiện server; User điền sẵn tên + email; admin ẩn form, nhắc xem ở Quản trị → Phản hồi; gửi xong báo cảm ơn + xoá ô nội dung; 429 hiện hộp đỏ). Địa chỉ trong trang là **nội dung tạm**. CSS phần 15. Đã thử bằng API giả lập |
 | 28/11/2026 | GĐ4 bước 9 — Popup quảng cáo (S1): `web/js/popup.js` nạp ở `index.html` (60 giây, không có cookie `ts_popup_closed` mới hiện; nội dung viết sẵn trong `POPUP_AD`: Sun World Ba Na Hills → `/place.html?id=5`, ảnh `web/assets/popup-ba-na-hills.jpg` copy từ seed-images; ✕ hoặc Esc → set cookie 30 ngày; "Xem ngay" không set cookie; link footer xoá cookie; `?demo=1` → 5 giây). CSS phần 16. Đã thử bằng đồng hồ giả lập: 59s chưa hiện, 61s hiện, đóng → tải lại không hiện, xoá cookie → hiện lại |
 | 28/11/2026 | GĐ4 bước 10 — Rà soát: so md5 24 file web máy ↔ Claude khớp; `innerHTML` chỉ dùng cho khung viết sẵn / SVG / bài tỉnh của nhóm, dữ liệu người dùng luôn `textContent`; link nội bộ đều tồn tại (trừ `/admin/` — GĐ5); chạy 7 trang × 3 khung hình (390/1024/1440) bằng API giả lập: không lỗi JS, không tràn ngang, không ảnh vỡ; đếm lượt truy cập bỏ qua `provinces/*.html`, ảnh, CSS, JS. Sửa: ảnh trang chi tiết địa điểm tối đa 440px chiều cao dưới 1200px. Ghi chú: Guest mở trang nào console cũng có dòng "401" của `/api/auth/me` — đúng thiết kế API, không phải lỗi. **Xong code GĐ4** |
-| 07/12/2026 | Nhánh `feature/node26`: mobile (Expo SDK 58) cần Node 26 nhưng `better-sqlite3` 11 không cài được trên Node 26 → nâng `better-sqlite3` lên **^13.2.0**, `engines` thành `>=22`, thêm `backend/.node-version` (26), sửa README. Đã chạy trên Node 26.14.0: `npm run seed`, `db:check` 24/24, newman Postman 53/53 (49 request) |
+| 01/12/2026 | GĐ5 bước A0 — Khung chung trang quản trị: `web/admin/admin.css` (menu trái đỏ đậm 240px + nội dung, `min-width: 1200px`, bảng `.admin-table`, `.panel`, `.toolbar`, nút `.btn-sm`/`.btn-danger`, nhãn `.tag-muted`, hộp xác nhận, toast), `web/admin/admin.js` (`initAdmin(key)` chặn quyền: Guest → đăng nhập `?next=`, user thường → "Bạn không có quyền truy cập"; vẽ menu Dashboard / Địa điểm / Tỉnh thành / Đánh giá / Phản hồi + Về trang web / Đăng xuất, icon SVG tự vẽ; `confirmDialog()` thay `confirm()`; `toast()`; `setNavCount()`; `flashAfterRedirect()` qua sessionStorage `admin-flash`), `web/admin/index.html` khung tạm. `login.js`: admin đăng nhập xong quay lại trang `/admin/...` ở `next`. Đã thử bằng API giả lập |
+| 01/12/2026 | GĐ5 bước A1 — Dashboard: `admin/index.html`, `admin/dashboard.js` (`GET /api/admin/stats` + `GET /api/provinces` đổi mã → tên tỉnh; 6 ô: lượt truy cập tổng + hôm nay, người dùng, địa điểm, đánh giá, tỉnh đã mở X/63, phản hồi chưa đọc (tô đỏ khi > 0); biểu đồ cột 30 ngày **SVG tự vẽ** (trục dọc số tròn, nhãn mỗi 5 ngày, cột hôm nay đỏ đậm, rê chuột hiện "dd/mm: N lượt"); bảng top 5 (link sang trang địa điểm); số chưa đọc cạnh menu Phản hồi; nút Tải lại; lỗi → Thử lại). Đã thử bằng API giả lập |
+| 01/12/2026 | Rút gọn Dashboard: `admin/index.html` còn 5 ô, `admin/dashboard.js` chỉ gọi `GET /api/admin/stats` rồi gán số (bỏ biểu đồ SVG, top 5, gọi `/api/provinces`); bỏ CSS biểu đồ trong `admin/admin.css`; sửa `frontend-guide.md` mục A1 |
+| 01/12/2026 | GĐ5 bước A2 — Quản lý địa điểm: `admin/places.html`, `admin/places.js` (`GET /api/admin/places` lấy hết 1 lần, lọc tên / tỉnh / loại trên trình duyệt; bảng ảnh nhỏ, tên (link sang web nếu tỉnh mở), loại, tỉnh + nhãn "Tỉnh đang tắt", điểm (số đánh giá); Sửa → `place-form.html?id=`, **mờ + "Bật tỉnh để sửa"** khi tỉnh tắt; Xoá → `confirmDialog` "Toàn bộ N đánh giá và ảnh bìa sẽ bị xoá vĩnh viễn" → `DELETE`, toast). CSS `.thumb`, `.btn.is-disabled`. Đã thử bằng API giả lập |
+| 01/12/2026 | GĐ5 bước A3 — Thêm / sửa địa điểm: `admin/place-form.html`, `admin/place-form.js` (tỉnh từ `GET /api/provinces?active=1`, loại, tên 2–150, địa chỉ ≤255, mô tả ≤5000; ảnh bìa xem trước, kiểm tra JPG/PNG/WebP ≤ 2 MB ngay trên trình duyệt; sửa: `GET /api/places/:id` điền sẵn, đổi mã tỉnh → id; `FormData`, ảnh chỉ gửi khi có chọn; `POST` / `PUT` (gửi đủ ô); 413/415 hiện dưới ô ảnh, `PROVINCE_INACTIVE` dưới ô tỉnh; sửa ô nào xoá lỗi ô đó; lưu xong về danh sách + toast "Đã lưu"; 404 → "Không tìm thấy địa điểm (hoặc tỉnh đang tắt)"). Đã thử bằng API giả lập |
+| 01/12/2026 | GĐ5 bước A4 — Quản lý tỉnh: `admin/provinces.html`, `admin/provinces.js` (`GET /api/provinces` 63 tỉnh; tìm theo tên + lọc Tất cả / Đang mở / Đang tắt trên trình duyệt; "Đang mở X / 63 tỉnh"; công tắc CSS tự làm `.switch`; bật → `PATCH /api/admin/provinces/:id` ngay; tắt → `confirmDialog` "N địa điểm sẽ bị ẩn khỏi web (không bị xoá)"; huỷ / lỗi → công tắc trả về; toast). Đã thử bằng API giả lập |
+| 01/12/2026 | GĐ5 bước A5 — Quản lý đánh giá: `admin/reviews.html`, `admin/reviews.js` (`GET /api/admin/reviews` lấy hết 1 lần; lọc theo địa điểm trên trình duyệt (chỉ các địa điểm có đánh giá); bảng ngày, người viết + email, địa điểm (link), sao, nội dung rút gọn 3 dòng (`textContent`, rê chuột xem đủ); Xoá → `confirmDialog` → `DELETE /api/admin/reviews/:id`, toast). Đã thử bằng API giả lập, `<script>` hiện như chữ |
+| 01/12/2026 | GĐ5 bước A6 — Phản hồi: `admin/contacts.html`, `admin/contacts.js` (`GET /api/admin/contacts` lấy hết 1 lần; "Chỉ xem chưa đọc" lọc trên trình duyệt; mỗi góp ý 1 khung: tên, nhãn Khách / Thành viên (theo `user_id`), email `mailto:`, ngày giờ, nội dung `textContent` giữ xuống dòng; chưa đọc → viền đỏ trái + chấm đỏ + tên đậm; nút Đánh dấu đã đọc / chưa đọc → `PATCH .../read`; cập nhật "N phản hồi · M chưa đọc" và số cạnh menu). **Xong code GĐ5** |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 

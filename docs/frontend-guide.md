@@ -342,20 +342,19 @@ Các file nằm trong `web/admin/`. Bố cục chung: **menu bên trái** (Dashb
 
 Hộp hỏi "Bạn có chắc muốn xoá?" **tự làm bằng HTML**, không dùng `confirm()` của trình duyệt.
 
-### A1. Dashboard — `admin/index.html` · Wireframe `A1.png`
+### A1. Dashboard — `admin/index.html` · Wireframe `A1.png` (đã rút gọn 01/12)
 
-**Khi mở trang:** gọi `GET /api/admin/stats`.
+**Khi mở trang:** gọi `GET /api/admin/stats` → 5 ô số liệu. **Không có** biểu đồ 30 ngày, bảng top 5, ô đánh giá (chốt 01/12 cho đơn giản).
 
-| Trên trang | Lấy từ |
+| Ô | Lấy từ |
 |---|---|
-| Tổng lượt truy cập · Hôm nay | `total_views`, `today_views` |
-| Người dùng · Địa điểm · Đánh giá | `users`, `places`, `reviews` |
-| Tỉnh đã mở "3 / 63" | `active_provinces`, `total_provinces` |
-| Phản hồi chưa đọc (bấm → A6) | `unread_contacts` |
-| Bảng 5 địa điểm điểm cao nhất | `top_places`: `name`, `province_code`, `avg_rating`, `review_count` |
-| Biểu đồ lượt truy cập 30 ngày | `views_by_day`: `date`, `count` — **tự vẽ** bằng SVG hoặc `<canvas>` |
+| Lượt truy cập hôm nay | `today_views` |
+| Người dùng | `users` |
+| Địa điểm (bấm → A2) | `places` |
+| Tỉnh đã mở "3 / 63" (bấm → A4) | `active_provinces`, `total_provinces` |
+| Phản hồi chưa đọc (bấm → A6; số cũng hiện cạnh menu Phản hồi) | `unread_contacts` |
 
-**Kiểm tra:** mở trang chủ bằng trình duyệt khác → tải lại Dashboard, "Hôm nay" tăng 1; tải lại trang chủ nhiều lần không tăng thêm.
+**Kiểm tra:** mở trang chủ bằng trình duyệt khác → bấm "Tải lại" ở Dashboard, "Lượt truy cập hôm nay" tăng 1; tải lại trang chủ nhiều lần không tăng thêm.
 
 ### A2. Quản lý địa điểm — `admin/places.html` · Wireframe `A2.png`, `A2-delete.png`
 
