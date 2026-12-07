@@ -42,6 +42,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Tắt active tỉnh:** địa điểm ẩn khỏi trang công khai (danh sách, tìm kiếm) nhưng vẫn giữ trong DB. Admin chỉ thêm địa điểm vào tỉnh active.
 - **Ảnh:** file trên đĩa `backend/uploads/`, DB lưu đường dẫn tương đối; URL ghép từ `PUBLIC_BASE_URL`. Seed copy từ `seed-images/`. JPG/PNG/WebP ≤ 2 MB, tên file ngẫu nhiên.
 - **Thứ tự:** Mobile làm sau khi backend + web xong.
+- **Phiên bản Node (chốt 07/12):** cả nhóm dùng **Node 26** (tối thiểu 22) cho cả backend và mobile; `better-sqlite3` ^13.2.0 (bản 11 không cài được trên Node 26). Đổi bản Node thì xoá `backend/node_modules` rồi `npm install` lại.
 - **App mobile (chốt 23/11):** chỉ dùng khi đã đăng nhập — chưa có token chỉ hiện màn Đăng nhập / Đăng ký, không có chế độ Guest. Admin không dùng app.
 - **Demo:** 3 thành phố active — Hà Nội (VNHN), Đà Nẵng (VNDN, chỉ Đà Nẵng cũ), Hải Phòng (VNHP); mỗi thành phố **3 địa điểm, đủ 3 loại** EAT/VISIT/STAY, **mỗi địa điểm 2 review** (chốt 18/11; trước đó 5 tỉnh gồm cả TP.HCM, Khánh Hòa).
 

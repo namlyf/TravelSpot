@@ -56,7 +56,9 @@ TravelSpot/
 
 ## Cài đặt và chạy
 
-> Yêu cầu Node.js 20 trở lên. Trên Windows (cmd) dùng `copy .env.example .env` thay cho `cp`.
+> Yêu cầu **Node.js 22 trở lên, khuyên dùng 26** (cả backend và mobile dùng chung một bản; file `backend/.node-version`).
+> Đã cài `node_modules` bằng Node cũ thì xoá `backend/node_modules` rồi `npm install` lại (`better-sqlite3` phải cài đúng bản Node).
+> Trên Windows (cmd) dùng `copy .env.example .env` thay cho `cp`.
 
 ```bash
 # Backend + web
