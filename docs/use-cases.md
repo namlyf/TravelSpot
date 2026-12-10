@@ -116,7 +116,7 @@ Quan hệ trong sơ đồ:
 |---|---|
 | Tác nhân | User |
 | Mô tả | User đánh dấu (hoặc bỏ đánh dấu) một tỉnh đã từng đến để xây dựng Travel Map cá nhân |
-| Tiền điều kiện | Đã đăng nhập; tỉnh đang active |
+| Tiền điều kiện | Đã đăng nhập (tỉnh active hay không đều được — chốt 10/12) |
 | Hậu điều kiện | Trạng thái tỉnh đổi trên trang tỉnh và Travel Map (web và mobile); bộ đếm "Đã đến X/63" cập nhật |
 | Điểm bắt đầu | Nút "Đã đến" ở trang tỉnh; hoặc bấm vào tỉnh trên Travel Map (web) / chạm ô tỉnh (mobile) |
 
@@ -130,11 +130,10 @@ Quan hệ trong sơ đồ:
 
 **Luồng thay thế / ngoại lệ**
 - 3a. Guest → nút dẫn tới đăng nhập (G7).
-- 3b. Trên Travel Map (U5): bấm tỉnh active → bật/tắt như bước 4–6; tỉnh tô màu ngay. Tỉnh chưa active → chỉ hiện tooltip "Chưa mở", không gửi API.
-- 5a. Tỉnh vừa bị admin tắt → `400 PROVINCE_INACTIVE` → báo "Tỉnh này tạm thời chưa mở".
+- 3b. Trên Travel Map (U5): bấm tỉnh bất kỳ (kể cả chưa active) → bật/tắt như bước 4–6; tỉnh tô màu ngay.
 - 5b. Mất mạng → trả nút về trạng thái cũ, báo lỗi.
 
-**Ghi chú:** tỉnh bị tắt active *sau khi* user đã đánh dấu thì bản ghi vẫn giữ và vẫn tính vào X.
+**Ghi chú:** đánh dấu không phụ thuộc `is_active`; tỉnh bị tắt sau khi đánh dấu vẫn giữ bản ghi và vẫn tính vào X.
 
 ---
 

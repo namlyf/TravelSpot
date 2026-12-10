@@ -39,7 +39,7 @@ Trang quản trị **chỉ thiết kế và hỗ trợ màn hình desktop (≥12
 | W5 | Đăng nhập | `W5.png` | `POST /api/auth/login` | Admin → /admin/ |
 | W6 | Đăng ký | `W6.png` | `POST /api/auth/register` | |
 | W7 | ~~Yêu thích~~ | — | — | **Đã bỏ (chốt 28/11)**, đã xoá ảnh |
-| W8 | Travel Map | `W8.png` | `GET /api/me/visited`, `PUT/DELETE /api/me/visited/:code` | 3 màu: đã đến / đã mở / chưa mở; "3 / 63" + thanh tiến độ |
+| W8 | Travel Map | `W8.png` | `GET /api/me/visited`, `PUT/DELETE /api/me/visited/:code` | 2 màu: đã đến / chưa đến (bấm được mọi tỉnh — chốt 10/12); "3 / 63" + thanh tiến độ |
 | W9 | Liên hệ | `W9.png` | `POST /api/contacts` | Thông tin liên hệ + form; User điền sẵn |
 
 ## Danh sách trang admin (desktop)

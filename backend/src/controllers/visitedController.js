@@ -36,15 +36,10 @@ export const markVisited = (req, res) => {
     const db = getDb();
     const code = req.params.code.toUpperCase();
 
-    // tỉnh có tồn tại không
-    const province = db.prepare('SELECT id, is_active FROM provinces WHERE code = ?').get(code);
+    // tỉnh có tồn tại không (đánh dấu được mọi tỉnh, kể cả tỉnh đang tắt — chốt 10/12)
+    const province = db.prepare('SELECT id FROM provinces WHERE code = ?').get(code);
     if (!province) {
       return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không tìm thấy tỉnh' } });
-    }
-
-    // chỉ đánh dấu được tỉnh đang bật
-    if (province.is_active !== 1) {
-      return res.status(400).json({ error: { code: 'PROVINCE_INACTIVE', message: 'Tỉnh chưa được bật' } });
     }
 
     // đánh dấu (đã có rồi thì bỏ qua, không báo lỗi)
