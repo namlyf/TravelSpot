@@ -1328,15 +1328,18 @@
           }
         },
         {
-          "name": "Đánh dấu tỉnh đang tắt VNSG → 400 PROVINCE_INACTIVE",
+          "name": "Đánh dấu tỉnh đang tắt VNSG → 200 (đánh dấu được mọi tỉnh)",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Mã trạng thái 400', function () {",
-                  "  if (pm.response.code !== 400) throw new Error('Nhận ' + pm.response.code + ', cần 400');",
+                  "pm.test('Mã trạng thái 200', function () {",
+                  "  if (pm.response.code !== 200) throw new Error('Nhận ' + pm.response.code + ', cần 200');",
+                  "});",
+                  "pm.test('is_visited = true', function () {",
+                  "  if (pm.response.json().data.is_visited !== true) throw new Error('is_visited phải là true');",
                   "});"
                 ]
               }
@@ -1344,6 +1347,36 @@
           ],
           "request": {
             "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/me/visited/VNSG",
+            "description": ""
+          },
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "Bỏ đánh dấu VNSG (dọn dẹp)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã trạng thái 200', function () {",
+                  "  if (pm.response.code !== 200) throw new Error('Nhận ' + pm.response.code + ', cần 200');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
             "header": [
               {
                 "key": "Authorization",

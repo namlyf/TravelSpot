@@ -1,6 +1,6 @@
 # Postman — TravelSpot API
 
-File `TravelSpot.postman_collection.json`: **49 request** trong 9 thư mục, phủ đủ **25 API** của `docs/api.md`,
+File `TravelSpot.postman_collection.json`: **50 request** trong 9 thư mục, phủ đủ **25 API** của `docs/api.md`,
 gồm cả các ca lỗi (400, 401, 403, 404, 409). Mỗi request có sẵn test kiểm tra mã trạng thái.
 
 ## Cách dùng
@@ -15,7 +15,7 @@ gồm cả các ca lỗi (400, 401, 403, 404, 409). Mỗi request có sẵn test
 3. Bấm vào collection **TravelSpot API** → **Run** → **Run TravelSpot API** (chạy từ trên xuống, giữ đúng thứ tự).
    Hoặc bấm **Send** từng request, cũng theo thứ tự từ trên xuống.
 
-Kết quả mong đợi: tất cả **53 test** đạt (22/11/2026 đạt 59/59; 28/11 bỏ thư mục Yêu thích, chạy lại đạt 53/53).
+Kết quả mong đợi: tất cả **55 test** đạt (22/11/2026 đạt 59/59; 28/11 bỏ thư mục Yêu thích → 53/53; 10/12 đánh dấu được tỉnh đang tắt → 55/55).
 
 ## Thứ tự và biến
 
@@ -26,7 +26,7 @@ Kết quả mong đợi: tất cả **53 test** đạt (22/11/2026 đạt 59/59;
 | 3. Địa điểm | Danh sách, lọc, tìm, chi tiết | |
 | 4. Admin địa điểm | Thêm, sửa **địa điểm test** | `newPlaceId` |
 | 5. Review | Viết / sửa review trên địa điểm test, admin xem và xoá | `reviewId` |
-| 6. Travel Map | Đánh dấu / bỏ đánh dấu VNHN, thử tỉnh đang tắt | |
+| 6. Travel Map | Đánh dấu / bỏ đánh dấu VNHN; đánh dấu tỉnh đang tắt VNSG (200) rồi bỏ | |
 | 7. Liên hệ | Gửi liên hệ, admin xem, đánh dấu đã đọc | `contactId` |
 | 8. Thống kê | Số liệu Dashboard, ca 401 / 403 | |
 | 9. Dọn dẹp | Xoá địa điểm test, đăng xuất | |

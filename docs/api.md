@@ -62,7 +62,7 @@ Lỗi:
 | HTTP | `error.code` | Khi nào |
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | Thiếu / sai dữ liệu gửi lên |
-| 400 | `PROVINCE_INACTIVE` | Thêm địa điểm hoặc đánh dấu "đã đến" với tỉnh chưa active |
+| 400 | `PROVINCE_INACTIVE` | Thêm / chuyển địa điểm vào tỉnh chưa active |
 | 401 | `UNAUTHORIZED` | Chưa đăng nhập, token sai hoặc hết hạn |
 | 401 | `INVALID_CREDENTIALS` | Sai email hoặc mật khẩu |
 | 403 | `FORBIDDEN` | Đã đăng nhập nhưng không đủ quyền |
@@ -354,11 +354,11 @@ Mỗi item = Review + `user.email` + `place: { id, name, province_code }`.
 `total` = số dòng bảng `provinces` (không hard-code). Tỉnh bị tắt active sau khi đánh dấu vẫn được tính.
 
 ### `PUT /api/me/visited/:code` — User
-Ví dụ `/api/me/visited/VNHN`. Idempotent.
+Ví dụ `/api/me/visited/VNHN`. Idempotent. Đánh dấu được **mọi tỉnh**, kể cả tỉnh chưa active (chốt 10/12).
 
 `200`: `{ "data": { "code": "VNHN", "is_visited": true, "visited_count": 4, "total": 63 } }`
 
-Lỗi: `400 PROVINCE_INACTIVE`, `401`, `404`.
+Lỗi: `401`, `404` (mã tỉnh không tồn tại).
 
 ### `DELETE /api/me/visited/:code` — User
 `200`: `{ "data": { "code": "VNHN", "is_visited": false, "visited_count": 3, "total": 63 } }`
@@ -471,7 +471,7 @@ Các mục còn phải thử tay: upload ảnh > 2 MB / PDF (chọn file trong P
 - [ ] Token qua cookie (web) và qua `Authorization: Bearer` (Postman/mobile) đều chạy.
 - [ ] Token hết hạn / sửa 1 ký tự → `401`.
 - [ ] Không response nào chứa `password_hash`.
-- [ ] `GET /api/places/:id` của tỉnh chưa active → `404`; `PUT /api/me/visited/<tỉnh chưa active>` → `400`.
+- [ ] `GET /api/places/:id` của tỉnh chưa active → `404`; `PUT /api/me/visited/<tỉnh chưa active>` → `200`.
 - [ ] Xoá địa điểm → review, ảnh biến mất; file trong `uploads/` bị xoá.
 - [ ] Upload file > 2 MB → `413`; file `.gif`/`.pdf` → `415`.
 - [ ] Gửi review chứa `<script>alert(1)</script>` → hiển thị như chữ thường trên web.

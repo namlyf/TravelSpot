@@ -299,12 +299,12 @@ Không làm trang này (ảnh `W7.png` đã xoá).
 
 **2. Tô màu**
 - **Đã đến** (`is_visited` = true): màu nổi, vd xanh lá.
-- **Đã mở, chưa đến** (`is_active` = true): màu nhạt — bấm được.
-- **Chưa mở** (`is_active` = false): xám — không bấm được.
+- **Chưa đến** (`is_visited` = false): màu nhạt — bấm được.
+- Mọi tỉnh đều bấm được, kể cả tỉnh chưa mở (chốt 10/12); trang này không tô xám theo `is_active`.
 
 Dòng "**3 / 63 tỉnh**" + thanh tiến độ, lấy từ `visited_count` và `total`.
 
-**3. Khi người dùng bấm tỉnh đã mở**
+**3. Khi người dùng bấm tỉnh**
 - Chưa đến → `PUT /api/me/visited/:code`; đã đến → `DELETE /api/me/visited/:code`.
 - Kết quả trả về có `visited_count`, `total` → cập nhật màu và dòng "3 / 63".
 
@@ -454,7 +454,7 @@ Thanh tab dưới (chỉ hiện sau khi đăng nhập): **Khám phá · Travel M
 | M4. Tỉnh + địa điểm | W2 + W3 | Gộp 1 màn: thông tin tỉnh + nút Đã đến + chip loại + danh sách địa điểm (`GET /api/places?province=<code>`). **Không hiện bài giới thiệu HTML** |
 | M5. Chi tiết + đánh giá | W4 | Giống hệt bản đã đăng nhập (app không có bản Guest) |
 | ~~M6. Yêu thích~~ | — | **Đã bỏ (chốt 28/11)** |
-| M7. Travel Map | W8 | **Không vẽ bản đồ**: lưới / danh sách 63 tỉnh, tô 3 màu như W8 |
+| M7. Travel Map | W8 | **Không vẽ bản đồ**: lưới / danh sách 63 tỉnh, tô 2 màu như W8 (đã đến / chưa đến), chạm được mọi tỉnh |
 | M8. Liên hệ | W9 | Thông tin liên hệ viết sẵn trong app; tên, email luôn điền sẵn |
 | M9. Tài khoản | — | Gọi `GET /api/auth/me` → tên, email. Nút Liên hệ (M8), Đăng xuất (xoá token → về màn Đăng nhập) |
 
