@@ -451,7 +451,7 @@ Thanh tab dưới (chỉ hiện sau khi đăng nhập): **Khám phá · Travel M
 | M1. Lưới tỉnh (màn chính) | — | Gọi `GET /api/provinces?active=1` → lưới thẻ tỉnh (ảnh, tên, số địa điểm). Ô tìm lọc theo tên ngay trong app. Bấm thẻ → M4 |
 | M2. Đăng nhập | W5 | **Màn đầu tiên khi chưa đăng nhập.** Thành công → lưu token → vào tab Khám phá |
 | M3. Đăng ký | W6 | Mở từ link trên M2. Thành công → lưu token → vào tab Khám phá |
-| M4. Tỉnh + địa điểm | W2 + W3 | Gộp 1 màn: thông tin tỉnh + nút Đã đến + chip loại + danh sách địa điểm (`GET /api/places?province=<code>`). **Không hiện bài giới thiệu HTML** |
+| M4. Tỉnh + địa điểm | W2 | Gộp 1 màn: ảnh bìa, tên + **bài giới thiệu** (tải file `content_url`, tách mô tả ngắn / 3 thông tin / các mục, hiện bằng `Text` — đổi 10/12) + chip loại + danh sách địa điểm (`GET /api/places?province=<code>`). Không có nút Đã đến (chốt 28/11) |
 | M5. Chi tiết + đánh giá | W4 | Giống hệt bản đã đăng nhập (app không có bản Guest) |
 | ~~M6. Yêu thích~~ | — | **Đã bỏ (chốt 28/11)** |
 | M7. Travel Map | W8 | **Không vẽ bản đồ**: lưới / danh sách 63 tỉnh, tô 2 màu như W8 (đã đến / chưa đến), chạm được mọi tỉnh |

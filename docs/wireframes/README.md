@@ -63,7 +63,7 @@ Thanh tab dưới: **Khám phá · Travel Map · Tài khoản** (bỏ tab Yêu t
 | M1 | Lưới tỉnh (màn chính) | Khám phá | `GET /api/provinces` |
 | M2 | Đăng nhập | — | `POST /api/auth/login` |
 | M3 | Đăng ký | — | `POST /api/auth/register` |
-| M4 | Tỉnh + danh sách địa điểm | Khám phá | `GET /api/provinces/:code`, `GET /api/places`, visited |
+| M4 | Tỉnh + bài giới thiệu + danh sách địa điểm | Khám phá | `GET /api/provinces/:code`, file `content_url`, `GET /api/places` |
 | M5 | Chi tiết + đánh giá | Khám phá | `GET /api/places/:id`, reviews |
 | M6 | ~~Yêu thích~~ | — | **Đã bỏ (chốt 28/11)**, đã xoá ảnh |
 | M7 | Travel Map (lưới tỉnh) | Travel Map | `GET /api/me/visited`, `PUT/DELETE /api/me/visited/:code` |
