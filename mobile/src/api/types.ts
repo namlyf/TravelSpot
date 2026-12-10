@@ -21,7 +21,7 @@ export type Province = {
 
 // GET /api/provinces/:code
 export type ProvinceDetail = Province & {
-  content_url: string; // HTML article for the website; the app ignores it
+  content_url: string; // "/provinces/VNHN.html" — static article, shown on M4 (utils/provinceArticle.ts)
   is_visited: boolean;
   category_counts: Record<Category, number>;
 };

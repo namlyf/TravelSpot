@@ -25,7 +25,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 
 - **Auth:** JWT cho cả web (cookie httpOnly) và mobile (`Authorization: Bearer`); middleware `optionalAuth`, `requireAuth`, `requireAdmin` đọc token từ cookie hoặc header.
 - **Review địa điểm:** chỉ User đăng nhập; sao 1–5 bắt buộc, chữ tuỳ chọn (≤1000 ký tự); `unique(user_id, place_id)`; sửa được; chỉ Admin xoá. Form hiện tên + email tài khoản (chỉ đọc). POST lần 2 → 409; Guest POST → 401.
-- **Tỉnh (chốt 11/11):** 63 tỉnh (ranh giới trước sáp nhập 2025). DB chỉ lưu `id, code, name, is_active, cover_image`; admin chỉ bật/tắt `is_active`. Bài giới thiệu tỉnh là **HTML tĩnh** `web/provinces/<code>.html` (chỉ phần nội dung), `province.html` fetch rồi chèn vào. Không có `province_sections`, không có `summary`. Mobile chỉ hiện ảnh bìa, tên, danh sách địa điểm.
+- **Tỉnh (chốt 11/11):** 63 tỉnh (ranh giới trước sáp nhập 2025). DB chỉ lưu `id, code, name, is_active, cover_image`; admin chỉ bật/tắt `is_active`. Bài giới thiệu tỉnh là **HTML tĩnh** `web/provinces/<code>.html` (chỉ phần nội dung), `province.html` fetch rồi chèn vào. Không có `province_sections`, không có `summary`. Mobile (đổi 10/12) hiện ảnh bìa, tên, **bài giới thiệu** (tải cùng file `content_url`, app tự tách mô tả ngắn / 3 thông tin / các mục rồi hiện bằng `Text` — `mobile/src/utils/provinceArticle.ts`; nên giữ đúng cấu trúc `data-slot` + `province-section` + `<li><strong>`) và danh sách địa điểm.
 - **Loại địa điểm (chốt 11/11):** `EAT` = Ăn uống (quán ăn, nhà hàng, cafe), `VISIT` = Du lịch (tham quan, check-in), `STAY` = Chỗ ở. Lọc chủ yếu theo loại + tìm theo tên.
 - **Địa điểm (chốt 11/11):** cột `id, province_id, category, name, address, description, cover_image, created_at` ; **mỗi địa điểm chỉ 1 ảnh bìa** (chốt 20/11) — đã bỏ bảng `place_images` (chốt 28/11). Không có district, price_level, opening_hours, phone, map_url, summary.
 - **Bản đồ:** `web/assets/vn-63-hoangsa-truongsa.svg`. Path trong `#provinces`, `id` = `provinces.code` (VNHN, VNDN, VNSG, VNHP, VN34...), `data-name` = tên tiếng Việt. Nhóm `#islands` (Hoàng Sa → VNDN, Trường Sa → VN34) chỉ hiển thị, không click. Tỉnh chưa active tô xám, không click.
@@ -163,9 +163,9 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [ ] JWT: expo-secure-store, tự đăng nhập lại, xoá khi đăng xuất
 - [ ] Màn chính: lưới/danh sách tỉnh + tìm kiếm
 - [ ] Đăng nhập / đăng ký
-- [ ] Thông tin tỉnh + danh sách địa điểm, lọc category
+- [x] Thông tin tỉnh + bài giới thiệu + danh sách địa điểm, lọc category (10/12)
 - [ ] Chi tiết + đánh giá/sửa review trong màn (app không có Guest)
-- [ ] Travel Map (lưới, X/63); Hồ sơ + đăng xuất
+- [ ] Travel Map (lưới, X/63, đánh dấu được mọi tỉnh — 10/12); Hồ sơ + đăng xuất
 - [ ] Màn Liên hệ (POST /contacts)
 - [ ] Loading / lỗi mạng / rỗng; chạy trên Expo Go máy thật
 
@@ -259,6 +259,7 @@ Còn lại:
 | 01/12/2026 | GĐ5 bước A5 — Quản lý đánh giá: `admin/reviews.html`, `admin/reviews.js` (`GET /api/admin/reviews` lấy hết 1 lần; lọc theo địa điểm trên trình duyệt (chỉ các địa điểm có đánh giá); bảng ngày, người viết + email, địa điểm (link), sao, nội dung rút gọn 3 dòng (`textContent`, rê chuột xem đủ); Xoá → `confirmDialog` → `DELETE /api/admin/reviews/:id`, toast). Đã thử bằng API giả lập, `<script>` hiện như chữ |
 | 01/12/2026 | GĐ5 bước A6 — Phản hồi: `admin/contacts.html`, `admin/contacts.js` (`GET /api/admin/contacts` lấy hết 1 lần; "Chỉ xem chưa đọc" lọc trên trình duyệt; mỗi góp ý 1 khung: tên, nhãn Khách / Thành viên (theo `user_id`), email `mailto:`, ngày giờ, nội dung `textContent` giữ xuống dòng; chưa đọc → viền đỏ trái + chấm đỏ + tên đậm; nút Đánh dấu đã đọc / chưa đọc → `PATCH .../read`; cập nhật "N phản hồi · M chưa đọc" và số cạnh menu). **Xong code GĐ5** |
 | 10/12/2026 | Nhánh `feature/web`: **Travel Map đánh dấu được mọi tỉnh** (kể cả chưa active). Backend `visitedController.js` bỏ `400 PROVINCE_INACTIVE` ở `PUT /api/me/visited/:code`; web `travel-map.js` / `.html` bấm được mọi tỉnh, chỉ còn 2 màu đã đến / chưa đến. **Còn:** app `TravelMapScreen.tsx` (nhánh `feature/mobile`) bỏ chặn tỉnh chưa mở + 2 màu. Sửa `api.md`, `API_Design.xlsx`, `use-cases.md` (U4), `frontend-guide.md` (W8, M7), `wireframes/README.md`, Postman (VNSG → 200 + bỏ đánh dấu, 50 request / 55 test) |
+| 10/12/2026 | Nhánh `feature/mobile`: merge `main` (Travel Map mọi tỉnh). App Travel Map (M7) bấm được mọi tỉnh, 2 màu; sửa lỗi mỗi lần mở tab hiện vòng tải toàn màn (`useRef` nhớ đã tải lần đầu). **Màn tỉnh (M4) hiện bài giới thiệu**: tải file `content_url` (`/provinces/<MÃ>.html`), `utils/provinceArticle.ts` tách mô tả ngắn, 3 thông tin, các mục `<li><strong>`; `components/ProvinceArticle.tsx` hiện bằng `Text`/`View` (icon emoji 📅 🌡️ 🚆); chưa có bài (404) → "Chưa có bài giới thiệu", lỗi mạng → chạm để thử lại; địa điểm vẫn ở cuối. API không đổi. Đã thử tách 3 bài HN/ĐN/HP (đủ lead, 3 thông tin, 4 mục), typecheck 0 lỗi |
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 

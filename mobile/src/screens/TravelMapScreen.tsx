@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api, ApiError } from '../api/client';
@@ -6,8 +6,8 @@ import type { ListResponse, Province, VisitedResponse, VisitToggleResponse } fro
 import { ErrorView, LoadingView } from '../components/StateView';
 import { colors } from '../theme';
 
-// M7 — Travel Map: grid of all 63 provinces in 3 colours (no SVG map in the app).
-//   visited (red, ✓)  ·  open but not visited (light red, tappable)  ·  not open yet (grey)
+// M7 — Travel Map: grid of all 63 provinces in 2 colours (no SVG map in the app).
+//   visited (red, ✓)  ·  not visited (light red). Every province is tappable, even inactive ones (decided 10/12)
 // API: GET /provinces (63, each with is_visited) + GET /me/visited (counts)
 //      tap -> PUT /me/visited/:code (mark) or DELETE (unmark)
 
@@ -41,24 +41,19 @@ export default function TravelMapScreen() {
     }
   }, []);
 
-  // Reload every time this tab is shown (the web might have changed the data)
+  // Reload every time this tab is shown (the web might have changed the data).
+  // First time: full-screen spinner. Later times: reload quietly, keep the grid on screen.
+  const loadedOnce = useRef(false);
   useFocusEffect(
     useCallback(() => {
-      void load(provinces.length > 0);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      void load(loadedOnce.current);
+      loadedOnce.current = true;
     }, [load]),
   );
 
   const onTap = async (p: Province) => {
     if (busyCode) return; // ignore taps while a request is running
     setMessage('');
-
-    // Not visited and not open -> only a hint, no API call (use case U4, 3b)
-    if (!p.is_visited && !p.is_active) {
-      setMessage(`${p.name}: chưa mở`);
-      return;
-    }
-
     setBusyCode(p.code);
     try {
       const result = await api<VisitToggleResponse>(p.is_visited ? 'DELETE' : 'PUT', `/me/visited/${p.code}`);
@@ -91,8 +86,7 @@ export default function TravelMapScreen() {
 
       <View style={s.legend}>
         <LegendItem color={colors.primary} label="Đã đến" />
-        <LegendItem color={colors.primaryLight} label="Đang mở" />
-        <LegendItem color={colors.disabledBg} label="Chưa mở" />
+        <LegendItem color={colors.primaryLight} label="Chưa đến" />
       </View>
 
       {!!message && <Text style={s.message}>{message}</Text>}
@@ -120,8 +114,8 @@ export default function TravelMapScreen() {
       }
       renderItem={({ item }) => {
         const visited = !!item.is_visited;
-        const bg = visited ? colors.primary : item.is_active ? colors.primaryLight : colors.disabledBg;
-        const fg = visited ? '#fff' : item.is_active ? colors.text : colors.textMuted;
+        const bg = visited ? colors.primary : colors.primaryLight;
+        const fg = visited ? '#fff' : colors.text;
         return (
           <Pressable
             onPress={() => onTap(item)}
