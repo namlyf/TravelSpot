@@ -5,7 +5,7 @@
 Bản 11/11/2026. Wireframe mức thô (khung xám): chỉ chốt **khối nào nằm ở đâu**, chưa chốt màu, font, icon.
 Ô vàng trên mỗi ảnh là ghi chú hành vi / trạng thái.
 
-- `web/desktop/`, `web/tablet/`, `web/mobile/`: ảnh web người dùng, **mỗi thư mục là một khung hình**, gồm 10 ảnh (W1–W9 trừ W7 đã bỏ, + W1-popup + W4-guest).
+- `web/desktop/`, `web/tablet/`, `web/mobile/`: ảnh web người dùng, **mỗi thư mục là một khung hình**, gồm 9 ảnh (W1–W9 trừ W3, W7 đã bỏ, + W1-popup + W4-guest).
 - `admin/`: ảnh trang quản trị — **admin chỉ có trên desktop** (≥1200px).
 - `mobile/`: ảnh app mobile (Expo), khung điện thoại 390px.
 
@@ -33,7 +33,7 @@ Trang quản trị **chỉ thiết kế và hỗ trợ màn hình desktop (≥12
 | W1 | Trang chủ | `W1.png` | `GET /api/provinces` | Bản đồ + Giới thiệu (2 cột → 1 cột). Tỉnh đã mở màu đậm, chưa mở xám, quần đảo chỉ hiển thị. Mobile: nút +/− và tab "Danh sách tỉnh" |
 | W1-popup | Popup quảng cáo | `W1-popup.png` | — | Hiện sau 60s; chỉ bấm ✕ mới set cookie (chốt 11/11); "Xem ngay" không set |
 | W2 | Trang tỉnh | `W2.png` | `GET /api/provinces/:code`, `PUT/DELETE /api/me/visited/:code` | Ảnh bìa, nút "Đã đến", bài HTML tĩnh + khối "Khám phá" (3 loại → W3) |
-| W3 | ~~Danh sách địa điểm~~ | `W3.png` | — | **Đã bỏ (chốt 28/11)** — địa điểm hiện ở cuối trang tỉnh W2 |
+| W3 | ~~Danh sách địa điểm~~ | — | — | **Đã bỏ (chốt 28/11)** — địa điểm hiện ở cuối trang tỉnh W2; đã xoá ảnh (10/12) |
 | W4 | Chi tiết – User | `W4.png` | `GET /api/places/:id`, `GET/POST /api/places/:id/reviews`, `PUT .../reviews/me` | Ảnh bìa (chỉ 1 ảnh — chốt 20/11, bỏ 4 ảnh nhỏ), thông tin (bỏ nút ♥ trong ảnh — chốt 28/11); form đánh giá (tên/email chỉ đọc) + tổng hợp sao |
 | W4-guest | Chi tiết – Guest | `W4-guest.png` | như trên | Thay form bằng nút "Đăng nhập để đánh giá" |
 | W5 | Đăng nhập | `W5.png` | `POST /api/auth/login` | Admin → /admin/ |

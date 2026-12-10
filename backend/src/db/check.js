@@ -8,8 +8,14 @@ import { getDb, closeDb } from './connection.js';
 const db = getDb();
 let pass = 0;
 let fail = 0;
+let warn = 0;
 const ok = (cond, msg) => {
   if (cond) { pass++; console.log('  ✔ ' + msg); } else { fail++; console.log('  ✖ ' + msg); }
+};
+// Dữ liệu đúng như lúc vừa seed? Sai chỉ cảnh báo, không tính là lỗi
+// (dùng web / admin một thời gian thì số review, số tỉnh mở, số ngày lượt xem sẽ khác seed — vẫn bình thường)
+const seedCheck = (cond, msg) => {
+  if (cond) { pass++; console.log('  ✔ ' + msg); } else { warn++; console.log('  ⚠ ' + msg + ' — khác dữ liệu seed, chạy npm run seed để về lại'); }
 };
 const throws = (fn) => { try { fn(); return false; } catch { return true; } };
 const n = (sql, ...args) => db.prepare(sql).get(...args).n;
@@ -32,19 +38,19 @@ const missingInDb = svgIds.filter((c) => !dbCodes.includes(c));
 const missingInSvg = dbCodes.filter((c) => !svgIds.includes(c));
 ok(missingInDb.length === 0 && missingInSvg.length === 0,
   `Mã tỉnh trong DB khớp 100% id path SVG${missingInDb.length + missingInSvg.length ? ` (lệch: ${[...missingInDb, ...missingInSvg].join(', ')})` : ''}`);
-ok(n('SELECT COUNT(*) n FROM provinces WHERE is_active = 1') === 3, 'Có 3 tỉnh active');
+seedCheck(n('SELECT COUNT(*) n FROM provinces WHERE is_active = 1') === 3, 'Có 3 tỉnh active');
 
 console.log('\n2. Dữ liệu seed');
 ok(n('SELECT COUNT(*) n FROM places') > 0, 'Có địa điểm');
-ok(n(`SELECT COUNT(*) n FROM places p JOIN provinces v ON v.id = p.province_id WHERE v.is_active = 0`) === 0, 'Mọi địa điểm thuộc tỉnh active');
-ok(n(`SELECT COUNT(*) n FROM provinces v WHERE v.is_active = 1
+seedCheck(n(`SELECT COUNT(*) n FROM places p JOIN provinces v ON v.id = p.province_id WHERE v.is_active = 0`) === 0, 'Mọi địa điểm thuộc tỉnh active');
+seedCheck(n(`SELECT COUNT(*) n FROM provinces v WHERE v.is_active = 1
       AND (SELECT COUNT(DISTINCT category) FROM places p WHERE p.province_id = v.id) < 3`) === 0,
   'Mỗi tỉnh active có đủ 3 loại EAT / VISIT / STAY');
-ok(n(`SELECT COUNT(*) n FROM places p WHERE (SELECT COUNT(*) FROM reviews r WHERE r.place_id = p.id) <> 2`) === 0,
+seedCheck(n(`SELECT COUNT(*) n FROM places p WHERE (SELECT COUNT(*) FROM reviews r WHERE r.place_id = p.id) <> 2`) === 0,
   'Mỗi địa điểm có đúng 2 review (dữ liệu seed)');
 ok(n(`SELECT COUNT(*) n FROM users WHERE role = 'admin'`) === 1, 'Có đúng 1 admin');
 ok(n(`SELECT COUNT(*) n FROM users WHERE password_hash NOT LIKE '$2%'`) === 0, 'Mật khẩu đều đã băm bcrypt');
-ok(n(`SELECT COUNT(*) n FROM daily_views`) === 30, 'Có lượt truy cập 30 ngày');
+seedCheck(n(`SELECT COUNT(*) n FROM daily_views`) >= 30, 'Có lượt truy cập ít nhất 30 ngày');
 
 console.log('\n3. Ràng buộc');
 ok(db.pragma('foreign_keys', { simple: true }) === 1, 'PRAGMA foreign_keys đang bật');
@@ -84,6 +90,6 @@ sandbox(() => {
   ok(n('SELECT COUNT(*) n FROM visited_provinces WHERE user_id = ?', uid) === 0, 'Xoá user → tự xoá tỉnh đã đến (CASCADE)');
 });
 
-console.log(`\n${fail === 0 ? '✔ Tất cả' : '✖'} ${pass}/${pass + fail} kiểm tra đạt`);
+console.log(`\n${fail === 0 ? '✔' : '✖'} ${pass}/${pass + fail + warn} kiểm tra đạt${warn ? `, ${warn} cảnh báo dữ liệu khác seed` : ''}${fail ? `, ${fail} lỗi` : ''}`);
 closeDb();
 process.exit(fail ? 1 : 0);

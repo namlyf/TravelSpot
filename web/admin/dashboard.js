@@ -1,5 +1,5 @@
 // A1 — Dashboard (/admin/)
-// Gọi API: GET /api/admin/stats → điền 5 ô số liệu
+// Gọi API: GET /api/admin/stats → điền 6 ô số liệu
 
 const statusBox = document.getElementById('dash-status');
 const content = document.getElementById('dash-content');
@@ -11,6 +11,7 @@ async function loadDashboard() {
   try {
     const s = await api('GET', '/admin/stats');
 
+    document.getElementById('s-total-views').textContent = s.total_views; // đề: số view của toàn bộ website
     document.getElementById('s-today-views').textContent = s.today_views;
     document.getElementById('s-users').textContent = s.users;
     document.getElementById('s-places').textContent = s.places;

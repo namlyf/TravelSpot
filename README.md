@@ -84,6 +84,17 @@ npx expo start            # đặt API base URL = IP LAN của máy chạy backe
 | Admin | `admin@travelspot.local` | `Admin@123` |
 | User | `an@travelspot.local`, `binh@travelspot.local`, `chau@travelspot.local` | `User@123` |
 
+## Trước khi demo
+
+1. **Kiểm tra IP LAN của máy chạy backend** (`ipconfig` trên Windows), sửa `PUBLIC_BASE_URL` trong `backend/.env`
+   thành `http://<IP-LAN>:3000`. Đổi mạng Wi-Fi là IP đổi → ảnh trên **cả web và app** sẽ không hiện nếu quên sửa.
+   (App tự dò IP để gọi API, nhưng link ảnh do server ghép từ `PUBLIC_BASE_URL`.)
+2. Điện thoại và máy tính dùng **cùng một mạng Wi-Fi**.
+3. `npm run seed` để về dữ liệu mẫu sạch (xoá các review / liên hệ / tỉnh đã đến tạo lúc chạy thử), rồi `npm run db:check`.
+4. **Khởi động lại server** ngay trước khi trình bày: giới hạn số lần gọi (đăng nhập 5 lần / 15 phút, đăng ký 5 lần / giờ,
+   liên hệ 3 lần / 10 phút, tính theo IP) lưu trong bộ nhớ, restart là đếm lại từ đầu → tránh lỗi 429 giữa buổi demo.
+5. Popup quảng cáo: mở `/?demo=1` để popup hiện sau 5 giây thay vì 60 giây; xoá cookie bằng link ở footer để hiện lại.
+
 ## Quy ước làm việc
 
 - Nhánh `main` + nhánh theo tính năng (`feature/auth`, `feature/map`...), merge qua pull request.
