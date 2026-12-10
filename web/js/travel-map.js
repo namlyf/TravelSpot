@@ -1,7 +1,7 @@
 // W8 — Travel Map (/travel-map.html) — phải đăng nhập, admin không dùng
 // Gọi API: GET /api/provinces (có is_visited vì đã đăng nhập), GET /api/me/visited,
 //          PUT / DELETE /api/me/visited/:code
-// Màu: đã đến (đỏ) · đang mở chưa đến (hồng) · chưa mở (xám)
+// Màu: đã đến (đỏ) · chưa đến (hồng). Bấm được mọi tỉnh, kể cả tỉnh đang tắt (chốt 10/12)
 
 const statusBox = document.getElementById('tm-status');
 const pageBox = document.getElementById('tm-page');
@@ -46,21 +46,12 @@ async function loadTravelMap() {
   }
 }
 
-// Bấm được: tỉnh đang mở, hoặc tỉnh đã đến nhưng sau đó bị tắt (vẫn cho bỏ đánh dấu)
-function canToggle(p) {
-  return p.is_active || p.is_visited;
-}
-
 function renderAll(visitedCount, total) {
-  // bản đồ
+  // bản đồ: mọi tỉnh đều bấm được, chỉ còn 2 màu đã đến / chưa đến
   paintMap(map, provinces, {
-    getState: (p) => (p.is_visited ? 'visited' : p.is_active ? 'active' : 'inactive'),
-    canClick: canToggle,
-    getTooltip: (p) => {
-      if (p.is_visited) return `${p.name} — Đã đến (bấm để bỏ)`;
-      if (p.is_active) return `${p.name} — Bấm để đánh dấu đã đến`;
-      return `${p.name} — Chưa mở`;
-    },
+    getState: (p) => (p.is_visited ? 'visited' : 'active'),
+    canClick: () => true,
+    getTooltip: (p) => (p.is_visited ? `${p.name} — Đã đến (bấm để bỏ)` : `${p.name} — Bấm để đánh dấu đã đến`),
     onClick: toggleVisited,
   });
 
