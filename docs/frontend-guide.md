@@ -342,19 +342,20 @@ Các file nằm trong `web/admin/`. Bố cục chung: **menu bên trái** (Dashb
 
 Hộp hỏi "Bạn có chắc muốn xoá?" **tự làm bằng HTML**, không dùng `confirm()` của trình duyệt.
 
-### A1. Dashboard — `admin/index.html` · Wireframe `A1.png` (đã rút gọn 01/12)
+### A1. Dashboard — `admin/index.html` · Wireframe `A1.png` (đã rút gọn 01/12, thêm ô tổng 10/12)
 
-**Khi mở trang:** gọi `GET /api/admin/stats` → 5 ô số liệu. **Không có** biểu đồ 30 ngày, bảng top 5, ô đánh giá (chốt 01/12 cho đơn giản).
+**Khi mở trang:** gọi `GET /api/admin/stats` → 6 ô số liệu. **Không có** biểu đồ 30 ngày, bảng top 5, ô đánh giá (chốt 01/12 cho đơn giản). Ô "Tổng lượt truy cập" bắt buộc theo đề ("hiển thị số lượng view của toàn bộ website") — thêm lại 10/12.
 
 | Ô | Lấy từ |
 |---|---|
+| Tổng lượt truy cập (toàn bộ website) | `total_views` |
 | Lượt truy cập hôm nay | `today_views` |
 | Người dùng | `users` |
 | Địa điểm (bấm → A2) | `places` |
 | Tỉnh đã mở "3 / 63" (bấm → A4) | `active_provinces`, `total_provinces` |
 | Phản hồi chưa đọc (bấm → A6; số cũng hiện cạnh menu Phản hồi) | `unread_contacts` |
 
-**Kiểm tra:** mở trang chủ bằng trình duyệt khác → bấm "Tải lại" ở Dashboard, "Lượt truy cập hôm nay" tăng 1; tải lại trang chủ nhiều lần không tăng thêm.
+**Kiểm tra:** mở trang chủ bằng trình duyệt khác → bấm "Tải lại" ở Dashboard, "Tổng lượt truy cập" và "Lượt truy cập hôm nay" cùng tăng 1; tải lại trang chủ nhiều lần không tăng thêm.
 
 ### A2. Quản lý địa điểm — `admin/places.html` · Wireframe `A2.png`, `A2-delete.png`
 

@@ -34,7 +34,7 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 - **Trang tỉnh W2 (chốt 28/11):** bố cục mới — thanh đường dẫn dưới header, ảnh bìa lớn + tên + mô tả ngắn + nút "Xem địa điểm", khung 3 thông tin (thời điểm tốt nhất, khí hậu, di chuyển) đè lên ảnh, rồi bài chi tiết. **Bỏ nút "Đã đến"** ở trang tỉnh (chỉ đánh dấu ở Travel Map) và **bỏ 3 ô loại địa điểm**. Mô tả ngắn + 3 thông tin viết trong file tĩnh `web/provinces/<MÃ>.html` (`data-slot="lead"`, `data-slot="facts"`), API không đổi.
 - **Bỏ trang W3 `places.html` (chốt 28/11):** địa điểm của tỉnh hiện ở cuối trang tỉnh (chip lọc loại + lưới thẻ). `GET /api/places` vẫn giữ (dùng ở trang tỉnh, app).
 - **Sửa địa điểm thuộc tỉnh đang tắt (chốt 01/12):** chọn cách đơn giản — **không thêm API**; ở bảng Quản lý địa điểm (A2) nút Sửa của địa điểm thuộc tỉnh tắt bị mờ, ghi "Bật tỉnh để sửa" (vì form sửa dùng `GET /api/places/:id`, tỉnh tắt trả 404). Xoá vẫn làm được.
-- **Dashboard rút gọn (chốt 01/12):** chỉ 5 ô số liệu (lượt truy cập **hôm nay**, người dùng, địa điểm, tỉnh đã mở, phản hồi chưa đọc). Bỏ biểu đồ 30 ngày, bảng top 5, ô đánh giá, tổng lượt truy cập. API `GET /api/admin/stats` không đổi (vẫn trả đủ trường, web chỉ dùng một phần).
+- **Dashboard rút gọn (chốt 01/12, sửa 10/12):** 6 ô số liệu (**tổng lượt truy cập** — đề bắt buộc "số view của toàn bộ website", thêm lại 10/12 —, lượt truy cập hôm nay, người dùng, địa điểm, tỉnh đã mở, phản hồi chưa đọc). Bỏ biểu đồ 30 ngày, bảng top 5, ô đánh giá. API `GET /api/admin/stats` không đổi (vẫn trả đủ trường, web chỉ dùng một phần).
 - **Popup:** một nội dung mặc định cố định trong web (không có API, không có is_featured).
 - **Giới thiệu:** HTML tĩnh trên trang chủ, cạnh bản đồ.
 - **Liên hệ (chốt 10/11):** trang riêng `web/contact.html` (link trên header + nút cuối phần Giới thiệu): thông tin liên hệ (email, SĐT, địa chỉ, giờ hỗ trợ) + form họ tên, email, nội dung (≤2000 ký tự). Guest tự nhập, User điền sẵn tên/email (lưu kèm user_id). Mobile có màn Liên hệ. Admin: mục Phản hồi, lọc chưa đọc, đánh dấu đã đọc. API: `POST /contacts` (optionalAuth, rate limit), `GET /admin/contacts?unread=`, `PATCH /admin/contacts/:id/read`.
@@ -76,12 +76,12 @@ TravelSpot: website + app mobile khám phá, đánh giá địa điểm du lịc
 |---|---|---|
 | 0 | Khởi tạo thư mục, README, CLAUDE.md, bản đồ | ✅ Xong (09/11) |
 | 1 | Requirement + Thiết kế | ✅ Xong (11/11) |
-| 2 | Database | ⏳ Gần xong — code, seed, 12 ảnh xong; còn nội dung 9 địa điểm (dữ liệu tạm) + bài giới thiệu 3 tỉnh (GĐ4) |
+| 2 | Database | ✅ Xong (10/12) — nhóm đã điền nội dung 9 địa điểm + bài giới thiệu 3 tỉnh; seed + `db:check` 24/24 |
 | 3 | Backend | ✅ Xong (22/11) — 28 API, Postman 59/59 test đạt. 28/11 bỏ Yêu thích → **25 API**, Postman 53/53 test đạt (28/11) |
-| 4 | Web Client (Guest & User) | ✅ Xong code (28/11) — 7 trang, đã thử bằng API giả lập ở 390/1024/1440px; **còn chạy thử với server thật** |
-| 5 | Web Admin + System features | ✅ Xong code (01/12) — A0–A6; **còn chạy thử với server thật** |
-| 6 | Mobile App | ⬜ |
-| 7 | Integration + Testing + Báo cáo | ⬜ |
+| 4 | Web Client (Guest & User) | ✅ Xong (28/11), đã chạy với server thật 10/12 (GĐ7) |
+| 5 | Web Admin + System features | ✅ Xong (01/12), đã chạy với server thật 10/12 (GĐ7) |
+| 6 | Mobile App | ✅ Xong (10/12) — đủ màn M0–M9 (trừ M6 đã bỏ), đã chạy ổn trên máy thật |
+| 7 | Integration + Testing + Báo cáo | ⏳ Test xong (10/12) — `docs/test-report.md`; **còn:** báo cáo `TravelSpot.docx` (thêm chương kiểm thử), nguồn ảnh trong README |
 
 Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 
@@ -112,9 +112,9 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] `src/db/schema.sql`: users → provinces → places → reviews → visited_provinces → contacts → daily_views; index (province_id, category)
 - [x] `src/db/connection.js`: mở `data/*.db`, bật foreign_keys + WAL, chạy schema nếu DB trống
 - [x] `seed/provinces.json`: 63 tỉnh, code khớp id SVG, tên chuẩn, 3 tỉnh active (18/11)
-- [ ] 3 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4) — bài giới thiệu 3 tỉnh đã có bản **nội dung tạm** (28/11), nhóm sửa lại
+- [x] 3 tỉnh active: ảnh bìa `seed-images/provinces/<code>.jpg` + bài giới thiệu `web/provinces/<CODE>.html` (làm ở GĐ4) — bài giới thiệu 3 tỉnh nhóm đã viết xong (10/12)
 - [x] `seed/places.json`: 9 địa điểm = 3 thành phố × 3 (1 EAT, 1 VISIT, 1 STAY); `samples.json` 18 review = 2/địa điểm (18/11)
-- [ ] Hoàn thiện nội dung 9 địa điểm (tên, địa chỉ, mô tả — hiện là dữ liệu tạm) + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
+- [x] Hoàn thiện nội dung 9 địa điểm (tên, địa chỉ, mô tả — nhóm điền xong 10/12) + ảnh `seed-images/places/<code>/<slug>-N.jpg` (hướng dẫn: `backend/seed/README.md`)
 - [x] `seed/samples.json` + `src/db/seed.js`: admin + 3 user, 17 review, tỉnh đã đến, 3 liên hệ, lượt xem 30 ngày (11/11)
 - [x] `npm run seed` chạy lại được nhiều lần (đã test)
 - [x] `npm run db:check` (`src/db/check.js`): 24 kiểm tra — 63 tỉnh khớp SVG, mỗi tỉnh đủ 3 loại, mỗi địa điểm 2 review, cascade, restrict, set null, unique, CHECK — đạt 24/24 (18/11)
@@ -146,36 +146,36 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Travel Map: tô màu tỉnh đã đến, click bật/tắt, "đã đến X/63" (28/11) — `travel-map.html`, `js/travel-map.js`
 - [x] Popup 60 giây + cookie + cách xoá cookie để demo (28/11) — `js/popup.js`; `/?demo=1` → hiện sau 5 giây
 - [x] Loading / lỗi / rỗng ở mọi trang (28/11) — `showState()` trong `api.js`
-- [ ] Chạy thử toàn bộ GĐ4 với server thật (`npm run seed` + `npm run dev`), theo mục "Kiểm tra xong chưa" từng trang trong `docs/frontend-guide.md`
-- [ ] Thay nội dung tạm: địa chỉ ở `contact.html` (+ footer trong `header.js`), lead + 3 thông tin của Hà Nội / Đà Nẵng trong `web/provinces/`
+- [x] Chạy thử toàn bộ GĐ4 với server thật (10/12, xem `docs/test-report.md`) (`npm run seed` + `npm run dev`), theo mục "Kiểm tra xong chưa" từng trang trong `docs/frontend-guide.md`
+- [x] Thay nội dung tạm: lead + 3 thông tin trong `web/provinces/` (nhóm xong 10/12); địa chỉ ở `contact.html` + footer **giữ nguyên** (chốt 10/12)
 
 ### GĐ 5 — Web Admin + System
-- [x] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive) (01/12) — `admin/admin.css`, `admin/admin.js`
-- [x] Dashboard (rút gọn 01/12): 5 ô — lượt truy cập hôm nay, người dùng, địa điểm, tỉnh đã mở X/63, phản hồi chưa đọc — `admin/index.html`, `admin/dashboard.js`
-- [x] Quản lý địa điểm: bảng + lọc + xoá (xác nhận), form thêm/sửa + upload ảnh (01/12) — `admin/places.html`, `admin/places.js`, `admin/place-form.html`, `admin/place-form.js`
-- [x] Bảng 63 tỉnh với công tắc active (01/12) — `admin/provinces.html`, `admin/provinces.js`
-- [x] Danh sách review + nút Xoá (01/12) — `admin/reviews.html`, `admin/reviews.js`
-- [x] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc (01/12) — `admin/contacts.html`, `admin/contacts.js`
-- [ ] Kiểm tra với server thật: user thường vào /admin bị chặn (đã thử bằng API giả lập); F5 không tăng lượt truy cập; bật/tắt tỉnh, thêm/sửa/xoá địa điểm, xoá đánh giá phản ánh đúng trên web
+- [x] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive) (01/12) — `admin/css/admin.css`, `admin/js/admin.js`
+- [x] Dashboard (rút gọn 01/12): 5 ô — lượt truy cập hôm nay, người dùng, địa điểm, tỉnh đã mở X/63, phản hồi chưa đọc — `admin/index.html`, `admin/js/dashboard.js`
+- [x] Quản lý địa điểm: bảng + lọc + xoá (xác nhận), form thêm/sửa + upload ảnh (01/12) — `admin/places.html`, `admin/js/places.js`, `admin/place-form.html`, `admin/js/place-form.js`
+- [x] Bảng 63 tỉnh với công tắc active (01/12) — `admin/provinces.html`, `admin/js/provinces.js`
+- [x] Danh sách review + nút Xoá (01/12) — `admin/reviews.html`, `admin/js/reviews.js`
+- [x] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc (01/12) — `admin/contacts.html`, `admin/js/contacts.js`
+- [x] Kiểm tra với server thật (10/12): user thường vào /admin bị chặn (đã thử bằng API giả lập); F5 không tăng lượt truy cập; bật/tắt tỉnh, thêm/sửa/xoá địa điểm, xoá đánh giá phản ánh đúng trên web
 
 ### GĐ 6 — Mobile
-- [ ] Khởi tạo Expo + TS; `api/client.ts` (base URL IP LAN, Bearer, xử lý 401)
-- [ ] JWT: expo-secure-store, tự đăng nhập lại, xoá khi đăng xuất
-- [ ] Màn chính: lưới/danh sách tỉnh + tìm kiếm
-- [ ] Đăng nhập / đăng ký
+- [x] Khởi tạo Expo + TS; `api/client.ts` (base URL IP LAN, Bearer, xử lý 401)
+- [x] JWT: expo-secure-store, tự đăng nhập lại, xoá khi đăng xuất
+- [x] Màn chính: lưới/danh sách tỉnh + tìm kiếm
+- [x] Đăng nhập / đăng ký
 - [x] Thông tin tỉnh + bài giới thiệu + danh sách địa điểm, lọc category (10/12)
-- [ ] Chi tiết + đánh giá/sửa review trong màn (app không có Guest)
-- [ ] Travel Map (lưới, X/63, đánh dấu được mọi tỉnh — 10/12); Hồ sơ + đăng xuất
-- [ ] Màn Liên hệ (POST /contacts)
-- [ ] Loading / lỗi mạng / rỗng; chạy trên Expo Go máy thật
+- [x] Chi tiết + đánh giá/sửa review trong màn (app không có Guest)
+- [x] Travel Map (lưới, X/63, đánh dấu được mọi tỉnh — 10/12); Hồ sơ + đăng xuất
+- [x] Màn Liên hệ (POST /contacts)
+- [x] Loading / lỗi mạng / rỗng; chạy trên Expo Go máy thật
 
 ### GĐ 7 — Integration + Testing
-- [ ] Test chéo web ↔ mobile: review, visited, liên hệ, admin xoá/sửa
-- [ ] Phân quyền & JWT (hết hạn, sai token, sai quyền)
-- [ ] Responsive 3 breakpoint, popup + cookie, đếm lượt truy cập
-- [ ] Bảo mật: XSS, SQL tham số hoá, không lộ password_hash
-- [ ] Đối chiếu từng mục trong `docs/Yeu cau.pdf`
-- [ ] Danh sách bug + sửa
+- [x] Test chéo web ↔ mobile: review, visited, liên hệ, admin xoá/sửa
+- [x] Phân quyền & JWT (hết hạn, sai token, sai quyền)
+- [x] Responsive 3 breakpoint, popup + cookie, đếm lượt truy cập
+- [x] Bảo mật: XSS, SQL tham số hoá, không lộ password_hash
+- [x] Đối chiếu từng mục trong `docs/Yeu cau.pdf`
+- [x] Danh sách bug + sửa (`docs/test-report.md` mục 7)
 - [ ] Báo cáo + README hoàn chỉnh (cài đặt, tài khoản demo, nguồn bản đồ/ảnh)
 
 ### Mở rộng (chỉ khi xong hết phần trên)
@@ -260,6 +260,11 @@ Còn lại:
 | 01/12/2026 | GĐ5 bước A6 — Phản hồi: `admin/contacts.html`, `admin/contacts.js` (`GET /api/admin/contacts` lấy hết 1 lần; "Chỉ xem chưa đọc" lọc trên trình duyệt; mỗi góp ý 1 khung: tên, nhãn Khách / Thành viên (theo `user_id`), email `mailto:`, ngày giờ, nội dung `textContent` giữ xuống dòng; chưa đọc → viền đỏ trái + chấm đỏ + tên đậm; nút Đánh dấu đã đọc / chưa đọc → `PATCH .../read`; cập nhật "N phản hồi · M chưa đọc" và số cạnh menu). **Xong code GĐ5** |
 | 10/12/2026 | Nhánh `feature/web`: **Travel Map đánh dấu được mọi tỉnh** (kể cả chưa active). Backend `visitedController.js` bỏ `400 PROVINCE_INACTIVE` ở `PUT /api/me/visited/:code`; web `travel-map.js` / `.html` bấm được mọi tỉnh, chỉ còn 2 màu đã đến / chưa đến. **Còn:** app `TravelMapScreen.tsx` (nhánh `feature/mobile`) bỏ chặn tỉnh chưa mở + 2 màu. Sửa `api.md`, `API_Design.xlsx`, `use-cases.md` (U4), `frontend-guide.md` (W8, M7), `wireframes/README.md`, Postman (VNSG → 200 + bỏ đánh dấu, 50 request / 55 test) |
 | 10/12/2026 | Nhánh `feature/mobile`: merge `main` (Travel Map mọi tỉnh). App Travel Map (M7) bấm được mọi tỉnh, 2 màu; sửa lỗi mỗi lần mở tab hiện vòng tải toàn màn (`useRef` nhớ đã tải lần đầu). **Màn tỉnh (M4) hiện bài giới thiệu**: tải file `content_url` (`/provinces/<MÃ>.html`), `utils/provinceArticle.ts` tách mô tả ngắn, 3 thông tin, các mục `<li><strong>`; `components/ProvinceArticle.tsx` hiện bằng `Text`/`View` (icon emoji 📅 🌡️ 🚆); chưa có bài (404) → "Chưa có bài giới thiệu", lỗi mạng → chạm để thử lại; địa điểm vẫn ở cuối. API không đổi. Đã thử tách 3 bài HN/ĐN/HP (đủ lead, 3 thông tin, 4 mục), typecheck 0 lỗi |
+| 10/12/2026 | Rà soát toàn dự án + sửa nhỏ: `db:check` — các kiểm tra "dữ liệu seed" (3 tỉnh active, địa điểm thuộc tỉnh active, đủ 3 loại, 2 review/địa điểm, lượt xem ≥30 ngày) chuyển thành **cảnh báo ⚠** (không còn báo lỗi khi DB đã dùng thử), ràng buộc vẫn là lỗi; app mobile đổi tên `TravelSpot` (`app.json` name/slug, `package.json` → `travelspot-mobile`); README thêm mục **"Trước khi demo"** (sửa `PUBLIC_BASE_URL` theo IP LAN, seed lại, restart server để reset rate limit, `/?demo=1`). Đã chạy `db:check`: 23/24 đạt + 1 cảnh báo, exit 0 |
+| 10/12/2026 | **Xong GĐ6 Mobile**: nhóm xác nhận mọi màn app chạy ổn trên máy thật (Expo Go) — tick toàn bộ checklist GĐ6, cập nhật bảng Trạng thái |
+| 10/12/2026 | **GĐ7 — kiểm thử** trên bản sao dự án (DB riêng): seed + `db:check` 24/24; Postman (newman) 50 request / 55/55 test; script test chéo web (cookie) ↔ app (Bearer) + JWT + bảo mật + upload + đếm lượt truy cập + rate limit **69/69**; Chromium tự động 13 trang × 390/1024/1440px + admin + ngưỡng 799/800/1199/1200 + popup (giả lập đồng hồ) + XSS khi hiển thị **136/136**; app `tsc` 0 lỗi. Đối chiếu đề: phát hiện Dashboard thiếu **tổng lượt truy cập** (đề yêu cầu "số view của toàn bộ website") → thêm lại ô `total_views` (6 ô), sửa `frontend-guide.md` A1 + mục 2. Biên bản: `docs/test-report.md`. Lưu ý: file trên máy dùng CRLF — sửa bằng script phải giữ CRLF |
+| 10/12/2026 | Dọn file thừa: xoá `mobile/LICENSE` (giấy phép MIT của template Expo — tránh bị hiểu là copy code), `mobile/AGENTS.md` (hướng dẫn AI của template), `mobile/assets/splash-icon.png` (không dùng), wireframe `W3.png` × 3 khung hình (W3 đã bỏ 28/11), `web/admin/.gitkeep`, thư mục `.github/modernize` (file của extension VS Code). Sửa `docs/wireframes/README.md` |
+| 12/12/2026 | Sắp lại `web/admin/` giống `web/`: `admin.css` → `admin/css/`, 7 file JS → `admin/js/`; sửa đường dẫn `<link>`, `<script>` trong 6 trang HTML. Không đổi code
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 
