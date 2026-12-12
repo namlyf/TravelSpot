@@ -150,12 +150,12 @@ Ký hiệu: ⬜ chưa làm · ⏳ đang làm · ✅ xong · ⚠️ bị chặn
 - [x] Thay nội dung tạm: lead + 3 thông tin trong `web/provinces/` (nhóm xong 10/12); địa chỉ ở `contact.html` + footer **giữ nguyên** (chốt 10/12)
 
 ### GĐ 5 — Web Admin + System
-- [x] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive) (01/12) — `admin/admin.css`, `admin/admin.js`
-- [x] Dashboard (rút gọn 01/12): 5 ô — lượt truy cập hôm nay, người dùng, địa điểm, tỉnh đã mở X/63, phản hồi chưa đọc — `admin/index.html`, `admin/dashboard.js`
-- [x] Quản lý địa điểm: bảng + lọc + xoá (xác nhận), form thêm/sửa + upload ảnh (01/12) — `admin/places.html`, `admin/places.js`, `admin/place-form.html`, `admin/place-form.js`
-- [x] Bảng 63 tỉnh với công tắc active (01/12) — `admin/provinces.html`, `admin/provinces.js`
-- [x] Danh sách review + nút Xoá (01/12) — `admin/reviews.html`, `admin/reviews.js`
-- [x] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc (01/12) — `admin/contacts.html`, `admin/contacts.js`
+- [x] Layout `/admin` + guard (chỉ desktop ≥1200px, không responsive) (01/12) — `admin/css/admin.css`, `admin/js/admin.js`
+- [x] Dashboard (rút gọn 01/12): 5 ô — lượt truy cập hôm nay, người dùng, địa điểm, tỉnh đã mở X/63, phản hồi chưa đọc — `admin/index.html`, `admin/js/dashboard.js`
+- [x] Quản lý địa điểm: bảng + lọc + xoá (xác nhận), form thêm/sửa + upload ảnh (01/12) — `admin/places.html`, `admin/js/places.js`, `admin/place-form.html`, `admin/js/place-form.js`
+- [x] Bảng 63 tỉnh với công tắc active (01/12) — `admin/provinces.html`, `admin/js/provinces.js`
+- [x] Danh sách review + nút Xoá (01/12) — `admin/reviews.html`, `admin/js/reviews.js`
+- [x] Phản hồi: danh sách liên hệ, lọc chưa đọc, đánh dấu đã đọc (01/12) — `admin/contacts.html`, `admin/js/contacts.js`
 - [x] Kiểm tra với server thật (10/12): user thường vào /admin bị chặn (đã thử bằng API giả lập); F5 không tăng lượt truy cập; bật/tắt tỉnh, thêm/sửa/xoá địa điểm, xoá đánh giá phản ánh đúng trên web
 
 ### GĐ 6 — Mobile
@@ -264,6 +264,7 @@ Còn lại:
 | 10/12/2026 | **Xong GĐ6 Mobile**: nhóm xác nhận mọi màn app chạy ổn trên máy thật (Expo Go) — tick toàn bộ checklist GĐ6, cập nhật bảng Trạng thái |
 | 10/12/2026 | **GĐ7 — kiểm thử** trên bản sao dự án (DB riêng): seed + `db:check` 24/24; Postman (newman) 50 request / 55/55 test; script test chéo web (cookie) ↔ app (Bearer) + JWT + bảo mật + upload + đếm lượt truy cập + rate limit **69/69**; Chromium tự động 13 trang × 390/1024/1440px + admin + ngưỡng 799/800/1199/1200 + popup (giả lập đồng hồ) + XSS khi hiển thị **136/136**; app `tsc` 0 lỗi. Đối chiếu đề: phát hiện Dashboard thiếu **tổng lượt truy cập** (đề yêu cầu "số view của toàn bộ website") → thêm lại ô `total_views` (6 ô), sửa `frontend-guide.md` A1 + mục 2. Biên bản: `docs/test-report.md`. Lưu ý: file trên máy dùng CRLF — sửa bằng script phải giữ CRLF |
 | 10/12/2026 | Dọn file thừa: xoá `mobile/LICENSE` (giấy phép MIT của template Expo — tránh bị hiểu là copy code), `mobile/AGENTS.md` (hướng dẫn AI của template), `mobile/assets/splash-icon.png` (không dùng), wireframe `W3.png` × 3 khung hình (W3 đã bỏ 28/11), `web/admin/.gitkeep`, thư mục `.github/modernize` (file của extension VS Code). Sửa `docs/wireframes/README.md` |
+| 12/12/2026 | Sắp lại `web/admin/` giống `web/`: `admin.css` → `admin/css/`, 7 file JS → `admin/js/`; sửa đường dẫn `<link>`, `<script>` trong 6 trang HTML. Không đổi code
 
 ## 8. Nâng cấp sau (xem lại khi xong đồ án)
 
